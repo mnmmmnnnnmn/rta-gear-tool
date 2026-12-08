@@ -75,6 +75,7 @@ h1{font:700 clamp(30px,4.2vw,44px)/1.06 'Inter Tight',Inter,sans-serif;letter-sp
 .hero.off{opacity:.38;cursor:default}
 .hero small{display:block;color:var(--mut);font-size:12.5px}
 .hero .nm2{font-weight:600;line-height:1.25;font-size:14px}
+.fit{display:block;font-size:11.5px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fit.ok{color:var(--ok)}.fit.no{color:var(--warn)}
 .box{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent;font-size:12px}
 .hero.on .box{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .crest{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 14px 'Inter Tight',Inter;position:relative;flex:none;letter-spacing:.02em}
@@ -140,19 +141,23 @@ footer p{margin:6px 0 0}
 <body>
 <nav><div class="wrap"><div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="var(--acc)"/><path d="M11 20l5-10 5 10M13 16.5h6" stroke="var(--onacc)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RTA Gear Tool <span class="tag">Beta</span></div><span class="sp"></span><span class="links"><a href="#how">How it works</a></span></div></nav>
 <div class="wrap">
-<section class="intro"><div><h1>Gear your RTA roster like the top 500.</h1><p class="lede">Pick the meta heroes you play, import your gear, and get a move-by-move plan built on the sets and stats top players run. It counts imprints, exclusive equipment and artifacts, and runs entirely in your browser.</p></div>
-<div class="track"><div class="tstep" id="t1"><b><span class="num">1</span>Pick heroes</b><small id="t1s">By role</small></div><div class="tstep" id="t2"><b><span class="num">2</span>Import gear</b><small id="t2s">Fribbels or Aria</small></div><div class="tstep" id="t3"><b><span class="num">3</span>Get your plan</b><small id="t3s">Move checklist</small></div></div></section>
+<section class="intro"><div><h1>Gear your RTA roster like the top 500.</h1><p class="lede">Import your gear, see which meta heroes it can support at top-player level, and get a move-by-move plan built on the sets and stats top players run. It counts imprints, exclusive equipment and artifacts, and runs entirely in your browser.</p></div>
+<div class="track"><div class="tstep" id="t1"><b><span class="num">1</span>Import gear</b><small id="t1s">Fribbels or Aria</small></div><div class="tstep" id="t2"><b><span class="num">2</span>Pick heroes</b><small id="t2s">We suggest which</small></div><div class="tstep" id="t3"><b><span class="num">3</span>Get your plan</b><small id="t3s">Move checklist</small></div></div></section>
 <div class="main">
 <aside class="side">
-<div class="card0"><h2>Import your gear</h2><p>Fribbels autosave.json, Fribbels gear.txt, or an Aria's Inventory export.</p>
+<div class="card0"><h2>1. Import your gear</h2><p>Fribbels autosave.json, Fribbels gear.txt, or an Aria's Inventory export.</p>
 <label class="drop" id="drop"><input type="file" id="file" accept=".json,.txt,application/json,text/plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><b>Choose a file</b><small>or drop it here</small></label><div class="msg" id="fmsg">Your file stays on this device.</div></div>
-<div class="card0"><h2>Options</h2><div class="opts"><label><input type="checkbox" id="oKeep" checked><span>Keep a hero's current build when it already scores as well</span></label><label><input type="checkbox" id="oFree"><span>Only use gear that's unequipped or on heroes I picked</span></label></div></div>
+<div class="card0"><h2>Options</h2><div class="opts"><label><input type="checkbox" id="oSpd" checked><span>Never make a hero slower than they are now, and keep fast heroes' gear on them (keeps speed tunes)</span></label><label><input type="checkbox" id="oKeep" checked><span>Keep a hero's current build when it already scores as well</span></label><label><input type="checkbox" id="oFree"><span>Only use gear that's unequipped or on heroes I picked</span></label></div></div>
 </aside>
 <section class="panel">
 <div id="picker">
+<div class="card0" id="pickwait"><h2>Start with your gear</h2><p style="margin:0;color:var(--mut)">Import your file on the left. The tool checks your gear against the 100 RTA meta heroes, most-picked first, and selects the ones your gear can build to top-player level in each role. You can change the picks before calculating.</p></div>
+<div id="pickwrap" class="hidden">
 <div class="bar"><div class="seg" id="cats"></div><input class="srch" id="hq" placeholder="Search heroes" aria-label="Search heroes"></div>
-<div class="bar"><button class="chip" id="all">Select all in role</button><button class="chip" id="top10">Top 10 in role</button><button class="chip" id="none">Clear role</button></div>
+<div class="bar"><button class="chip" id="rec">Use recommendation</button><button class="chip" id="all">Select all in role</button><button class="chip" id="top10">Top 10 in role</button><button class="chip" id="none">Clear role</button></div>
+<p class="msg" id="recline" style="margin:-4px 0 12px"></p>
 <div class="roster" id="roster"></div>
+</div>
 </div>
 <div id="results" class="hidden">
 <div class="sum" id="sum"></div>
@@ -162,7 +167,7 @@ footer p{margin:6px 0 0}
 </div>
 </section>
 </div>
-<footer id="how"><div><b>How heroes are geared</b><p>Heroes are geared most-picked first. Each is built in one of the two set combinations top players use most, then scored on speed plus what its role needs: damage for DPS (attack, crit chance and crit damage, or the stat it scales on), effective HP for tanks and supports, effectiveness for debuffers, resistance where it matters. Falling under the 25th percentile of top players costs a lot; going past the median gains little. Crit chance over 100% is avoided.</p></div>
+<footer id="how"><div><b>How heroes are geared</b><p>After you import, the tool gears every meta hero you own in pick-rate order to see which ones your gear can bring to top-player level (speed for fast heroes, damage for DPS, bulk for tanks, effectiveness for debuffers), and selects those. Then heroes are geared most-picked first, and the top 25 get a wider search, so the highest-ranked heroes get the best gear. Openers, debuffers and any hero top players run at 270+ speed are built speed-first: every point of speed counts. The stat a hero's damage scales on (attack, or HP for heroes like New Moon Luna) is never lowered by more than 3%. By default no hero ends up slower than they are now, and the gear your openers, debuffers and other fast heroes wear stays with them. Each hero is built in one of the two set combinations top players use most, then scored on speed plus what its role needs: damage for DPS (attack, crit chance and crit damage, or the stat it scales on), effective HP for tanks and supports, effectiveness for debuffers, resistance where it matters. Falling under the 25th percentile of top players costs a lot; going past the median gains little. Crit chance over 100% is avoided.</p></div>
 <div><b>Data</b><p>Meta heroes, pick order and set combinations from slendy.gg and e7rtabot.com, top 500 players, 8 Dec 2026. Base stats, imprints and artifacts from Fribbels' hero data, plus the game for heroes it doesn't have yet. A Fribbels gear.txt has no artifacts or imprints, so with that file every hero is assumed SSS with no artifact.</p></div>
 <div><b>Finding a piece</b><p>Find gives the spot in the in-game inventory for that slot, sorted by the stat shown, highest first, counting from the top left. Set "Items per row" to match your screen.</p><p>Fan-made tool, not affiliated with Smilegate.</p></div></footer>
 </div>
@@ -185,7 +190,7 @@ const icon=c=>CI[c]?`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-w
 const crest=(el,cls,n)=>`<div class="crest" title="${esc((EN[el]||'')+' '+(CN[cls]||''))}" style="background:linear-gradient(145deg,color-mix(in srgb,${EL[el]||'var(--mut)'} 100%,#fff 12%),${EL[el]||'var(--mut)'})">${CI[cls]?icon(cls):esc(initials(n))}<img src="img/${slugN(n)}.png" alt="" loading="lazy" onerror="this.remove()"></div>`;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const H=BD.heroes, HN={};H.forEach(h=>HN[h.name]=h);
-let hq='',cat='DPS',sel=new Set(LS.get('rgt_sel',H.map(h=>h.name))),INV=null,RES=null,done=LS.get('rgt_done',{}),view='unit',role='',hide=true,LW=LS.get('rgt_lw',5),open={},locOpen={};
+let REC=null,hq='',cat='DPS',sel=new Set(LS.get('rgt_sel',H.map(h=>h.name))),INV=null,RES=null,done=LS.get('rgt_done',{}),view='unit',role='',hide=true,LW=LS.get('rgt_lw',5),open={},locOpen={};
 const K8=['atk','hp','def','cr','cd','eff','res','spd'];
 const FOUR=new Set(['Attack','Speed','Destruction','Lifesteal','Counter','Rage','Revenge','Injury','Protection','Reversal','Riposte','Warfare','Weakening']);
 const SUBT={Attack:['atk',0],AttackPercent:['atk',1],Health:['hp',0],HealthPercent:['hp',1],Defense:['def',0],DefensePercent:['def',1],CriticalHitChancePercent:['cr',0],CriticalHitDamagePercent:['cd',0],EffectivenessPercent:['eff',0],EffectResistancePercent:['res',0],Speed:['spd',0]};
@@ -236,34 +241,39 @@ function profile(h){const b=h.b,B=baseOf(h),c=h.cat,sp=b.spd||[B.spd,B.spd*1.4];
  const sc50=p50(h.scale,B[h.scale]*2.2),cr50=Math.min(p50('cr',100),100),cd50=p50('cd',250);
  P.dmg50=sc50*(P.crit?1+cr50/100*(cd50/100-1):1);
  P.ehp50=p50('hp',B.hp*1.6)*(1+p50('def',B.def*1.3)/300);
- P.wd={DPS:3,'Tanks & Supports':.4,Debuffers:.4,Openers:.4}[c];if(c!=='DPS'&&h.scale==='atk'&&p50('atk',0)>=2500)P.wd=1.2;
+ P.wd={DPS:3,'Tanks & Supports':.4,Debuffers:.4,Openers:.4}[c];if(c!=='DPS'&&h.scale==='atk'&&p50('atk',0)>=2500)P.wd=1.2;if(c!=='DPS'&&h.scale!=='atk')P.wd=1.5;
  P.we={'Tanks & Supports':2.5,Debuffers:1.2,Openers:1,DPS:.4}[c];
  P.eff=b.eff?[p25('eff'),p50('eff')]:null;P.wf={Debuffers:2,Openers:1.2,'Tanks & Supports':.8,DPS:.6}[c];
  P.res=b.res?[p25('res'),p50('res')]:null;P.wr={'Tanks & Supports':1,Openers:.8,Debuffers:.6,DPS:.4}[c];
- P.hp25=b.hp?b.hp[0]:0;P.def25=b.def&&(c!=='DPS'||h.scale==='def')?b.def[0]:0;
+ P.fast=c==='Openers'||c==='Debuffers'||sp[1]>=270;P.hp25=b.hp?b.hp[0]:0;P.def25=b.def&&(c!=='DPS'||h.scale==='def')?b.def[0]:0;
  return P}
 const L=Math.log;
-function score(P,s){let v=P.wsp*L(Math.min(s.spd/P.sp50,1.12));if(s.spd<P.sp25)v-=6*(1-s.spd/P.sp25);
+function score(P,s){let v=P.fast?.06*(s.spd-P.sp50):P.wsp*L(Math.min(s.spd/P.sp50,1.12));if(s.spd<P.sp25)v-=6*(1-s.spd/P.sp25);if(P.spdMin&&s.spd<P.spdMin)v-=2+20*(1-s.spd/P.spdMin);
  const sc=s[P.scale],cr=Math.min(s.cr,100),dmg=sc*(P.crit?1+cr/100*(Math.max(s.cd,100)/100-1):1);v+=P.wd*L(Math.min(dmg/P.dmg50,1.5));
  const ehp=s.hp*(1+s.def/300);v+=P.we*L(Math.min(ehp/P.ehp50,1.4));
- if(P.eff){v+=P.wf*L(Math.min((s.eff+1)/(P.eff[1]+1),1.3));if(s.eff<P.eff[0])v-=3*(1-(s.eff+1)/(P.eff[0]+1))}
- if(P.res){v+=P.wr*L(Math.min((s.res+1)/(P.res[1]+1),1.3));if(s.res<P.res[0])v-=2*(1-(s.res+1)/(P.res[0]+1))}
- if(s.cr>100)v-=.4*(s.cr-100)/100;if(P.hp25&&s.hp<P.hp25)v-=2*(1-s.hp/P.hp25);if(P.def25&&s.def<P.def25)v-=1.5*(1-s.def/P.def25);
+ const F=P.flo||{};const fe=P.eff?Math.min(P.eff[0],F.eff??1e9):0,fr=P.res?Math.min(P.res[0],F.res??1e9):0,fh=P.hp25?Math.min(P.hp25,F.hp??1e9):0,fd=P.def25?Math.min(P.def25,F.def??1e9):0;
+ if(P.eff){v+=P.wf*L(Math.min((s.eff+30)/(P.eff[1]+30),1.3));if(s.eff<fe)v-=3*(1-(s.eff+1)/(fe+1))}
+ if(P.res){v+=P.wr*L(Math.min((s.res+30)/(P.res[1]+30),1.3));if(s.res<fr)v-=2*(1-(s.res+1)/(fr+1))}
+ if(s.cr>100)v-=.4*(s.cr-100)/100;if(fh&&s.hp<fh)v-=2*(1-s.hp/fh);if(F.sc&&s[P.scale]<F.sc)v-=1+4*(1-s[P.scale]/F.sc);if(fd&&s.def<fd)v-=1.5*(1-s.def/fd);
  return v}
 function linW(P,B){const w=new Float64Array(8);const J=k=>K8.indexOf(k);
- w[J('spd')]=P.wsp/P.sp50;const sc50=P.dmg50;w[J(P.scale)]+=P.wd/(B[P.scale]*2.2);if(P.crit){w[J('cr')]+=P.wd*1.2/100;w[J('cd')]+=P.wd*.9/250}
- w[J('hp')]+=P.we/(B.hp*1.6);w[J('def')]+=P.we/(300+B.def*1.3);if(P.eff)w[J('eff')]+=P.wf/(P.eff[1]+1);if(P.res)w[J('res')]+=P.wr/(P.res[1]+1);return w}
+ w[J('spd')]=P.fast?.06:P.wsp/P.sp50;const sc50=P.dmg50;w[J(P.scale)]+=P.wd/(B[P.scale]*2.2);if(P.crit){w[J('cr')]+=P.wd*1.2/100;w[J('cd')]+=P.wd*.9/250}
+ w[J('hp')]+=P.we/(B.hp*1.6);w[J('def')]+=P.we/(300+B.def*1.3);if(P.eff)w[J('eff')]+=P.wf/(P.eff[1]+30);if(P.res)w[J('res')]+=P.wr/(P.res[1]+30);return w}
 /* ---------- optimizer ---------- */
 const SLOTS=['Weapon','Helmet','Armor','Necklace','Ring','Boots'];
 function perms(arr){const out=[],c={};arr.forEach(x=>c[x]=(c[x]||0)+1);const keys=Object.keys(c),cur=[];(function rec(){if(cur.length===arr.length){out.push(cur.slice());return}for(const k of keys)if(c[k]){c[k]--;cur.push(k);rec();cur.pop();c[k]++}})();return out}
-function buildUnit(u,pool){const h=u.h,B=baseOf(h),P=profile(h),W=linW(P,B);const bn=u.hero.bonus;
+function buildUnit(u,pool){const h=u.h,B=baseOf(h),P=profile(h);const bn=u.hero.bonus;
+ const curAll0=INV.items.filter(i=>i.holder===u.hero.key),cur6=SLOTS.map(sl=>curAll0.find(i=>i.slot===sl)).filter(Boolean);
+ if(u.spd&&cur6.length===6){const sm=new Float64Array(8);cur6.forEach(i=>{const x=vec(i,B);for(let j=0;j<8;j++)sm[j]+=x[j]});P.spdMin=finalStats(sm,cur6.map(i=>i.set),B,bn).spd}
+ if(cur6.length===6){const sm=new Float64Array(8);cur6.forEach(i=>{const x=vec(i,B);for(let j=0;j<8;j++)sm[j]+=x[j]});const cs=finalStats(sm,cur6.map(i=>i.set),B,bn);P.flo={eff:cs.eff,res:cs.res,hp:cs.hp*.97,def:cs.def*.97,sc:cs[P.scale]*.97}}
+ const W=linW(P,B);
  const cand={};const V=new Map();const vv=it=>{let v=V.get(it.id);if(!v){v=vec(it,B);V.set(it.id,v)}return v};
  const ls=it=>{const v=vv(it);let s=0;for(let j=0;j<8;j++)s+=v[j]*W[j];return s};
  const bySlot={};SLOTS.forEach(s=>bySlot[s]=pool.filter(i=>i.slot===s).map(i=>[ls(i),i]).sort((a,b)=>b[0]-a[0]));
  const top=(slot,set,k)=>{const out=[];for(const [,i] of bySlot[slot]){if(set==='*'||i.set===set){out.push(i);if(out.length>=k)break}}return out};
  const evalSet=(arr)=>{const sum=new Float64Array(8);arr.forEach(i=>{const v=vv(i);for(let j=0;j<8;j++)sum[j]+=v[j]});return finalStats(sum,arr.map(i=>i.set),B,bn)};
  let best=null;
- for(const req of h.sets){const kinds=new Set(req.filter(x=>x!=='*')).size,K=kinds>=3?3:4;
+ for(const req of h.sets){const kinds=new Set(req.filter(x=>x!=='*')).size,K=u.quick?(kinds>=3?2:3):kinds>=3?(u.top?4:3):(u.top?5:4);
   for(const pat of perms(req)){const lists=SLOTS.map((s,i)=>top(s,pat[i],pat[i]==='*'?5:K));if(lists.some(l=>!l.length))continue;
    const sum=new Float64Array(8),pick=new Array(6);
    (function dfs(d){if(d===6){const sets=pick.map(i=>i.set),st=finalStats(sum,sets,B,bn),v=score(P,st);if(!best||v>best.v)best={v,items:pick.slice(),pat,req};return}
@@ -274,29 +284,61 @@ function buildUnit(u,pool){const h=u.h,B=baseOf(h),P=profile(h),W=linW(P,B);cons
  if(curAll.length){const byS=SLOTS.map(s=>curAll.find(i=>i.slot===s)).filter(Boolean);curS=evalSet(byS);curV=byS.length===6?score(P,curS):null}
  if(u.keep&&curV!=null&&cur.length===6&&(!best||curV>=best.v-0.01))best={v:curV,items:SLOTS.map(s=>cur.find(i=>i.slot===s)),kept:true};
  if(!best)return{u,P,fail:true,curS};
- const st=evalSet(best.items);return{u,P,items:best.items,st,curS,v:best.v,kept:!!best.kept}}
+ const st=evalSet(best.items);return{u,P,B,bn,items:best.items,st,curS,v:best.v,kept:!!best.kept}}
+function statsOf(r,items){const sum=new Float64Array(8);items.forEach(i=>{const x=vec(i,r.B);for(let j=0;j<8;j++)sum[j]+=x[j]});return finalStats(sum,items.map(i=>i.set),r.B,r.bn)}
+function repair(out,pool){/* give speed back to heroes that ended slower than they started, by trading same-slot, same-set pieces */
+ const R=out.filter(r=>r.items);for(let it=0;it<4;it++){let changed=false;
+ for(const r of R){if(!r.P.spdMin||r.st.spd>=r.P.spdMin)continue;
+  for(let d=0;d<6&&r.st.spd<r.P.spdMin;d++){const mine=r.items[d];let best=null;
+   const tryIt=(cand,v)=>{const ni=r.items.slice();ni[d]=cand;const s1=statsOf(r,ni);if(s1.spd<=r.st.spd)return;const sc1=score(r.P,s1);
+    let vs=null,vsc=null;if(v){const vi=v.items.slice();vi[d]=mine;vs=statsOf(v,vi);vsc=score(v.P,vs);if(v.P.spdMin&&vs.spd<Math.min(v.P.spdMin,v.st.spd))return;if(v.v-vsc>.03)return}
+    const gain=(s1.spd-r.st.spd)*10+(sc1-r.v)-(v?v.v-vsc:0);if(!best||gain>best.gain)best={gain,cand,v,s1,sc1,vs,vsc}};
+   pool.forEach(c=>{if(c.slot===mine.slot&&c.set===mine.set)tryIt(c,null)});
+   R.forEach(v=>{if(v!==r){const c=v.items[d];if(c&&c.set===mine.set)tryIt(c,v)}});
+   if(best){r.items[d]=best.cand;r.st=best.s1;r.v=best.sc1;if(best.v){best.v.items[d]=mine;best.v.st=best.vs;best.v.v=best.vsc}else{const k=pool.indexOf(best.cand);pool.splice(k,1,mine)}changed=true}}}
+ if(!changed)break}}
 async function run(){const go=document.getElementById('go'),pg=document.getElementById('pg'),gm=document.getElementById('gmsg');go.disabled=true;gm.className='msg';
  const own={};Object.values(INV.heroes).forEach(h=>{if(HN[h.name])(own[h.name]=own[h.name]||[]).push(h)});
  const cnt=k=>INV.items.filter(i=>i.holder===k).length;
- const units=H.filter(h=>sel.has(h.name)&&own[h.name]).map(h=>({h,hero:own[h.name].sort((a,b)=>cnt(b.key)-cnt(a.key))[0],keep:document.getElementById('oKeep').checked}));
+ const units=H.filter(h=>sel.has(h.name)&&own[h.name]).map((h,n)=>({h,hero:own[h.name].sort((a,b)=>cnt(b.key)-cnt(a.key))[0],keep:document.getElementById('oKeep').checked,spd:document.getElementById('oSpd').checked,top:n<25}));
  const picked=new Set(units.map(u=>u.hero.key));
  let pool=INV.items.filter(i=>i.enh>=15&&(!document.getElementById('oFree').checked||!i.holder||picked.has(i.holder)));
+ const reserve=new Map();if(document.getElementById('oSpd').checked)units.forEach(u=>{if(profile(u.h).fast){const its=INV.items.filter(i=>i.holder===u.hero.key);if(its.length===6)its.forEach(i=>reserve.set(i.id,u.hero.key))}});
  const out=[];for(let n=0;n<units.length;n++){gm.textContent=`Gearing ${units[n].h.name} (${n+1} of ${units.length})`;pg.style.width=(n/units.length*100)+'%';await new Promise(r=>setTimeout(r,0));
-  const r=buildUnit(units[n],pool);out.push(r);if(r.items){const ids=new Set(r.items.map(i=>i.id));pool=pool.filter(i=>!ids.has(i.id))}}
+  const mine=pool.filter(i=>!reserve.has(i.id)||reserve.get(i.id)===units[n].hero.key);const r=buildUnit(units[n],mine);out.push(r);if(r.items){const ids=new Set(r.items.map(i=>i.id));pool=pool.filter(i=>!ids.has(i.id))}}
+ if(document.getElementById('oSpd').checked)repair(out,pool);
  pg.style.width='100%';gm.textContent=`Done: ${out.filter(r=>r.items).length} heroes geared.`;RES=out;go.disabled=false;showResults()}
 /* ---------- locator ---------- */
 const OPK={att_rate:'AttackPercent',max_hp_rate:'HealthPercent',def_rate:'DefensePercent',att:'Attack',max_hp:'Health',def:'Defense',speed:'Speed',res:'EffectResistancePercent',cri:'CriticalHitChancePercent',cri_dmg:'CriticalHitDamagePercent',acc:'EffectivenessPercent'};
 const READ={Attack:'Flat Atk',AttackPercent:'Attack %',Defense:'Flat Def',DefensePercent:'Defense %',Health:'Flat HP',HealthPercent:'Health %',Speed:'Speed',CriticalHitChancePercent:'Crit Chance',CriticalHitDamagePercent:'Crit Damage',EffectivenessPercent:'Effectiveness',EffectResistancePercent:'Effect Resistance'};
 const subSum=(it,t)=>{if(it.op){let s=0;it.op.slice(1).forEach(e=>{if(OPK[e[0]]===t)s+=parseFloat(e[1])||0});return s}const x=it.subs.find(s=>s.type===t);return x?x.value:0};
 function locate(it){const pool=INV.items.filter(i=>i.slot===it.slot);let best=null;for(const s of it.subs){const ord=pool.slice().sort((a,b)=>subSum(b,s.type)-subSum(a,s.type)||b.ig-a.ig);const idx=ord.indexOf(it);if(!best||idx<best.idx)best={idx,t:s.type}}return best?{slot:it.slot,sort:READ[best.t]||best.t,index:best.idx,of:pool.length}:null}
+/* ---------- gear analysis ---------- */
+async function analyze(){const gm=document.getElementById('gmsg'),pg=document.getElementById('pg');REC={};
+ const own={};Object.values(INV.heroes).forEach(h=>{if(HN[h.name])(own[h.name]=own[h.name]||[]).push(h)});const cnt=k=>INV.items.filter(i=>i.holder===k).length;
+ const units=H.filter(h=>own[h.name]).map(h=>({h,hero:own[h.name].sort((a,b)=>cnt(b.key)-cnt(a.key))[0],keep:true,spd:false,quick:true}));
+ let pool=INV.items.filter(i=>i.enh>=15);
+ for(let n=0;n<units.length;n++){if(n%5===0){gm.textContent=`Analyzing your gear: ${n} of ${units.length} heroes`;pg.style.width=(n/units.length*100)+'%';await new Promise(r=>setTimeout(r,0))}
+  const u=units[n],r=buildUnit(u,pool);if(!r.items){REC[u.h.name]={ok:false,why:'not enough +15 gear in its sets'};continue}
+  const ids=new Set(r.items.map(i=>i.id));pool=pool.filter(i=>!ids.has(i.id));
+  const P=r.P,s=r.st,why=[];const fast=P.fast||P.sp50>=170;
+  if(fast&&s.spd<P.sp25)why.push(`speed ${s.spd} vs top players' ${P.sp25}+`);
+  const sc=s[P.scale],dmg=sc*(P.crit?1+Math.min(s.cr,100)/100*(Math.max(s.cd,100)/100-1):1),ehp=s.hp*(1+s.def/300);
+  if(u.h.cat==='DPS'&&dmg<.8*P.dmg50)why.push(`damage ${Math.round(dmg/P.dmg50*100)}% of top players'`);
+  if(u.h.cat==='Tanks & Supports'&&ehp<.8*P.ehp50)why.push(`bulk ${Math.round(ehp/P.ehp50*100)}% of top players'`);
+  if(u.h.cat==='Debuffers'&&P.eff&&s.eff<P.eff[0])why.push(`effectiveness ${Math.round(s.eff)}% vs top players' ${P.eff[0]}%+`);
+  REC[u.h.name]={ok:!why.length,why:why.join(', ')}}
+ pg.style.width='0';gm.textContent='';
+ sel=new Set(H.filter(h=>REC[h.name]&&REC[h.name].ok).map(h=>h.name));LS.set('rgt_sel',[...sel])}
 /* ---------- picker UI ---------- */
-function drawPicker(){document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" data-cat="${esc(c)}">${esc(c)} <span style="opacity:.6">${H.filter(h=>h.cat===c&&sel.has(h.name)).length}</span></button>`).join('');
+function drawPicker(){document.getElementById('pickwrap').classList.toggle('hidden',!INV);document.getElementById('pickwait').classList.toggle('hidden',!!INV);document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" data-cat="${esc(c)}">${esc(c)} <span style="opacity:.6">${H.filter(h=>h.cat===c&&sel.has(h.name)).length}</span></button>`).join('');
  const owned=INV?new Set(Object.values(INV.heroes).map(h=>h.name)):null;
  document.getElementById('selcount').textContent=`${H.filter(h=>sel.has(h.name)&&(!owned||owned.has(h.name))).length} heroes picked`;
- document.getElementById('roster').innerHTML=H.filter(h=>h.cat===cat&&(!hq||h.name.toLowerCase().includes(hq))).map(h=>{const off=owned&&!owned.has(h.name);return `<button class="hero ${sel.has(h.name)&&!off?'on':''} ${off?'off':''}" data-h="${esc(h.name)}" ${off?'disabled':''}>${crest(h.el,h.cls,h.name)}<span><span class="nm2">${esc(h.name)}</span><small>#${h.rank} · ${esc(EN[h.el]||'')} ${esc(CN[h.cls]||'')}${off?' · not owned':''}</small></span><span class="box">✓</span></button>`}).join('');
+ document.getElementById('roster').innerHTML=H.filter(h=>h.cat===cat&&(!hq||h.name.toLowerCase().includes(hq))).map(h=>{const off=owned&&!owned.has(h.name);return `<button class="hero ${sel.has(h.name)&&!off?'on':''} ${off?'off':''}" data-h="${esc(h.name)}" ${off?'disabled':''}>${crest(h.el,h.cls,h.name)}<span><span class="nm2">${esc(h.name)}</span><small>#${h.rank} · ${esc(EN[h.el]||'')} ${esc(CN[h.cls]||'')}${off?' · not owned':''}</small>${!off&&REC&&REC[h.name]?(REC[h.name].ok?'<span class="fit ok">Fits your gear</span>':`<span class="fit no" title="${esc(REC[h.name].why)}">Short on gear: ${esc(REC[h.name].why)}</span>`):''}</span><span class="box">✓</span></button>`}).join('');
+ if(REC){const ow=H.filter(h=>h.cat===cat&&REC[h.name]),ok=ow.filter(h=>REC[h.name].ok).length;document.getElementById('recline').textContent=`Your gear supports ${ok} of the ${ow.length} ${cat} you own at top-player level, most-picked first. Those are selected for you; change anything you like.`}else document.getElementById('recline').textContent='';
  document.getElementById('go').disabled=!INV;document.getElementById('calcp').textContent=INV?'Ready: every picked hero you own is geared, most-picked first.':'Import a file to start.';track()}
-function track(){const n=H.filter(h=>sel.has(h.name)).length;const st=[n>0,!!INV,!!RES];['t1','t2','t3'].forEach((id,i)=>{const e=document.getElementById(id);e.className='tstep'+(st[i]?' done':'')+(!st[i]&&st.slice(0,i).every(Boolean)?' now':'')});
- document.getElementById('t1s').textContent=n?n+' picked':'By role';document.getElementById('t2s').textContent=INV?INV.kind:'Fribbels or Aria';
+function track(){const n=H.filter(h=>sel.has(h.name)).length;const st=[!!INV,!!INV&&n>0,!!RES];['t1','t2','t3'].forEach((id,i)=>{const e=document.getElementById(id);e.className='tstep'+(st[i]?' done':'')+(!st[i]&&st.slice(0,i).every(Boolean)?' now':'')});
+ document.getElementById('t1s').textContent=INV?INV.kind:'Fribbels or Aria';document.getElementById('t2s').textContent=INV?n+' picked':'We suggest which';
  document.getElementById('t3s').textContent=RES?RES.filter(r=>r.items).reduce((a,r)=>a+moves(r).length,0)+' moves':'Move checklist'}
 /* ---------- results UI ---------- */
 const fmt=n=>Math.round(n).toLocaleString();
@@ -322,11 +364,12 @@ function drawResults(){const R=RES.filter(r=>r.items),all=R.flatMap(moves),d=all
  if(view==='unit')h=R.filter(r=>match(r)&&!(hide&&moves(r).every(m=>done[m.k]))).map(card).join('');else h=bySource(all.filter(m=>match(m.r)&&!(hide&&done[m.k])));
  document.getElementById('list').innerHTML=h||`<p class="empty">${hide?'Nothing left to move. Untick "Hide finished" to see every hero.':'No heroes match.'}</p>`}
 /* ---------- events ---------- */
-async function load(f){const m=document.getElementById('fmsg');m.className='msg';m.textContent='Reading '+f.name+'…';try{const txt=await f.text();INV=parse(txt);const own=new Set(Object.values(INV.heroes).map(h=>h.name));m.className='msg ok';m.textContent=`${INV.kind}: ${INV.items.filter(i=>i.enh>=15).length} pieces at +15, ${H.filter(h=>own.has(h.name)).length} of ${H.length} meta heroes owned.${INV.exact?' Imprints, exclusive equipment and artifacts included.':' No artifacts or imprints in this file type: SSS imprint assumed, artifacts left out.'}`;RES=null;document.getElementById('results').classList.add('hidden');document.getElementById('picker').classList.remove('hidden');drawPicker()}catch(e){INV=null;m.className='msg err';m.textContent=e.message;drawPicker()}}
+async function load(f){const m=document.getElementById('fmsg');m.className='msg';m.textContent='Reading '+f.name+'…';try{const txt=f.text?await f.text():await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsText(f)});INV=parse(txt);const own=new Set(Object.values(INV.heroes).map(h=>h.name));m.className='msg ok';m.textContent=`${INV.kind}: ${INV.items.filter(i=>i.enh>=15).length} pieces at +15, ${H.filter(h=>own.has(h.name)).length} of ${H.length} meta heroes owned.${INV.exact?' Imprints, exclusive equipment and artifacts included.':' No artifacts or imprints in this file type: SSS imprint assumed, artifacts left out.'}`;RES=null;document.getElementById('results').classList.add('hidden');document.getElementById('picker').classList.remove('hidden');drawPicker();document.getElementById('go').disabled=true;await analyze();drawPicker()}catch(e){INV=null;m.className='msg err';m.textContent=e.message;drawPicker()}}
 document.getElementById('file').onchange=e=>{if(e.target.files[0])load(e.target.files[0])};
 const dr=document.getElementById('drop');dr.ondragover=e=>{e.preventDefault();dr.classList.add('on')};dr.ondragleave=()=>dr.classList.remove('on');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('on');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])};
 document.getElementById('go').onclick=run;document.getElementById('back').onclick=()=>{document.getElementById('results').classList.add('hidden');document.getElementById('picker').classList.remove('hidden');drawPicker()};
 document.getElementById('all').onclick=()=>{H.filter(h=>h.cat===cat).forEach(h=>sel.add(h.name));LS.set('rgt_sel',[...sel]);drawPicker()};
+document.getElementById('rec').onclick=()=>{if(!REC)return;H.filter(h=>h.cat===cat).forEach(h=>REC[h.name]&&REC[h.name].ok?sel.add(h.name):sel.delete(h.name));LS.set('rgt_sel',[...sel]);drawPicker()};
 document.getElementById('none').onclick=()=>{H.filter(h=>h.cat===cat).forEach(h=>sel.delete(h.name));LS.set('rgt_sel',[...sel]);drawPicker()};
 document.getElementById('top10').onclick=()=>{H.filter(h=>h.cat===cat).forEach((h,i)=>i<10?sel.add(h.name):sel.delete(h.name));LS.set('rgt_sel',[...sel]);drawPicker()};
 document.getElementById('vu').onclick=()=>{view='unit';drawResults()};document.getElementById('vs').onclick=()=>{view='src';drawResults()};
