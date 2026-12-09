@@ -7,8 +7,8 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <script>try{var t=JSON.parse(localStorage.getItem("rgt_theme")||"\"auto\"");if(t==="light"||t==="dark")document.documentElement.style.colorScheme=t}catch(e){}</script>
 <link rel="apple-touch-icon" href="favicon.png">
-<meta name="claude:search" content="An Epic Seven RTA gear optimizer that runs in the browser. You pick which meta heroes to gear by role, import a Fribbels save or an Aria's Inventory export, and it builds each hero in meta sets against top-player stat ranges, counting imprints, exclusive equipment and artifacts. Results are a gear move checklist with inventory positions, in a clean dark app layout with a sticky calculate bar.">
-<meta name="description" content="Free Epic Seven RTA gear optimizer. Import your Fribbels or Aria's Inventory file, pick your meta heroes, and get a move-by-move gear plan built on top-player sets and stats.">
+<meta name="claude:search" content="An Epic Seven RTA gear optimizer that runs in the browser. You pick which meta heroes to gear by role, import a Fribbels save, and it builds each hero in meta sets against top-player stat ranges, counting imprints, exclusive equipment and artifacts. Results are a gear move checklist with inventory positions, in a clean dark app layout with a sticky calculate bar.">
+<meta name="description" content="Free Epic Seven RTA gear optimizer. Import your Fribbels save, pick your meta heroes, and get a move-by-move gear plan built on top-player sets and stats.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -295,7 +295,7 @@ a.logo{color:inherit;text-decoration:none;border-radius:10px}a.logo:hover .lgimg
  <div class="hcopy">
   <span class="eyebrow">Free · Runs in your browser · Made by a Legend RTA player</span>
   <h1>Gear your RTA roster the way <em>Legend</em> players do.</h1>
-  <p class="lede">Drop in your Fribbels or Aria's Inventory file. The RTA Gear Tool builds every meta hero you own toward what Legend players actually run, keeps your speed tunes, and gives you a move-by-move checklist to follow in game.</p>
+  <p class="lede">Drop in your Fribbels autosave. The RTA Gear Tool builds every meta hero you own toward what Legend players actually run, keeps your speed tunes, and gives you a move-by-move checklist to follow in game.</p>
   <div class="ctas"><a class="btn big" id="startbtn" href="#start">Start with your gear</a><a class="btn ghost big" href="#how2">How it works</a></div>
   <p class="also">Also: <a href="#start" data-go="leg">see how your gear compares to Legend players</a> · <a href="#start" data-go="gw">gear a Guild War attack comp</a></p>
   <ul class="proof"><li><b>100</b><span>most-picked RTA heroes</span></li><li><b>Legend</b><span>league stat data</span></li><li><b>0</b><span>files sent anywhere</span></li></ul>
@@ -308,7 +308,7 @@ a.logo{color:inherit;text-decoration:none;border-radius:10px}a.logo:hover .lgimg
  </div>
 </div>
 <div class="howgrid" id="how2">
- <div class="hstep"><span class="hn">1</span><h3>Export your gear</h3><p>Use the gear.txt from Fribbels' scanner, your Fribbels save (Documents › FribbelsOptimizerSaves › autosave.json), or an Aria's Inventory export. A Fribbels save or Aria file also brings in imprints, exclusive equipment and artifacts.</p></div>
+ <div class="hstep"><span class="hn">1</span><h3>Export your gear</h3><p>Use your Fribbels save (Documents › FribbelsOptimizerSaves › autosave.json) or the gear.txt from Fribbels' scanner. A Fribbels save also brings in imprints, exclusive equipment and artifacts.</p></div>
  <div class="hstep"><span class="hn">2</span><h3>Pick your heroes</h3><p>Choose the DPS, tanks and supports, debuffers and openers you want geared. The tool checks your gear and tells you when gearing fewer heroes in a role gives clearly better builds.</p></div>
  <div class="hstep"><span class="hn">3</span><h3>Follow the plan</h3><p>Every piece to move, who it comes from and exactly where it sits in your inventory. Tick moves off as you go, copy the list to Discord, and come back later: your plan is saved in your browser.</p></div>
 </div>
@@ -321,10 +321,10 @@ a.logo{color:inherit;text-decoration:none;border-radius:10px}a.logo:hover .lgimg
 </section>
 <div id="start"></div>
 <section class="intro compact">
-<div class="track"><div class="tstep" id="t1"><b><span class="num">1</span>Import gear</b><small id="t1s">Fribbels or Aria</small></div><div class="tstep" id="t2"><b><span class="num">2</span>Pick heroes</b><small id="t2s">We suggest which</small></div><div class="tstep" id="t3"><b><span class="num">3</span>Get your plan</b><small id="t3s">Move checklist</small></div></div></section>
+<div class="track"><div class="tstep" id="t1"><b><span class="num">1</span>Import gear</b><small id="t1s">Fribbels save</small></div><div class="tstep" id="t2"><b><span class="num">2</span>Pick heroes</b><small id="t2s">We suggest which</small></div><div class="tstep" id="t3"><b><span class="num">3</span>Get your plan</b><small id="t3s">Move checklist</small></div></div></section>
 <div class="main">
 <aside class="side">
-<div class="card0"><h2>Import your gear</h2><p>Fribbels autosave.json, Fribbels gear.txt, or an Aria's Inventory export.</p>
+<div class="card0"><h2>Import your gear</h2><p>Your Fribbels autosave.json or gear.txt.</p>
 <label class="drop" id="drop"><input type="file" id="file" accept=".json,.txt,application/json,text/plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><b>Choose a file</b><small>or drop it here</small></label><div class="msg" id="fmsg">Your file stays on this device.</div></div>
 <div class="card0"><h2>Options</h2><div class="opts"><label style="display:block">Compare gear against<select id="cmp" style="display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px"><option value="3">Top 10% of players</option><option value="2" selected>Top 25% of players</option><option value="1">Top 50% of players</option></select></label><label><input type="checkbox" id="oSpd" checked><span><b>Protect speed</b><small>Openers never get slower. Everyone else stays at or above their speed target, or their current speed if that's lower.</small></span></label><label><input type="checkbox" id="oKeep"><span><b>Keep good builds</b><small>Leave a hero's current gear on when it already scores as well.</small></span></label><label><input type="checkbox" id="oFree"><span><b>Only free gear</b><small>Use only unequipped gear and gear on heroes you picked.</small></span></label></div></div>
 </aside>
@@ -355,7 +355,7 @@ a.logo{color:inherit;text-decoration:none;border-radius:10px}a.logo:hover .lgimg
 </section>
 </div>
 <footer id="how"><div><b>How heroes are geared</b><p>Each hero is geared by its archetype (for example Opener Eff, Mid Speed DPS, HP Bruiser (Destruction), Speed Tank Res): the archetype sets which stats matter and how much, the set it must run, preferred second sets and allowed main stats. Each weighted stat is aimed at what the top 25% of players run (top 10% or 50% in Options): under their 25th percentile costs a lot, reaching the target is where the value is, and going past it adds little. Falling short of a target costs far more than going past it, and missing speed costs more than missing bulk. For openers every point of speed counts, and with Protect speed on they never get slower. After import the tool checks your picks and suggests gearing fewer heroes in a role when that gives clearly better builds.</p></div>
-<div><b>Data</b><p>Meta heroes and pick order from slendy.gg (top 500 players, 8 Dec 2026). Stat targets from the official Epic Seven match history (Legend league, Fall 2026 season), cross-referenced with Fribbels' hero library where we have it (24 heroes: the two are averaged), and adjusted toward a set of high-ranked RTA builds. Above the official charts' top range (for example speed over 270) the targets come from Fribbels' hero library or e7rtabot. Meta sets are the Legend league's most-used set combinations; artifacts are those of the ten players with the most games on each hero. Base stats, imprints and artifacts from Fribbels' hero data, plus the game for heroes it doesn't have yet. A Fribbels gear.txt has no artifacts or imprints, so with that file every hero is assumed SSS with no artifact.</p></div>
+<div><b>Data</b><p>Meta heroes and pick order from slendy.gg (top 500 players, 8 Dec 2026). Stat targets from the official Epic Seven match history (Legend league, Fall 2026 season), cross-referenced with Fribbels' hero library where we have it (24 heroes: the two are averaged), and adjusted toward a set of high-ranked RTA builds. Above the official charts' top range (for example speed over 270) the targets come from Fribbels' hero library and high-ranked player builds. Meta sets are the Legend league's most-used set combinations; artifacts are those of the ten players with the most games on each hero. Base stats, imprints and artifacts from Fribbels' hero data, plus the game for heroes it doesn't have yet. A Fribbels gear.txt has no artifacts or imprints, so with that file every hero is assumed SSS with no artifact.</p></div>
 <div><b>Finding a piece</b><p>Under each piece is its spot in the in-game inventory for that slot, sorted by the stat shown, highest first, counting from the top left. Set "Inventory items per row" to match your screen.</p><p>Fan-made tool, not affiliated with Smilegate.</p></div></footer>
 </div>
 <div class="dock"><div class="wrap"><div class="info"><b id="selcount">0 heroes picked</b><small id="calcp">Import a file to start.</small><small id="gmsg"></small><div class="prog"><i id="pg"></i></div></div><button class="btn ghost hidden" id="back">Change heroes</button><button class="btn" id="go" disabled>Calculate plan</button></div></div>
@@ -392,21 +392,21 @@ function bonusFrom(h,imp,ee,art){const b={atk:0,hp:0,def:0,atkp:0,hpp:0,defp:0,c
  if(ee)ee.forEach(e=>add(e[0],e[1]));
  if(art){b.atk+=art[0];b.def+=art[1];b.hp+=art[2]}
  return b}
-/* Aria's export guesses the slot from the main stat, so a ring or boots with flat Attack comes out as a weapon; the item code names the real slot */
+/* some exports guess the slot from the main stat, so a ring or boots with flat Attack comes out as a weapon; the item code names the real slot */
 const SLOTL={w:'Weapon',h:'Helmet',a:'Armor',n:'Necklace',r:'Ring',b:'Boots'};
 function slotOf(code){code=String(code||'');let m=code.match(/\d([whanrb])(?![a-z])/g);if(m)return SLOTL[m[m.length-1].slice(-1)];m=code.match(/_([whanrb])(?=_|$)/g);if(m)return SLOTL[m[m.length-1].slice(-1)];return null}
-function parse(txt){let o;try{o=JSON.parse(txt)}catch(e){throw new Error("That file isn't valid JSON. Use a Fribbels autosave.json, a Fribbels gear.txt, or an Aria's Inventory export.")}
- if(!o||!Array.isArray(o.items)||!Array.isArray(o.heroes))throw new Error("This file has no gear list. Use a Fribbels autosave.json, a Fribbels gear.txt, or an Aria's Inventory export.");
+function parse(txt){let o;try{o=JSON.parse(txt)}catch(e){throw new Error("That file isn't valid JSON. Use your Fribbels autosave.json or gear.txt.")}
+ if(!o||!Array.isArray(o.items)||!Array.isArray(o.heroes))throw new Error("This file has no gear list. Use your Fribbels autosave.json or gear.txt.");
  const heroes={},items=[];let kind,exact=true;
  const setN=s=>String(s||'').replace(/Set$/,'');
- if(String(o.schema||'').startsWith('e7rb_inventory')){kind="Aria's Inventory";
+ if(String(o.schema||'').startsWith('e7rb_inventory')){kind='Inventory export';
   o.heroes.forEach(x=>{const n=BD.names[x.code]||x.code,h=heroOf(n);let imp=null;if(h&&x.imprint_grade){const L=GR[h.rar]||GR[5];imp=L[Math.min(x.imprint_grade,L.length)-1]}
    let art=null;if(x.artifact){const a=BD.art[x.artifact.code],m=1+.4*(x.artifact.level||0);art=a?[a[1]*m,a[2]*m,a[3]*m]:[(x.artifact.att||0)*m,0,(x.artifact.max_hp||0)*m]}
    const ee=x.ee&&x.ee.stat?[[x.ee.stat,['att','max_hp','def','speed'].includes(x.ee.stat)?x.ee.value:x.ee.value/100]]:null;
-   heroes[x.unit_id]={key:x.unit_id,name:n,bonus:bonusFrom(h,imp,ee,art)}});
+   heroes[x.unit_id]={key:x.unit_id,name:n,bonus:bonusFrom(h,imp,ee,art),art:art?{n:x.artifact&&BD.art[x.artifact.code]?BD.art[x.artifact.code][0]:'Artifact',v:art}:null}});
   o.items.forEach(i=>items.push({id:String(i.id),slot:slotOf(i.code)||i.gear,set:setN(i.set),rank:i.rank,enh:i.enhance,main:i.main,subs:i.substats||[],holder:i.equipped_unit_id?String(i.equipped_unit_id):null,ig:+i.id||0,op:null}))}
  else if(o.heroes.length&&('aeiAtk' in o.heroes[0]||'artifactName' in o.heroes[0])){kind='Fribbels save';
-  o.heroes.forEach(x=>{const n=x.name;heroes[x.id]={key:x.id,name:n,bonus:{atk:+x.aeiAtk||0,hp:+x.aeiHp||0,def:+x.aeiDef||0,atkp:+x.aeiAtkPercent||0,hpp:+x.aeiHpPercent||0,defp:+x.aeiDefPercent||0,cr:+x.aeiCr||0,cd:+x.aeiCd||0,eff:+x.aeiEff||0,res:+x.aeiRes||0,spd:+x.aeiSpeed||0}}});
+  o.heroes.forEach(x=>{const n=x.name;heroes[x.id]={key:x.id,name:n,bonus:{atk:+x.aeiAtk||0,hp:+x.aeiHp||0,def:+x.aeiDef||0,atkp:+x.aeiAtkPercent||0,hpp:+x.aeiHpPercent||0,defp:+x.aeiDefPercent||0,cr:+x.aeiCr||0,cd:+x.aeiCd||0,eff:+x.aeiEff||0,res:+x.aeiRes||0,spd:+x.aeiSpeed||0},art:x.artifactName&&x.artifactName!=='None'?{n:x.artifactName,v:[+x.artifactAttack||0,+x.artifactDefense||0,+x.artifactHealth||0]}:null}});
   o.items.forEach(i=>items.push({id:String(i.ingameId||i.id),slot:i.gear,set:setN(i.set),rank:i.rank,enh:i.enhance,main:i.main,subs:i.substats||[],holder:i.equippedById||null,ig:+i.ingameId||0,op:i.op||null}))}
  else{kind='Fribbels gear.txt';exact=false;
   o.heroes.forEach(x=>{const n=x.name||BD.names[x.code]||x.code,h=heroOf(n);heroes[x.id]={key:String(x.id),name:n,bonus:bonusFrom(h,'SSS',h&&h.ee,null)}});
@@ -710,7 +710,7 @@ function drawPicker(){document.getElementById('pickwrap').classList.toggle('hidd
  {const a=ADV[cat],el=document.getElementById('recline');if(a&&a.none){const lab=['top 50%','top 25%','top 10%'][TP-1];el.textContent=`${a.fit.length} of the ${a.picked} ${cat} you picked reach ${lab} level. Gearing fewer of them wouldn't give the rest much more, so keep your picks; the gaps come from gear quality or build choices.`}else if(a){const lab=['top 50%','top 25%','top 10%'][TP-1];el.innerHTML=`<b>Tip:</b> you picked ${a.picked} ${esc(cat)}, but geared together only ${a.fit.length} reach ${lab} level. Gear just those ${a.fit.length} and they average ${a.dS>=0?'+':''}${Math.round(a.dS)} speed and ${a.dF>=0?'+':''}${Math.round(a.dF*100)}% on their archetype stats. <button class="chip" id="applyadv" style="min-height:30px;margin-left:6px">Gear only those ${a.fit.length}</button>`}else el.textContent=REC?`Your picks in ${cat} look good for your gear.`:''}
  document.getElementById('go').disabled=!INV;document.getElementById('calcp').textContent=INV?'Ready: every picked hero you own is geared, gear goes where it helps most.':'Import a file to start.';track()}
 function track(){const n=H.filter(h=>sel.has(h.name)).length;const st=[!!INV,!!INV&&n>0,!!RES];['t1','t2','t3'].forEach((id,i)=>{const e=document.getElementById(id);e.className='tstep'+(st[i]?' done':'')+(!st[i]&&st.slice(0,i).every(Boolean)?' now':'')});
- document.getElementById('t1s').textContent=INV?INV.kind:'Fribbels or Aria';document.getElementById('t2s').textContent=INV?n+' picked':'We suggest which';
+ document.getElementById('t1s').textContent=INV?INV.kind:'Fribbels save';document.getElementById('t2s').textContent=INV?n+' picked':'We suggest which';
  document.getElementById('t3s').textContent=RES?RES.filter(r=>r.items).reduce((a,r)=>a+moves(r).length,0)+' moves':'Move checklist'}
 /* ---------- results UI ---------- */
 const fmt=n=>Math.round(n).toLocaleString();
@@ -817,15 +817,15 @@ const GWA=[
  {g:'MCD (50% Crit and No Crit)',n:'240 Speed Max MCD 50% Crit (Fervor)',h:'Vigilante Leader Glenn',m:'mcd',cr:50,spd:240,req:['Fervor'],dmg:{tor:1,pen:1,fer:1}},
  {g:'MCD (50% Crit and No Crit)',n:'Base Speed Max MCD No Crit',h:'Successor Taeyou',m:'mcd',dmg:{tor:1,pen:1}},
  {g:'MCD (50% Crit and No Crit)',n:'Base Speed Max MCD No Crit (Fervor)',h:'Successor Taeyou',m:'mcd',req:['Fervor'],dmg:{tor:1,pen:1,fer:1}},
- {g:'MCD (50% Crit and No Crit)',n:'200 Speed Warfare No Crit Max MCD',h:'Mei Lin',m:'mcd',spd:200,req:['Warfare'],dmg:{tor:1,pen:1}},
+ {g:'MCD (50% Crit and No Crit)',n:'Warfare No Crit Max MCD',h:'Mei Lin',m:'mcd',spd:222,req:['Warfare','Penetration'],dmg:{tor:1,pen:1}},
  {g:'Attack',n:'200 Speed Torrent Hecate',h:'Hecate',m:'atk',spd:200,req:['Torrent']},
  {g:'Attack',n:'200 Speed Pursuit Hecate',h:'Hecate',m:'atk',spd:200,req:['Pursuit']}];
 GWA.forEach((a,i)=>a.id='g'+i);
 /* Mart's attack comps, as archetype names per slot (team 1 then team 2) */
-const GWC=[['Attack Comp #1',['220 Speed Max EHP','Top Effect Resist','200 Speed Warfare Dark Corvus'],['180 Speed Prot Tank','Pure Tank','200 Speed Warfare No Crit Max MCD']],
- ['Attack Comp #2',['Top Speed','200 Speed Torrent Hecate','240 Speed Max MCD (No Pen)'],['220 Speed Max EHP','Top Effect Resist','200 Speed Warfare No Crit Max MCD']],
+const GWC=[['Attack Comp #1',['220 Speed Max EHP','Top Effect Resist','200 Speed Warfare Dark Corvus'],['180 Speed Prot Tank','Pure Tank','Warfare No Crit Max MCD']],
+ ['Attack Comp #2',['Top Speed','200 Speed Torrent Hecate','240 Speed Max MCD (No Pen)'],['220 Speed Max EHP','Top Effect Resist','Warfare No Crit Max MCD']],
  ['Attack Comp #3',['Top Speed Real RNL (85% Crit Chance)','Base Speed Max MCD','240 Speed Max MCD (No Pen)'],['Top Speed','200 Speed Torrent Hecate','240 Speed Max MCD (No Pen)']],
- ['Attack Comp #4',['Pure Tank','Prot HP Tank','Base Speed Warfare Dark Corvus'],['220 Speed Max EHP','220 Speed Max EHP','200 Speed Warfare No Crit Max MCD']]];
+ ['Attack Comp #4',['Pure Tank','Prot HP Tank','Base Speed Warfare Dark Corvus'],['220 Speed Max EHP','220 Speed Max EHP','Warfare No Crit Max MCD']]];
 /* RTA archetypes (Gear vs Legend): speed floor, sets and crit/resistance floors come from what Legend players run on the hero */
 const RTAA=[{n:'Pure Tank',h:'Estelle',m:'ehp',f:'tank'},{n:'Speed Prot Tank',h:'Lisette',m:'hp',f:'tank'},{n:'Speed Max EHP',h:'Lady of the Scales',m:'ehp',resF:1,f:'tank'},
  {n:'Speed Max EHP',h:'Salome',m:'ehp',f:'tank'},{n:'Resist Tank',h:'Empyrean Ilynav',m:'ehp',resF:1,f:'tank'},{n:'Warfare Tank',h:'Dark Corvus',m:'hp',f:'tank'},
@@ -939,6 +939,11 @@ const GWS=LS.get('rgt_gw',{slots:[{},{},{},{},{},{}],free:false});let GWR=null,g
 const ownedNames=()=>{const s=new Set();Object.values(INV.heroes).forEach(h=>{if(heroOf(h.name))s.add(h.name)});return [...s].sort()};
 const ownedHero=n=>{const L=Object.values(INV.heroes).filter(h=>h.name===n);const cnt=k=>INV.items.filter(i=>i.holder===k).length;return L.sort((a,b)=>cnt(b.key)-cnt(a.key))[0]||null};
 const archByName=n=>GWA.find(a=>a.n===n);
+/* artifacts: the hero's own by default; another one (at +30) or none can be picked per slot. Only an artifact's Attack, Defense and HP count */
+const ART=Object.entries(BD.art).map(([c,v])=>({c,n:v[0],v:[v[1]*13,v[2]*13,v[3]*13],cls:{w:'warrior',r:'ranger',a:'assassin',m:'mage',h:'manauser',k:'knight'}[c[2]]||null})).sort((x,y)=>x.n.localeCompare(y.n));
+function withArt(hero,sel){const b={...hero.bonus};if(!sel)return b;const cur=hero.art;if(cur){b.atk-=cur.v[0];b.def-=cur.v[1];b.hp-=cur.v[2]}
+ if(sel!=='none'){const e=ART.find(x=>x.c===sel);if(e){b.atk+=e.v[0];b.def+=e.v[1];b.hp+=e.v[2]}}return b}
+const artLab=e=>`${e.n} (${[e.v[0]&&'ATK '+Math.round(e.v[0]),e.v[1]&&'DEF '+Math.round(e.v[1]),e.v[2]&&'HP '+Math.round(e.v[2])].filter(Boolean).join(', ')})`;
 function gwSave(){LS.set('rgt_gw',GWS)}
 function drawGW(){const box=document.getElementById('gwbody');if(!INV){box.innerHTML='<div class="card0"><p style="margin:0">Import your gear first (Import your gear, on the left).</p></div>';return}
  const names=ownedNames();const groups=[...new Set(GWA.map(a=>a.g))];
@@ -946,14 +951,18 @@ function drawGW(){const box=document.getElementById('gwbody');if(!INV){box.inner
  const slot=k=>{const s=GWS.slots[k],h=s.h?heroOf(s.h):null,a=s.a?GWA.find(x=>x.id===s.a):null,own=s.h&&names.includes(s.h);
   return `<div class="gwslot s${k%3}">${h?crest(h.el,h.cls,h.name).replace('class="crest"','class="crest big"'):'<div class="crest big empty">+</div>'}
   <input class="gwh" data-k="${k}" list="gwnames" placeholder="Hero" value="${esc(s.h||'')}" aria-label="Hero for slot ${k%3+1}">${aSel(k)}
+  ${artSel(k,h,own?ownedHero(s.h):null)}
   <small class="${s.h&&!own?'bad':''}">${s.h&&!own?"You don't own this hero":a?esc(rules(a)):'&nbsp;'}</small></div>`};
- box.innerHTML=`<div class="gwtop"><div><p class="eyebrow">Guild War</p><h2>Gear an attack comp</h2><p class="msg">Pick three heroes for each team and the archetype each one should be built as. The six heroes are geared together from all your +15 gear, with no piece shared between them, and you get a move list like the RTA plan.</p></div>
+ const artSel=(k,h,hero)=>{const s=GWS.slots[k],cur=hero&&hero.art?hero.art.n:null,mine=h?ART.filter(e=>e.cls===h.cls):[],rest=ART.filter(e=>!e.cls);
+  return `<select class="gwart" data-k="${k}" aria-label="Artifact"><option value="">${cur?'Own artifact: '+esc(cur):'Own artifact: none'}</option><option value="none" ${s.art==='none'?'selected':''}>No artifact</option>${mine.length?`<optgroup label="${esc(CN[h.cls]||'Class')} artifacts (+30)">${mine.map(e=>`<option value="${e.c}" ${s.art===e.c?'selected':''}>${esc(artLab(e))}</option>`).join('')}</optgroup>`:''}<optgroup label="Other artifacts (+30)">${rest.map(e=>`<option value="${e.c}" ${s.art===e.c?'selected':''}>${esc(artLab(e))}</option>`).join('')}</optgroup></select>`};
+ box.innerHTML=`<div class="gwtop"><div><p class="eyebrow">Guild War</p><h2>Gear an attack comp</h2><p class="msg">Pick three heroes for each team, the archetype each one should be built as, and their artifact. The six heroes are geared together from all your +15 gear, with no piece shared between them, and you get a move list like the RTA plan.</p></div>
  <div class="bar" style="margin:0">${GWC.map((c,i)=>`<button class="chip gwp" data-i="${i}">${esc(c[0])}</button>`).join('')}<button class="chip" id="gwclear">Clear</button></div></div>
  <datalist id="gwnames">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
  <div class="gwteams">${[0,1].map(t=>`<div class="gwteam"><p class="gwlab">Team ${t+1}</p><div class="gwtri">${[0,1,2].map(j=>slot(t*3+j)).join('')}</div></div>`).join('')}</div>
  <div class="bar" style="justify-content:center"><label class="chip" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="gwfree" ${GWS.free?'checked':''} style="accent-color:var(--acc)"> Don't take gear from my other heroes</label><button class="btn" id="gwgo">Gear these heroes</button></div>
  <p class="msg" id="gwmsg" style="text-align:center"></p><div id="gwres"></div>`;
- box.querySelectorAll('.gwh').forEach(el=>el.onchange=()=>{GWS.slots[+el.dataset.k].h=el.value.trim();GWR=null;gwSave();drawGW()});
+ box.querySelectorAll('.gwh').forEach(el=>el.onchange=()=>{GWS.slots[+el.dataset.k].h=el.value.trim();GWS.slots[+el.dataset.k].art='';GWR=null;gwSave();drawGW()});
+ box.querySelectorAll('.gwart').forEach(el=>el.onchange=()=>{GWS.slots[+el.dataset.k].art=el.value;GWR=null;gwSave();drawGW()});
  box.querySelectorAll('.gwa').forEach(el=>el.onchange=()=>{const s=GWS.slots[+el.dataset.k];s.a=el.value;const a=GWA.find(x=>x.id===el.value);if(a&&!s.h&&names.includes(a.h))s.h=a.h;GWR=null;gwSave();drawGW()});
  box.querySelectorAll('.gwp').forEach(b=>b.onclick=()=>{const c=GWC[+b.dataset.i],L=[...c[1],...c[2]];const used=new Set();
   GWS.slots=L.map(n=>{const a=archByName(n);let h=a&&names.includes(a.h)&&!used.has(a.h)?a.h:'';if(h)used.add(h);return{a:a?a.id:'',h}});GWR=null;gwSave();drawGW();
@@ -965,7 +974,7 @@ function drawGW(){const box=document.getElementById('gwbody');if(!INV){box.inner
 async function runGW(){const msg=document.getElementById('gwmsg');const units=[];const seen=new Set();
  for(const [k,s] of GWS.slots.entries()){if(!s.h&&!s.a)continue;const a=GWA.find(x=>x.id===s.a),hero=s.h?ownedHero(s.h):null,h=s.h?heroOf(s.h):null;
   if(!a||!hero||!h){msg.textContent=`Slot ${k%3+1} of team ${Math.floor(k/3)+1} needs a hero you own and an archetype.`;return}
-  if(seen.has(hero.key)){msg.textContent=`${s.h} is in two slots. Each hero can only be used once.`;return}seen.add(hero.key);units.push({k,a,hero,h,B:baseOf(h),bn:hero.bonus})}
+  if(seen.has(hero.key)){msg.textContent=`${s.h} is in two slots. Each hero can only be used once.`;return}seen.add(hero.key);units.push({k,a,hero,h,B:baseOf(h),bn:withArt(hero,s.art),art:s.art})}
  if(!units.length){msg.textContent='Pick at least one hero and archetype.';return}
  msg.textContent='Gearing…';await new Promise(r=>setTimeout(r,0));
  const keys=new Set(units.map(u=>u.hero.key));let pool=gearPool().filter(i=>!GWS.free||!i.holder||keys.has(i.holder));
@@ -985,7 +994,7 @@ function drawGWRes(){const box=document.getElementById('gwres');if(!box||!GWR)re
  box.innerHTML=`<div class="bar"><span class="pill">${left} of ${all.length} moves left</span><button class="chip" id="gwcopy">Copy move list</button></div>${GWR.map(u=>{const r=u.r,a=u.a;if(!r)return `<article class="card"><div class="head"><p class="nm">${esc(u.h.name)}</p><div class="state"><span class="pill">No build possible</span></div></div></article>`;
   const ms=gwMoves(u),sets=activeSets(r.items.map(i=>i.set)).map(s=>`<span class="setc">${glyph(s)}${esc(s)}</span>`).join('');
   return `<article class="card open"><div class="head" style="cursor:default">${crest(u.h.el,u.h.cls,u.h.name)}<div><p class="nm">${esc(u.h.name)} <small style="color:var(--mut);font-weight:500">Team ${Math.floor(u.k/3)+1}</small></p><div class="sub"><span>${esc(a.n)}</span>${sets}</div></div><div class="state"><span class="row"><span class="fitp ${r.ok?'good':'bad'}">${mfmt(a,r.v)} ${esc(MET[a.m].lab)}</span><span class="pill ${ms.length?'':'ok'}">${ms.length?ms.length+' to move':'Ready'}</span></span><span class="spd">Speed ${r.st.spd}${r.ok?'':' · <span class="bad">misses a rule</span>'}</span></div></div>
-  <div class="body"><p class="msg" style="margin:0 0 8px">${esc(rules(a))} · Attack ${fmt(r.st.atk)} · HP ${fmt(r.st.hp)} · Defense ${fmt(r.st.def)} · Crit ${Math.round(r.st.cr)}% / ${Math.round(r.st.cd)}% · Eff ${Math.round(r.st.eff)}% · Res ${Math.round(r.st.res)}%</p><div class="tiles">${SLOTS.map(s=>{const i=r.items.find(x=>x.slot===s);const m=ms.find(m=>m.i===i);return gwTile(i,m)}).join('')}</div></div></article>`}).join('')}`;
+  <div class="body"><p class="msg" style="margin:0 0 8px">${esc(rules(a))} · Artifact: ${esc(u.art==='none'?'none':u.art?(ART.find(e=>e.c===u.art)||{}).n||'?':u.hero.art?u.hero.art.n:'none')} · Attack ${fmt(r.st.atk)} · HP ${fmt(r.st.hp)} · Defense ${fmt(r.st.def)} · Crit ${Math.round(r.st.cr)}% / ${Math.round(r.st.cd)}% · Eff ${Math.round(r.st.eff)}% · Res ${Math.round(r.st.res)}%</p><div class="tiles">${SLOTS.map(s=>{const i=r.items.find(x=>x.slot===s);const m=ms.find(m=>m.i===i);return gwTile(i,m)}).join('')}</div></div></article>`}).join('')}`;
  box.querySelectorAll('.tile[data-k]').forEach(el=>el.onclick=()=>{const k=el.dataset.k;gwDone[k]=!gwDone[k];LS.set('rgt_gwdone',gwDone);drawGWRes()});
  document.getElementById('gwcopy').onclick=()=>{const lines=[];let n=0;GWR.filter(u=>u.r).forEach(u=>{const ms=gwMoves(u).filter(m=>!gwDone[m.k]);if(!ms.length)return;lines.push(`**${u.h.name}** (${u.a.n})`);
    ms.forEach(m=>{const i=m.i,hn=i.holder&&INV.heroes[i.holder]?INV.heroes[i.holder].name:'inventory',l=locate(i);n++;lines.push(`- ${i.slot} · ${i.set} · ${LAB[i.main.type]||i.main.type} ${i.main.value} — from ${hn}${l?` (sort by ${l.sort}, row ${Math.floor(l.index/LW)+1}, col ${l.index%LW+1})`:''}`)});lines.push('')});
