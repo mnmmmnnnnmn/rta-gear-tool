@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RTA Gear Tool</title>
 <link rel="icon" type="image/png" href="favicon.png">
+<script>try{var t=JSON.parse(localStorage.getItem("rgt_theme")||"\"auto\"");if(t==="light"||t==="dark")document.documentElement.style.colorScheme=t}catch(e){}</script>
 <link rel="apple-touch-icon" href="favicon.png">
 <meta name="claude:search" content="An Epic Seven RTA gear optimizer that runs in the browser. You pick which meta heroes to gear by role, import a Fribbels save or an Aria's Inventory export, and it builds each hero in meta sets against top-player stat ranges, counting imprints, exclusive equipment and artifacts. Results are a gear move checklist with inventory positions, in a clean dark app layout with a sticky calculate bar.">
 <meta name="description" content="Free Epic Seven RTA gear optimizer. Import your Fribbels or Aria's Inventory file, pick your meta heroes, and get a move-by-move gear plan built on top-player sets and stats.">
@@ -158,10 +159,60 @@ footer p{margin:6px 0 0}
 .mlab{color:var(--mut);margin-right:2px;min-width:0}
 .mchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--panel2)}
 .mchip svg{width:14px;height:14px}.mchip em{font-style:normal;color:var(--mut)}
+
+/* header image, theme switch */
+.lgimg{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--acc),0 2px 8px rgb(0 0 0/.25)}
+.theme{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;background:var(--panel);margin-left:14px}
+.theme button{border:0;background:none;color:var(--mut);border-radius:999px;padding:4px 10px;font:500 12.5px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center}
+.theme button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.theme button.on{background:var(--accbg);color:var(--ink)}
+.theme button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* once a file is in, the intro steps aside */
+.intro.compact{padding:18px 0 14px}.intro.compact>div:first-child{display:none}
+/* options read as title + one plain line */
+.opts label span b{display:block;font-weight:600;color:var(--ink)}
+.opts label span small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:2px}
+/* plan cards: fit pill and clearer headers */
+.fitp{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;background:var(--panel2);color:var(--mut)}
+.fitp.good{background:var(--okbg);color:var(--ok)}.fitp.low{background:var(--accbg);color:var(--warn)}.fitp.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.card .head:hover{background:color-mix(in srgb,var(--panel2) 60%,transparent)}
+.card .head .chev{width:18px;height:18px;color:var(--mut);transition:transform .15s}
+.card.open .head .chev{transform:rotate(180deg)}
+#rq{flex:1 1 220px;max-width:340px}
+.state{display:grid;justify-items:end;gap:4px}
+.state .row{display:flex;gap:6px;align-items:center}
+@media(max-width:700px){.theme{margin-left:8px}.links{display:none}}
+
+.resume{border-color:var(--acc);margin-bottom:14px}.resume p{margin:4px 0 0;color:var(--mut)}
+.dlg{position:fixed;inset:0;z-index:40;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px}
+.dlg .card0{width:min(640px,100%)}.dlg textarea{width:100%;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+.dlg.hidden{display:none}
+
+/* phones: keep the plan on screen beside the game */
+@media(max-width:600px){
+ nav .tag{display:none}.logo{font-size:15px;gap:8px}.lgimg{width:28px;height:28px}
+ .theme{margin-left:6px;padding:2px}.theme button{padding:3px 7px;font-size:12px}
+ .track{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .tstep{padding:7px 8px;border-radius:10px}.tstep b{font-size:12.5px;gap:5px;line-height:1.2}.tstep small{font-size:11px}
+ .tstep .num{width:18px;height:18px;font-size:11px;flex:none}
+ .intro.compact{padding:10px 0 8px}
+ .dock .wrap{flex-wrap:nowrap;gap:8px;min-height:56px;padding-top:6px;padding-bottom:6px}
+ .dock .info{flex:1 1 auto;min-width:0}.dock .info b{font-size:13.5px}
+ .dock #calcp{display:none}.dock #gmsg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+ .dock .btn{min-height:40px;padding:0 14px;font-size:14px}
+ #back:not(.hidden)~#go{display:none}
+ .sum{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sum div{padding:9px 11px}.sum b{font-size:21px}
+ .card .head{padding:10px}.card .state{grid-column:1/-1;justify-items:start;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+ .body{padding:0 10px 10px;padding-top:10px}
+ .tile{padding:8px}.tile .mst{font-size:15.5px}
+ .meta{font-size:12px}
+ #rq{max-width:none}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="var(--acc)"/><path d="M11 20l5-10 5 10M13 16.5h6" stroke="var(--onacc)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RTA Gear Tool <span class="tag">Beta</span></div><span class="sp"></span><span class="links"><a href="#how">How it works</a></span></div></nav>
+<nav><div class="wrap"><div class="logo"><img class="lgimg" src="favicon.png" alt="" onerror="this.nextElementSibling.style.display='';this.remove()"><svg style="display:none" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l12 7v14l-12 7-12-7V9z" fill="var(--acc)"/><path d="M11 20l5-10 5 10M13 16.5h6" stroke="var(--onacc)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RTA Gear Tool <span class="tag">Beta</span></div><span class="sp"></span><span class="links"><a href="#how">How it works</a></span><div class="theme" role="group" aria-label="Colour theme"><button data-theme="auto" title="Match my device">Auto</button><button data-theme="light" title="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sr">Light</span></button><button data-theme="dark" title="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="sr">Dark</span></button></div></div></nav>
 <div class="wrap">
 <section class="intro"><div><h1>Gear your RTA roster like the top 500.</h1><p class="lede">Import your gear, see which meta heroes it can support at top-player level, and get a move-by-move plan built on the sets and stats top players run. It counts imprints, exclusive equipment and artifacts, and runs entirely in your browser.</p></div>
 <div class="track"><div class="tstep" id="t1"><b><span class="num">1</span>Import gear</b><small id="t1s">Fribbels or Aria</small></div><div class="tstep" id="t2"><b><span class="num">2</span>Pick heroes</b><small id="t2s">We suggest which</small></div><div class="tstep" id="t3"><b><span class="num">3</span>Get your plan</b><small id="t3s">Move checklist</small></div></div></section>
@@ -169,10 +220,11 @@ footer p{margin:6px 0 0}
 <aside class="side">
 <div class="card0"><h2>Import your gear</h2><p>Fribbels autosave.json, Fribbels gear.txt, or an Aria's Inventory export.</p>
 <label class="drop" id="drop"><input type="file" id="file" accept=".json,.txt,application/json,text/plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><b>Choose a file</b><small>or drop it here</small></label><div class="msg" id="fmsg">Your file stays on this device.</div></div>
-<div class="card0"><h2>Options</h2><div class="opts"><label style="display:block">Compare gear against<select id="cmp" style="display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px"><option value="3">Top 10% of players</option><option value="2" selected>Top 25% of players</option><option value="1">Top 50% of players</option></select></label><label><input type="checkbox" id="oSpd" checked><span>Protect speed: openers are never made slower, and other heroes never drop below their speed target (or their current speed, if that's lower). Openers keep their gear, and everyone keeps their speed pieces</span></label><label><input type="checkbox" id="oKeep"><span>Keep a hero's current build when it already scores as well</span></label><label><input type="checkbox" id="oFree"><span>Only use gear that's unequipped or on heroes I picked</span></label></div></div>
+<div class="card0"><h2>Options</h2><div class="opts"><label style="display:block">Compare gear against<select id="cmp" style="display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:8px"><option value="3">Top 10% of players</option><option value="2" selected>Top 25% of players</option><option value="1">Top 50% of players</option></select></label><label><input type="checkbox" id="oSpd" checked><span><b>Protect speed</b><small>Openers never get slower. Everyone else stays at or above their speed target, or their current speed if that's lower.</small></span></label><label><input type="checkbox" id="oKeep"><span><b>Keep good builds</b><small>Leave a hero's current gear on when it already scores as well.</small></span></label><label><input type="checkbox" id="oFree"><span><b>Only free gear</b><small>Use only unequipped gear and gear on heroes you picked.</small></span></label></div></div>
 </aside>
 <section class="panel">
 <div id="picker">
+<div class="card0 resume hidden" id="resume"><h2>Pick up where you left off</h2><p></p><div class="bar" style="margin:10px 0 0"><button class="btn" id="resumego">Open saved plan</button><button class="chip" id="resumedel">Discard it</button></div></div>
 <div class="card0" id="pickwait"><h2>Start with your gear</h2><p style="margin:0;color:var(--mut)">Import your file on the left. The tool gears your picked heroes in pick-rate order and tells you where you'd get better builds by gearing fewer heroes in a role, for example only your fastest openers. Your picks are never changed unless you choose to.</p></div>
 <div id="pickwrap" class="hidden">
 <div class="bar"><div class="seg" id="cats"></div><input class="srch" id="hq" placeholder="Search heroes" aria-label="Search heroes"></div>
@@ -184,7 +236,9 @@ footer p{margin:6px 0 0}
 <div id="results" class="hidden">
 <div class="sum" id="sum"></div>
 <div class="bar"><div class="seg"><button id="vu" class="on">By pick rank</button><button id="vs">By speed</button></div><span id="rchips"></span></div>
-<div class="bar"><label class="chip" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="hide" checked style="accent-color:var(--acc)"> Hide finished</label><label class="chip" style="display:flex;gap:6px;align-items:center">Inventory items per row <input id="lw" type="number" min="3" max="12" value="5" style="width:3.2em;border:0;background:none"></label></div>
+<div class="bar"><input class="srch" id="rq" placeholder="Find a hero in your plan" aria-label="Find a hero in your plan"><button class="chip" id="copyb" title="Copy the moves left in this view, ready to paste into Discord">Copy move list</button><button class="chip" id="xall">Expand all</button><button class="chip" id="call">Collapse all</button><label class="chip" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="hide" checked style="accent-color:var(--acc)"> Hide finished</label><label class="chip" style="display:flex;gap:6px;align-items:center">Inventory items per row <input id="lw" type="number" min="3" max="12" value="5" style="width:3.2em;border:0;background:none"></label></div>
+<p class="msg" id="copymsg" style="margin:-6px 0 10px"></p><p class="msg" id="savedmsg" style="margin:-6px 0 10px"></p>
+<div class="dlg hidden" id="copydlg" role="dialog" aria-label="Move list"><div class="card0"><h2>Your move list</h2><p style="margin:0 0 8px;color:var(--mut)">Copying isn't allowed here, so select the text and copy it yourself (Ctrl+C or long-press).</p><textarea readonly rows="12"></textarea><div class="bar" style="margin:10px 0 0"><button class="btn" id="copyx">Close</button></div></div></div>
 <div class="list" id="list"></div>
 </div>
 </section>
@@ -212,7 +266,7 @@ const icon=c=>CI[c]?`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-w
 const crest=(el,cls,n)=>`<div class="crest" title="${esc((EN[el]||'')+' '+(CN[cls]||''))}" style="background:linear-gradient(145deg,color-mix(in srgb,${EL[el]||'var(--mut)'} 100%,#fff 12%),${EL[el]||'var(--mut)'})">${CI[cls]?icon(cls):esc(initials(n))}<img src="img/${slugN(n)}.png" alt="" loading="lazy" onerror="this.remove()"></div>`;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const H=BD.heroes, HN={};H.forEach(h=>HN[h.name]=h);
-let REC=null,ADV={},hq='',cat='DPS',sel=new Set(LS.get('rgt_sel',H.map(h=>h.name))),INV=null,RES=null,done=LS.get('rgt_done',{}),view='unit',role='',hide=true,LW=LS.get('rgt_lw',5),open={},locOpen={};
+let LASTTXT=null,LASTNAME='',REC=null,ADV={},hq='',cat='DPS',sel=new Set(LS.get('rgt_sel',H.map(h=>h.name))),INV=null,RES=null,done=LS.get('rgt_done',{}),view='unit',role='',hide=true,LW=LS.get('rgt_lw',5),open={},locOpen={};
 const K8=['atk','hp','def','cr','cd','eff','res','spd'];
 const FOUR=new Set(['Attack','Speed','Destruction','Lifesteal','Counter','Rage','Revenge','Injury','Protection','Reversal','Riposte','Warfare','Weakening']);
 const SUBT={Attack:['atk',0],AttackPercent:['atk',1],Health:['hp',0],HealthPercent:['hp',1],Defense:['def',0],DefensePercent:['def',1],CriticalHitChancePercent:['cr',0],CriticalHitDamagePercent:['cd',0],EffectivenessPercent:['eff',0],EffectResistancePercent:['res',0],Speed:['spd',0]};
@@ -265,8 +319,10 @@ const archOf=h=>h.arch;
 function profile(h){const A=BD.arch[h.arch]||BD.arch['Support'],B=baseOf(h),pc=h.pc||{},bench=h.bench;
  const w={};Object.entries({...A.w,...(h.xw||{})}).forEach(([k,v])=>{const x=WK[k];if(x&&v>0)w[x]=Math.max(w[x]||0,v)});
  /* resistance or effectiveness the archetype leaves out still counts when most Legend players build it (median 80+) */
+ /* heroes whose skills always crit: Legend players run little crit chance but high crit damage, so crit chance gets no weight */
+ const gcrit=!!(pc.cr&&pc.cd&&pc.cr[1]<=40&&pc.cd[1]>=280&&w.cr);if(gcrit)delete w.cr;
  const auto=[];['res','eff'].forEach(k=>{const p=pc[k],off=h.xw&&h.xw[k==='res'?'EffectResistancePercent':'EffectivenessPercent']===0;if(!w[k]&&!off&&p&&p[1]>=80){w[k]=.5;auto.push(k)}});
- const P={arch:h.arch,c:h.cat,w,scale:h.scale,lin:h.lin!=null?h.lin:LINA.has(h.arch),spdMax:h.spdMax||0,t:{}};
+ const P={arch:h.arch,c:h.cat,w,gcrit,scale:h.scale,lin:h.lin!=null?h.lin:LINA.has(h.arch),spdMax:h.spdMax||0,t:{}};
  for(const k of K8){const p=pc[k],b=bench?bench[k]:null;let T,lo,hi;
   if(p){T=p[TP];if(h.src!=='fribbels'&&b!=null)T=(T+b)/2;lo=Math.min(p[0],T*.97);hi=Math.max(p[3],T*1.02)}
   else if(b!=null){T=b;lo=b*.88;hi=b*1.08}else continue;
@@ -295,7 +351,7 @@ function score(P,s,sets){let v=0;const F=P.flo||{};
  if(P.lin){const d=s.spd-P.spT;v+=(P.w.spd||1)*(d>=0?.06*d:.25*d);if(s.spd<P.sp25)v-=6*(1-s.spd/P.sp25)}
  if(P.spdMin&&s.spd<P.spdMin)v-=P.lin?40+400*(1-s.spd/P.spdMin):5+60*(1-s.spd/P.spdMin);
  if(P.spdMax&&s.spd>P.spdMax)v-=5+2*(s.spd-P.spdMax);
- if(s.cr>100)v-=.4*(s.cr-100)/100;if(F.sc&&s[P.scale]<F.sc)v-=3+20*(1-s[P.scale]/F.sc);
+ if(s.cr>100)v-=.4*(s.cr-100)/100;if(P.gcrit&&s.cr>30)v-=.002*(s.cr-30); /* crit chance is wasted on heroes that always crit: leave those subs to heroes that need them */if(F.sc&&s[P.scale]<F.sc)v-=3+20*(1-s[P.scale]/F.sc);
  if(sets)activeSets(sets).forEach(a=>{if(P.top.has(a))v+=.15;else if(P.good.has(a))v+=.05});
  return v}
 function fitness(P,s){let v=0;for(const k in P.w){if(k==='spd'&&P.lin)continue;const T=P.t[k][1];const x=k==='cr'?Math.min(s.cr,100):s[k];v+=P.w[k]*Math.max(0,1-short(k,x,T)/(k==='spd'?8:20))}return v/P.wsum}
@@ -386,6 +442,35 @@ function orderOpeners(out,pool){const O=()=>out.filter(isOpener).sort((a,b)=>a.u
     else{const ids=new Set(L.items.map(i=>i.id));for(let k=pool.length-1;k>=0;k--)if(ids.has(pool[k].id))pool.splice(k,1)}}
    seen.push(L)}}
  out.forEach(r=>{if(r.items)r.v=score(r.P,r.st,r.items.map(i=>i.set))})}
+
+/* ---------- saved plan (IndexedDB: the imported file can be several MB) ---------- */
+const DB={open(){return new Promise((ok,no)=>{try{const r=indexedDB.open('rgt',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}})},
+ async get(k){const d=await this.open();return new Promise((ok,no)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})},
+ async set(k,v){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)})},
+ async del(k){const d=await this.open();return new Promise(ok=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>ok();t.onerror=()=>ok()})}};
+async function savePlan(){if(!LASTTXT||!RES)return;try{await DB.set('plan',{at:Date.now(),name:LASTNAME,txt:LASTTXT,tp:TP,res:RES.filter(r=>r.items).map(r=>({n:r.u.h.name,key:r.u.hero.key,ids:r.items.map(i=>i.id),pat:r.pat,kept:!!r.kept}))});const e=document.getElementById('savedmsg');if(e)e.textContent='Plan saved in this browser. You can close the page and pick up where you left off.'}catch(e){}}
+function restoreRes(saved){const byId=new Map(INV.items.map(i=>[i.id,i]));const out=[];
+ for(const x of saved.res){const h=HN[x.n],hero=INV.heroes[x.key];if(!h||!hero)continue;const items=x.ids.map(id=>byId.get(id));if(items.some(i=>!i))continue;
+  const B=baseOf(h),bn=hero.bonus,P=profile(h),r={u:{h,hero},P,B,bn,items,pat:x.pat||items.map(i=>i.set),kept:x.kept};
+  r.st=statsOf(r,items);const cur=SLOTS.map(sl=>INV.items.find(i=>i.holder===x.key&&i.slot===sl)).filter(Boolean);r.curS=cur.length?statsOf(r,cur):null;r.v=score(P,r.st,items.map(i=>i.set));out.push(r)}
+ return out}
+async function checkSaved(){let s=null;try{s=await DB.get('plan')}catch(e){}const box=document.getElementById('resume');if(!box)return;
+ if(!s){box.classList.add('hidden');return}
+ box.classList.remove('hidden');box.querySelector('p').textContent=`You have a saved plan from ${new Date(s.at).toLocaleString()} (${s.res.length} heroes, from ${s.name||'your file'}). Your ticked moves are kept.`;
+ document.getElementById('resumego').onclick=async()=>{try{INV=parse(s.txt);LASTTXT=s.txt;LASTNAME=s.name;TP=s.tp||2;document.getElementById('cmp').value=TP;document.querySelector('.intro').classList.add('compact');RES=restoreRes(s);document.getElementById('fmsg').className='msg ok';document.getElementById('fmsg').textContent=`${INV.kind} from your saved plan.`;document.getElementById('go').disabled=false;box.classList.add('hidden');showResults()}catch(e){box.querySelector('p').textContent="That saved plan couldn't be opened: "+e.message}};
+ document.getElementById('resumedel').onclick=async()=>{await DB.del('plan');box.classList.add('hidden')}}
+/* ---------- move list for Discord ---------- */
+function moveText(list){const lines=[];let n=0;
+ list.forEach(r=>{const ms=moves(r).filter(m=>!done[m.k]);if(!ms.length)return;lines.push(`**${r.u.h.name}** (speed ${r.curS?r.curS.spd:'?'} → ${r.st.spd})`);
+  ms.forEach(m=>{const i=m.i,hn=i.holder&&INV.heroes[i.holder]?INV.heroes[i.holder].name:'inventory',l=locate(i);n++;
+   lines.push(`- ${i.slot} · ${i.set} · ${LAB[i.main.type]||i.main.type} ${i.main.value} — from ${hn}${l?` (sort by ${l.sort}, row ${Math.floor(l.index/LW)+1}, col ${l.index%LW+1})`:''}`)});lines.push('')});
+ return {text:(`RTA Gear Tool · ${n} moves left\n\n`+lines.join('\n')).trim(),n}}
+function copyMoves(){const rq=(document.getElementById('rq').value||'').trim().toLowerCase();
+ let L=RES.filter(r=>r.items&&(!role||r.u.h.cat===role)&&(!rq||r.u.h.name.toLowerCase().includes(rq)));if(view==='spd')L=L.slice().sort((a,b)=>b.st.spd-a.st.spd||a.u.h.rank-b.u.h.rank);
+ const {text,n}=moveText(L);const msg=document.getElementById('copymsg');
+ const fallback=()=>{const d=document.getElementById('copydlg');d.querySelector('textarea').value=text;d.classList.remove('hidden');const t=d.querySelector('textarea');t.focus();t.select()};
+ if(!n){msg.textContent='No moves left in this view.';return}
+ try{navigator.clipboard.writeText(text).then(()=>{msg.textContent=`Copied ${n} moves. Paste them into Discord.`},fallback)}catch(e){fallback()}}
 async function run(){TP=+document.getElementById('cmp').value||2;const go=document.getElementById('go'),pg=document.getElementById('pg'),gm=document.getElementById('gmsg');go.disabled=true;gm.className='msg';
  const own={};Object.values(INV.heroes).forEach(h=>{if(HN[h.name])(own[h.name]=own[h.name]||[]).push(h)});
  const cnt=k=>INV.items.filter(i=>i.holder===k).length;
@@ -397,7 +482,7 @@ async function run(){TP=+document.getElementById('cmp').value||2;const go=docume
  const out=[];for(let n=0;n<units.length;n++){gm.textContent=`Gearing ${units[n].h.name} (${n+1} of ${units.length})`;pg.style.width=(n/units.length*100)+'%';await new Promise(r=>setTimeout(r,0));
   const mine=pool.filter(i=>!reserve.has(i.id)||reserve.get(i.id)===units[n].hero.key);const r=buildUnit(units[n],mine);out.push(r);if(r.items){const ids=new Set(r.items.map(i=>i.id));pool=pool.filter(i=>!ids.has(i.id))}}
  if(document.getElementById('oSpd').checked)repair(out,pool);gm.textContent='Balancing gear between heroes';await new Promise(r=>setTimeout(r,0));balance(out,pool);orderOpeners(out,pool);
- pg.style.width='100%';gm.textContent=`Done: ${out.filter(r=>r.items).length} heroes geared.`;RES=out;go.disabled=false;showResults()}
+ pg.style.width='100%';gm.textContent=`Done: ${out.filter(r=>r.items).length} heroes geared.`;RES=out;go.disabled=false;showResults();savePlan()}
 /* ---------- locator ---------- */
 const OPK={att_rate:'AttackPercent',max_hp_rate:'HealthPercent',def_rate:'DefensePercent',att:'Attack',max_hp:'Health',def:'Defense',speed:'Speed',res:'EffectResistancePercent',cri:'CriticalHitChancePercent',cri_dmg:'CriticalHitDamagePercent',acc:'EffectivenessPercent'};
 const READ={Attack:'Flat Atk',AttackPercent:'Attack %',Defense:'Flat Def',DefensePercent:'Defense %',Health:'Flat HP',HealthPercent:'Health %',Speed:'Speed',CriticalHitChancePercent:'Crit Chance',CriticalHitDamagePercent:'Crit Damage',EffectivenessPercent:'Effectiveness',EffectResistancePercent:'Effect Resistance'};
@@ -429,7 +514,7 @@ async function analyze(){TP=+document.getElementById('cmp').value||2;const pg=do
 function drawPicker(){document.getElementById('pickwrap').classList.toggle('hidden',!INV);document.getElementById('pickwait').classList.toggle('hidden',!!INV);document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" data-cat="${esc(c)}">${esc(c)} <span style="opacity:.6">${H.filter(h=>h.cat===c&&sel.has(h.name)).length}</span></button>`).join('');
  const owned=INV?new Set(Object.values(INV.heroes).map(h=>h.name)):null;
  document.getElementById('selcount').textContent=`${H.filter(h=>sel.has(h.name)&&(!owned||owned.has(h.name))).length} heroes picked`;
- document.getElementById('roster').innerHTML=H.filter(h=>h.cat===cat&&(!hq||h.name.toLowerCase().includes(hq))).map(h=>{const off=owned&&!owned.has(h.name);return `<button class="hero ${sel.has(h.name)&&!off?'on':''} ${off?'off':''}" data-h="${esc(h.name)}" ${off?'disabled':''}>${crest(h.el,h.cls,h.name)}<span><span class="nm2">${esc(h.name)}</span><small>#${h.rank} · ${esc(archOf(h))}${h.src==='fribbels'?'':' · est.'}${off?' · not owned':''}</small>${!off&&REC&&REC[h.name]&&sel.has(h.name)?(REC[h.name].ok?'<span class="fit ok">Reaches target</span>':`<span class="fit no" title="${esc(REC[h.name].why)}">Below target: ${esc(REC[h.name].why)}</span>`):''}</span><span class="box">✓</span></button>`}).join('');
+ document.getElementById('roster').innerHTML=H.filter(h=>h.cat===cat&&(!hq||h.name.toLowerCase().includes(hq))).map(h=>{const off=owned&&!owned.has(h.name);return `<button class="hero ${sel.has(h.name)&&!off?'on':''} ${off?'off':''}" data-h="${esc(h.name)}" ${off?'disabled':''}>${crest(h.el,h.cls,h.name)}<span><span class="nm2">${esc(h.name)}</span><small>#${h.rank} · ${esc(archOf(h))}${h.src==='estimate'?' · est.':''}${off?' · not owned':''}</small>${!off&&REC&&REC[h.name]&&sel.has(h.name)?(REC[h.name].ok?'<span class="fit ok">Reaches target</span>':`<span class="fit no" title="${esc(REC[h.name].why)}">Below target: ${esc(REC[h.name].why)}</span>`):''}</span><span class="box">✓</span></button>`}).join('');
  {const a=ADV[cat],el=document.getElementById('recline');if(a&&a.none){const lab=['top 50%','top 25%','top 10%'][TP-1];el.textContent=`${a.fit.length} of the ${a.picked} ${cat} you picked reach ${lab} level. Gearing fewer of them wouldn't give the rest much more, so keep your picks; the gaps come from gear quality or build choices.`}else if(a){const lab=['top 50%','top 25%','top 10%'][TP-1];el.innerHTML=`<b>Tip:</b> you picked ${a.picked} ${esc(cat)}, but geared together only ${a.fit.length} reach ${lab} level. Gear just those ${a.fit.length} and they average ${a.dS>=0?'+':''}${Math.round(a.dS)} speed and ${a.dF>=0?'+':''}${Math.round(a.dF*100)}% on their archetype stats. <button class="chip" id="applyadv" style="min-height:30px;margin-left:6px">Gear only those ${a.fit.length}</button>`}else el.textContent=REC?`Your picks in ${cat} look good for your gear.`:''}
  document.getElementById('go').disabled=!INV;document.getElementById('calcp').textContent=INV?'Ready: every picked hero you own is geared, most-picked first.':'Import a file to start.';track()}
 function track(){const n=H.filter(h=>sel.has(h.name)).length;const st=[!!INV,!!INV&&n>0,!!RES];['t1','t2','t3'].forEach((id,i)=>{const e=document.getElementById(id);e.className='tstep'+(st[i]?' done':'')+(!st[i]&&st.slice(0,i).every(Boolean)?' now':'')});
@@ -452,21 +537,21 @@ function metaRow(h){const m=h.meta;if(!m)return'';const parts=[];
  if(a)parts.push(`<span class="mlab">${m.arts&&m.arts.length?'Artifacts of the top 10 Legend players':'Artifacts (Fribbels library)'}</span>${a}`);
  return parts.length?`<div class="meta">${parts.map(p=>`<div>${p}</div>`).join('')}</div>`:''}
 function card(r,bySpd){const ms=moves(r),d=ms.filter(m=>done[m.k]).length,all=d===ms.length,h=r.u.h;const sets=activeSets(r.items.map(i=>i.set)).map(s=>`<span class="setc">${glyph(s)}${esc(s)}</span>`).join('');
- return `<article class="card ${all?'done':''} ${open[h.name]?'open':''}" data-n="${esc(h.name)}"><div class="head">${crest(h.el,h.cls,h.name)}<div><p class="nm">${esc(h.name)}</p><div class="sub"><span>#${h.rank} · ${esc(r.P.arch)}${r.kept?' · kept current build':''}</span>${sets}</div></div><div class="state">${ms.length===0?'<span class="pill ok">Ready</span>':all?'<span class="pill ok">Done</span>':`<span class="pill">${ms.length-d} to move</span>`}<span class="spd" style="${bySpd?'font-size:15px;color:var(--ink);font-weight:600':''}">Speed ${r.curS?r.curS.spd:'–'} → ${r.st.spd}${r.curS&&r.st.spd!==r.curS.spd?` (${r.st.spd>r.curS.spd?'+':''}${r.st.spd-r.curS.spd})`:''}</span></div></div>
+ return `<article class="card ${all?'done':''} ${open[h.name]?'open':''}" data-n="${esc(h.name)}"><div class="head">${crest(h.el,h.cls,h.name)}<div><p class="nm">${esc(h.name)}</p><div class="sub"><span>#${h.rank} · ${esc(r.P.arch)}${r.kept?' · kept current build':''}</span>${sets}</div></div><div class="state"><span class="row">${(()=>{const f=fitOf(r);const c=f.ok&&f.f>=.95?'good':f.f>=.85?'low':'bad';return `<span class="fitp ${c}" title="How close the planned build is to the top-player targets">${Math.round(f.f*100)}% of target</span>`})()}${ms.length===0?'<span class="pill ok">Ready</span>':all?'<span class="pill ok">Done</span>':`<span class="pill">${ms.length-d} to move</span>`}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><span class="spd" style="${bySpd?'font-size:15px;color:var(--ink);font-weight:600':''}">Speed ${r.curS?r.curS.spd:'–'} → ${r.st.spd}${r.curS&&r.st.spd!==r.curS.spd?` (${r.st.spd>r.curS.spd?'+':''}${r.st.spd-r.curS.spd})`:''}</span></div></div>
  <div class="body">${metaRow(h)}<div class="tiles">${SLOTS.map(s=>{const i=r.items.find(x=>x.slot===s);const m=ms.find(m=>m.i===i);return tile(r,i,m)}).join('')}</div>${statRow(r)}</div></article>`}
 function bySource(list){const g={};list.forEach(m=>{const s=m.i.holder&&INV.heroes[m.i.holder]?INV.heroes[m.i.holder].name:'Inventory';(g[s]=g[s]||[]).push(m)});
  return Object.entries(g).sort((a,b)=>(a[0]==='Inventory')-(b[0]==='Inventory')||b[1].length-a[1].length).map(([s,ms])=>{const left=ms.filter(m=>!done[m.k]).length;return `<article class="card open ${left?'':'done'}"><div class="head" style="cursor:default"><div class="crest" style="background:var(--panel2);color:var(--ink)">${esc(initials(s))}</div><div><p class="nm">${s==='Inventory'?'From your inventory':'Take off '+esc(s)}</p><div class="sub">${ms.length} piece${ms.length>1?'s':''}</div></div><div class="state">${left?`<span class="pill">${left} left</span>`:'<span class="pill ok">Done</span>'}</div></div><div class="body">${ms.map(m=>`<div class="row ${done[m.k]?'ticked':''}" data-k="${esc(m.k)}"><span class="tick" style="${done[m.k]?'background:var(--ok);border-color:var(--ok);color:#fff':''}">✓</span><span><span class="setc">${glyph(m.i.set)}<b>${esc(m.i.slot)}</b></span> ${esc(m.i.set)} · ${esc(LAB[m.i.main.type])} ${esc(m.i.main.value)}<br><small style="color:var(--mut)">${m.i.subs.map(x=>esc(LAB[x.type]+' '+x.value)).join(' · ')}</small></span><span style="text-align:right">to <b>${esc(m.r.u.h.name)}</b></span></div>`).join('')}</div></article>`}).join('')}
 function showResults(){track();document.querySelector('.main').classList.add('wide');document.getElementById('picker').classList.add('hidden');document.getElementById('results').classList.remove('hidden');document.getElementById('back').classList.remove('hidden');drawResults()}
 function drawResults(){const R=RES.filter(r=>r.items),all=R.flatMap(moves),d=all.filter(m=>done[m.k]).length,fail=RES.filter(r=>!r.items);
- const below=R.filter(r=>r.st.spd<r.P.sp25).length;
- document.getElementById('sum').innerHTML=`<div><b>${R.length}</b>heroes geared</div><div><b>${d} / ${all.length}</b>moves done</div><div><b>${R.filter(r=>!moves(r).length).length}</b>already on their planned gear</div><div><b>${below}</b>under top players' 25th-percentile speed</div>${fail.length?`<div><b>${fail.length}</b>couldn't be built: ${fail.map(r=>esc(r.u.h.name)).join(', ')}</div>`:''}`;
+ const below=R.filter(r=>(r.P.lin||r.P.w.spd)&&r.st.spd<r.P.spT*.985).length;
+ document.getElementById('sum').innerHTML=`<div><b>${R.length}</b>heroes geared</div><div><b>${d} / ${all.length}</b>moves done</div><div><b>${R.filter(r=>!moves(r).length).length}</b>already on their planned gear</div><div><b>${below}</b>below their speed target</div>${fail.length?`<div><b>${fail.length}</b>couldn't be built: ${fail.map(r=>esc(r.u.h.name)).join(', ')}</div>`:''}`;
  document.getElementById('vu').className=view==='unit'?'on':'';document.getElementById('vs').className=view==='spd'?'on':'';
  document.getElementById('rchips').innerHTML=`<span class="seg">${['',...CATS].map(c=>`<button class="${role===c?'on':''}" data-r="${esc(c)}">${c||'All'}</button>`).join('')}</span>`;
- const match=r=>!role||r.u.h.cat===role;let h;
+ const rq=(document.getElementById('rq').value||'').trim().toLowerCase();const match=r=>(!role||r.u.h.cat===role)&&(!rq||r.u.h.name.toLowerCase().includes(rq));let h;
  let L2=R.filter(r=>match(r)&&!(hide&&moves(r).every(m=>done[m.k])));if(view==='spd')L2=L2.slice().sort((a,b)=>b.st.spd-a.st.spd||a.u.h.rank-b.u.h.rank);h=L2.map(r=>card(r,view==='spd')).join('');
  document.getElementById('list').innerHTML=h||`<p class="empty">${hide?'Nothing left to move. Untick "Hide finished" to see every hero.':'No heroes match.'}</p>`}
 /* ---------- events ---------- */
-async function load(f){const m=document.getElementById('fmsg');m.className='msg';m.textContent='Reading '+f.name+'…';try{const txt=f.text?await f.text():await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsText(f)});INV=parse(txt);const own=new Set(Object.values(INV.heroes).map(h=>h.name));m.className='msg ok';m.textContent=`${INV.kind}: ${INV.items.filter(i=>i.enh>=15).length} pieces at +15, ${H.filter(h=>own.has(h.name)).length} of ${H.length} meta heroes owned.${INV.exact?' Imprints, exclusive equipment and artifacts included.':' No artifacts or imprints in this file type: SSS imprint assumed, artifacts left out.'}`;RES=null;document.getElementById('results').classList.add('hidden');document.getElementById('picker').classList.remove('hidden');drawPicker();document.getElementById('go').disabled=true;await analyze();drawPicker()}catch(e){INV=null;m.className='msg err';m.textContent=e.message;drawPicker()}}
+async function load(f){const m=document.getElementById('fmsg');m.className='msg';m.textContent='Reading '+f.name+'…';try{const txt=f.text?await f.text():await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsText(f)});INV=parse(txt);LASTTXT=txt;LASTNAME=f.name;document.querySelector('.intro').classList.add('compact');const own=new Set(Object.values(INV.heroes).map(h=>h.name));m.className='msg ok';m.textContent=`${INV.kind}: ${INV.items.filter(i=>i.enh>=15).length} pieces at +15, ${H.filter(h=>own.has(h.name)).length} of ${H.length} meta heroes owned.${INV.exact?' Imprints, exclusive equipment and artifacts included.':' No artifacts or imprints in this file type: SSS imprint assumed, artifacts left out.'}`;RES=null;document.getElementById('results').classList.add('hidden');document.getElementById('picker').classList.remove('hidden');drawPicker();document.getElementById('go').disabled=true;await analyze();drawPicker()}catch(e){INV=null;m.className='msg err';m.textContent=e.message;drawPicker()}}
 document.getElementById('file').onchange=e=>{if(e.target.files[0])load(e.target.files[0])};
 const dr=document.getElementById('drop');dr.ondragover=e=>{e.preventDefault();dr.classList.add('on')};dr.ondragleave=()=>dr.classList.remove('on');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('on');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0])};
 document.getElementById('go').onclick=run;document.getElementById('back').onclick=()=>{document.querySelector('.main').classList.remove('wide');document.getElementById('results').classList.add('hidden');document.getElementById('picker').classList.remove('hidden');drawPicker()};
@@ -485,6 +570,13 @@ document.addEventListener('click',e=>{if(e.target.id==='applyadv'){const a=ADV[c
  const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;drawResults();return}
  const k=e.target.closest('[data-k]');if(k){done[k.dataset.k]?delete done[k.dataset.k]:done[k.dataset.k]=1;LS.set('rgt_done',done);drawResults();return}
  const hd=e.target.closest('.head');if(hd){const cd=hd.closest('.card');if(cd&&cd.dataset.n){open[cd.dataset.n]=!open[cd.dataset.n];drawResults()}}});
+{const th=LS.get('rgt_theme','auto');const setT=t=>{document.documentElement.style.colorScheme=t==='auto'?'':t;LS.set('rgt_theme',t);document.querySelectorAll('.theme button').forEach(b=>{b.classList.toggle('on',b.dataset.theme===t);b.setAttribute('aria-pressed',b.dataset.theme===t)})};setT(th);document.querySelectorAll('.theme button').forEach(b=>b.onclick=()=>setT(b.dataset.theme))}
+document.getElementById('rq').oninput=()=>{if(RES)drawResults()};
+document.getElementById('copyb').onclick=()=>{if(RES)copyMoves()};
+document.getElementById('copyx').onclick=()=>document.getElementById('copydlg').classList.add('hidden');
+checkSaved();
+document.getElementById('xall').onclick=()=>{if(!RES)return;RES.filter(r=>r.items).forEach(r=>open[r.u.h.name]=true);drawResults()};
+document.getElementById('call').onclick=()=>{if(!RES)return;open={};drawResults()};
 window.__rgt={parse,buildUnit,run,get INV(){return INV},set INV(v){INV=v},get RES(){return RES},sel};
 drawPicker();
 }
