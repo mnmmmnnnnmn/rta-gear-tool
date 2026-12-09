@@ -533,7 +533,7 @@ function restoreRes(saved){const byId=new Map(INV.items.map(i=>[i.id,i]));const 
  for(const x of saved.res){const h=HN[x.n],hero=INV.heroes[x.key];if(!h||!hero)continue;const items=x.ids.map(id=>byId.get(id));if(items.some(i=>!i))continue;
   const B=baseOf(h),bn=hero.bonus,P=profile(h),r={u:{h,hero},P,B,bn,items,pat:x.pat||items.map(i=>i.set),kept:x.kept};
   r.st=statsOf(r,items);const cur=SLOTS.map(sl=>INV.items.find(i=>i.holder===x.key&&i.slot===sl)).filter(Boolean);r.curS=cur.length?statsOf(r,cur):null;r.v=score(P,r.st,items.map(i=>i.set));out.push(r)}
- return out}
+ return out.sort((a,b)=>a.u.h.rank-b.u.h.rank)}
 async function checkSaved(){let s=null;try{s=await DB.get('plan')}catch(e){}const box=document.getElementById('resume');if(!box)return;
  if(!s){box.classList.add('hidden');return}
  box.classList.remove('hidden');box.querySelector('p').textContent=`You have a saved plan from ${new Date(s.at).toLocaleString()} (${s.res.length} heroes, from ${s.name||'your file'}). Your ticked moves are kept.`;
@@ -567,7 +567,7 @@ async function run(){TP=+document.getElementById('cmp').value||2;const go=docume
  if(document.getElementById('oSpd').checked)units.forEach(u=>{const its=INV.items.filter(i=>i.holder===u.hero.key);if(its.length!==6)return;const fast=profile(u.h).lin;*/
  const out=[];for(let n=0;n<units.length;n++){gm.textContent=`Gearing ${units[n].h.name} (${n+1} of ${units.length})`;pg.style.width=(n/units.length*100)+'%';await new Promise(r=>setTimeout(r,0));
   const mine=pool.filter(i=>canUse(reserve,i,units[n]));const r=buildUnit(units[n],mine);out.push(r);if(r.items){const ids=new Set(r.items.map(i=>i.id));pool=pool.filter(i=>!ids.has(i.id))}}
- if(document.getElementById('oSpd').checked)repair(out,pool);gm.textContent='Balancing gear between heroes';await new Promise(r=>setTimeout(r,0));balance(out,pool);orderOpeners(out,pool);
+ if(document.getElementById('oSpd').checked)repair(out,pool);gm.textContent='Balancing gear between heroes';await new Promise(r=>setTimeout(r,0));balance(out,pool);orderOpeners(out,pool);out.sort((a,b)=>a.u.h.rank-b.u.h.rank);
  pg.style.width='100%';gm.textContent=`Done: ${out.filter(r=>r.items).length} heroes geared.`;RES=out;go.disabled=false;showResults();savePlan()}
 /* ---------- locator ---------- */
 const OPK={att_rate:'AttackPercent',max_hp_rate:'HealthPercent',def_rate:'DefensePercent',att:'Attack',max_hp:'Health',def:'Defense',speed:'Speed',res:'EffectResistancePercent',cri:'CriticalHitChancePercent',cri_dmg:'CriticalHitDamagePercent',acc:'EffectivenessPercent'};
