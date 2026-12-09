@@ -768,8 +768,11 @@ document.addEventListener('click',e=>{if(e.target.id==='applyadv'){const a=ADV[c
 {const th=LS.get('rgt_theme','auto');const setT=t=>{document.documentElement.style.colorScheme=t==='auto'?'':t;LS.set('rgt_theme',t);document.querySelectorAll('.theme button').forEach(b=>{b.classList.toggle('on',b.dataset.theme===t);b.setAttribute('aria-pressed',b.dataset.theme===t)})};setT(th);document.querySelectorAll('.theme button').forEach(b=>b.onclick=()=>setT(b.dataset.theme))}
 {let tq=0;document.getElementById('rq').oninput=()=>{clearTimeout(tq);tq=setTimeout(()=>{if(RES)drawResults()},120)}}
 checkSaved();
+const backLabel=()=>!INV?'Start with your gear':TAB==='leg'?'Back to Gear vs Legend':TAB==='gw'?'Back to Guild War':RES?'Back to your plan':'Back to your heroes';
 /* logo and title go back to the home page; the start button returns to the tool where you left it */
-document.getElementById('homelink').onclick=e=>{e.preventDefault();document.getElementById('home').classList.remove('gone');const b=document.getElementById('startbtn');b.textContent=RES?'Back to your plan':INV?'Back to your heroes':'Start with your gear';window.scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('homelink').onclick=e=>{e.preventDefault();document.getElementById('home').classList.remove('gone');const b=document.getElementById('startbtn');b.textContent=backLabel();window.scrollTo({top:0,behavior:'smooth'})};
+/* "How it works" lives on the home page: bring it back (it's hidden while you use the tool) and scroll to the steps */
+document.querySelectorAll('a[href="#how2"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById('home').classList.remove('gone');const b=document.getElementById('startbtn');b.textContent=backLabel();requestAnimationFrame(()=>document.getElementById('how2').scrollIntoView({behavior:'smooth',block:'start'}))});
 document.getElementById('startbtn').onclick=e=>{if(!INV)return;e.preventDefault();document.getElementById('home').classList.add('gone');window.scrollTo({top:0})};
 document.getElementById('copyb').onclick=()=>{if(RES)copyMoves()};
 document.getElementById('copyx').onclick=()=>document.getElementById('copydlg').classList.add('hidden');
