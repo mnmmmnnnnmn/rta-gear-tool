@@ -285,6 +285,26 @@ a.logo{color:inherit;text-decoration:none;border-radius:10px}a.logo:hover .lgimg
 .crest.big{width:64px;height:64px;box-shadow:0 0 0 2px var(--acc)}.crest.empty{background:var(--panel2);color:var(--mut);font-size:24px;box-shadow:0 0 0 2px var(--line)}
 #gw .bar{margin-top:12px}
 @media(max-width:760px){.gwteams,.legchips{grid-template-columns:1fr}.legsc{text-align:left}}
+
+/* per-hero settings */
+.hero{grid-template-columns:auto minmax(0,1fr) auto auto}
+.hset{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--mut);border:1px solid transparent}
+.hset svg{width:17px;height:17px}.hset:hover{color:var(--ink);border-color:var(--line);background:var(--panel2)}
+.hset.on{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--accbg)}
+.hero small.hsl{color:var(--acc);font-weight:500}
+.hsbox label{display:block;margin:0 0 12px;font-weight:600;font-size:14px}.hsbox label small{display:block;color:var(--mut);font-weight:400;margin-top:4px}
+.hsbox select,.hsbox input[type=number]{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:9px;padding:8px;font:inherit}
+.hs2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hsck{display:flex!important;gap:10px;align-items:flex-start}.hsck input{margin-top:3px;accent-color:var(--acc)}
+
+.gwpresets{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.gwpresets .gwlab span{text-transform:none;letter-spacing:0;font-weight:400;margin-left:8px}
+.gwpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.gwp{position:relative;text-align:left;cursor:pointer;border:1.5px solid color-mix(in srgb,var(--acc) 55%,var(--line));background:linear-gradient(160deg,var(--accbg),var(--panel) 70%);border-radius:12px;padding:12px 14px 12px;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:5px;transition:transform .12s,border-color .12s,box-shadow .12s}
+.gwp:hover{border-color:var(--acc);transform:translateY(-1px);box-shadow:0 6px 18px -8px color-mix(in srgb,var(--acc) 60%,transparent)}
+.gwp b{font:700 15px 'Inter Tight',Inter;color:var(--acc)}
+.gwp span{font-size:12.5px;color:var(--mut);line-height:1.35}.gwp span em{font-style:normal;font-weight:600;color:var(--ink);margin-right:6px}
+.gwp i{position:absolute;top:10px;right:12px;font-style:normal;font-size:12px;font-weight:600;background:var(--acc);color:var(--onacc);border-radius:999px;padding:2px 10px}
 </style>
 </head>
 <body>
@@ -376,6 +396,8 @@ const slugN=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const icon=c=>CI[c]?`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:62%;height:62%">${CI[c].split('M').filter(Boolean).map(p=>`<path d="M${p}"/>`).join('')}</svg>`:'';
 const crest=(el,cls,n)=>`<div class="crest" title="${esc((EN[el]||'')+' '+(CN[cls]||''))}" style="background:linear-gradient(145deg,color-mix(in srgb,${EL[el]||'var(--mut)'} 100%,#fff 12%),${EL[el]||'var(--mut)'})">${CI[cls]?icon(cls):esc(initials(n))}<img src="img/${slugN(n)}.png" alt="" loading="lazy" onerror="this.remove()"></div>`;
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* your own per-hero settings (required set, speed floor/cap, keep current build), saved in this browser */
+let HS=LS.get('rgt_hs',{});
 const H=BD.heroes, HN={};H.forEach(h=>HN[h.name]=h);
 /* every hero in the game (base stats and imprint), for heroes outside the RTA top 100 used by the Guild War tab */
 const LH={};(BD.lite||[]).forEach(r=>{LH[r[0]]={name:r[0],code:r[1],el:r[2],cls:r[3],rar:r[4],base:r[5],imp:r[6]?[r[6],r[7]]:null,ee:null,lite:true}});const heroOf=n=>HN[n]||LH[n]||null;
@@ -462,6 +484,11 @@ function profile(h){const A=BD.arch[h.arch]||BD.arch['Support'],B=baseOf(h),pc=h
  if(h.need){const r=[];h.need.forEach(x=>{for(let i=0;i<(FOUR.has(x)?4:2);i++)r.push(x)});while(r.length<6)r.push('*');P.force=r;P.forceSets=h.need.slice();P.pats0=P.pats.slice();P.pats=[r]}
  /* an overwhelming Legend build (top set combo on 60%+ of builds and at least twice the next one) is followed; a lone Speed set is not forced */
  const ms=h.meta&&h.meta.sets;if(!h.need&&!h.noforce&&ms&&ms.length&&ms[0][1]>=60&&ms[0][1]>=2*((ms[1]&&ms[1][1])||0)&&!(ms[0][0].length===1&&ms[0][0][0]==='Speed')){const r=[];ms[0][0].forEach(x=>{for(let i=0;i<(FOUR.has(x)?4:2);i++)r.push(x)});if(r.length<=6){while(r.length<6)r.push('*');P.force=r;P.forceSets=ms[0][0].slice();P.pats0=P.pats.slice();P.pats=[r]}}
+ /* your settings for this hero win over the site's defaults */
+ const U=HS[h.name];if(U){if(U.set){const r=[];const L=U.set==='Speed'||FOUR.has(U.set)?[U.set]:((P.lin||P.pats.every(q=>q.includes('Speed')))?['Speed',U.set]:[U.set]);
+   L.forEach(x=>{for(let i=0;i<(FOUR.has(x)?4:2);i++)r.push(x)});while(r.length<6)r.push('*');P.force=r;P.forceSets=L.slice();P.pats0=P.pats0||P.pats.slice();P.pats=[r];delete P.pref2}
+  if(U.min){P.umin=U.min;if(U.min>P.spT||P.lin){P.spT=U.min;P.t.spd=[Math.min(P.t.spd[0],U.min),U.min,Math.max(P.t.spd[2],U.min+5)]}} /* your floor becomes the opener's target: it gets there first, without taking speed past it from others */
+  if(U.max){P.umax=U.max;if(P.spT>U.max){P.spT=U.max;P.t.spd=[Math.min(P.t.spd[0],U.max),U.max,U.max]}}}
  return P}
 /* shortfall below target, in % of the target (eff/res/crit: in points) */
 const SDEN={eff:100,res:100,cr:100};
@@ -471,8 +498,8 @@ function band(k,x,T,hi){if(x>=T)return 1+.3*Math.min((x-T)/Math.max(hi-T,.03*T||
 function score(P,s,sets){let v=0;const F=P.flo||{};
  for(const k in P.w){if(k==='spd'&&P.lin)continue;const t=P.t[k];const x=k==='cr'?Math.min(s.cr,100):s[k],b=band(k,x,t[1],t[2]);v+=(k==='spd'&&b<1?Math.max(P.w[k],1.5):P.w[k])*b} /* missing speed always costs more than missing bulk */
  if(P.lin){const d=s.spd-P.spT;v+=(P.w.spd||1)*(d>=0?.06*Math.min(d,5)-.005*Math.max(0,d-8):P.slope*d); /* past target+5, extra speed is worth nothing (and past +8 slightly less than nothing): it goes to openers still short and to other heroes. Damage openers (Rhianna, Luluca) trade a few points of speed for damage more readily than debuff openers */if(s.spd<P.sp25)v-=6*(1-s.spd/P.sp25)}
- if(P.spdMin&&s.spd<P.spdMin)v-=P.lin?40+400*(1-s.spd/P.spdMin):5+60*(1-s.spd/P.spdMin);
- if(P.spdMax&&s.spd>P.spdMax)v-=5+2*(s.spd-P.spdMax);
+ if(P.spdMin&&s.spd<P.spdMin)v-=(P.lin||P.hardMin)?40+400*(1-s.spd/P.spdMin):5+60*(1-s.spd/P.spdMin);
+ if(P.spdMax&&s.spd>P.spdMax)v-=P.umax?20+5*(s.spd-P.spdMax):5+2*(s.spd-P.spdMax);
  if(s.cr>100)v-=.4*(s.cr-100)/100;if(P.gcrit&&s.cr>30)v-=.002*(s.cr-30); /* crit chance is wasted on heroes that always crit: leave those subs to heroes that need them */if(F.sc&&s[P.scale]<F.sc)v-=3+20*(1-s[P.scale]/F.sc);
  if(sets)activeSets(sets).forEach(a=>{if(P.top.has(a))v+=.15;else if(P.good.has(a))v+=.05});
  return v}
@@ -487,6 +514,7 @@ function buildUnit(u,pool){const h=u.h,B=baseOf(h),P=profile(h);const bn=u.hero.
  const curAll0=INV.items.filter(i=>i.holder===u.hero.key),cur6=SLOTS.map(sl=>curAll0.find(i=>i.slot===sl)).filter(Boolean);
  if(u.spd&&cur6.length===6){const sm=new Float64Array(8);cur6.forEach(i=>{const x=vec(i,B);for(let j=0;j<8;j++)sm[j]+=x[j]});const cs0=finalStats(sm,cur6.map(i=>i.set),B,bn).spd;P.spdMin=P.lin?(cs0<P.sp25?0:cs0-(h.spdSlack||0)):Math.min(cs0,Math.floor(P.spT));if(P.spdMax)P.spdMin=Math.min(P.spdMin,P.spdMax)}
  if(u.cap){P.spdMax=u.cap;P.spdMin=Math.min(P.spdMin||u.cap,u.cap)}
+ if(P.umin){P.spdMin=Math.max(P.spdMin||0,P.umin);P.hardMin=1}if(P.umax){P.spdMax=P.umax;if(P.spdMin>P.umax)P.spdMin=P.umax}
  if(cur6.length===6){const sm=new Float64Array(8);cur6.forEach(i=>{const x=vec(i,B);for(let j=0;j<8;j++)sm[j]+=x[j]});const cs=finalStats(sm,cur6.map(i=>i.set),B,bn);P.flo={sc:cs[P.scale]*.97,cur:cs}}
  const W=linW(P,B);const okMain=it=>{const m=P.main[it.slot];return !m||m==='any'||m.includes(it.main.type)};
  const cand={};const V=new Map();const vv=it=>{let v=V.get(it.id);if(!v){v=vec(it,B);V.set(it.id,v)}return v};
@@ -522,7 +550,7 @@ function buildUnit(u,pool){const h=u.h,B=baseOf(h),P=profile(h);const bn=u.hero.
 function statsOf(r,items){const sum=new Float64Array(8);items.forEach(i=>{const x=vec(i,r.B);for(let j=0;j<8;j++)sum[j]+=x[j]});return finalStats(sum,items.map(i=>i.set),r.B,r.bn)}
 const mainOk=(r,it)=>{const m=r.P.main[it.slot];return !m||m==='any'||m.includes(it.main.type)};
 function repair(out,pool){/* give speed back to heroes that ended slower than they started, by trading same-slot, same-set pieces */
- const R=out.filter(r=>r.items);for(let it=0;it<4;it++){let changed=false;
+ const R=out.filter(r=>r.items&&!r.locked);for(let it=0;it<4;it++){let changed=false;
  for(const r of R){if(!r.P.spdMin||r.st.spd>=r.P.spdMin)continue;
   for(let d=0;d<6&&r.st.spd<r.P.spdMin;d++){const mine=r.items[d];let best=null;
    const tryIt=(cand,v)=>{if(!mainOk(r,cand)||(v&&!mainOk(v,mine)))return;const ni=r.items.slice();ni[d]=cand;const s1=statsOf(r,ni);if(s1.spd<=r.st.spd)return;const sc1=score(r.P,s1,ni.map(i=>i.set));
@@ -535,7 +563,7 @@ function repair(out,pool){/* give speed back to heroes that ended slower than th
 
 /* after the rank-order pass: swap single pieces between heroes (or with spare gear) when it lifts a hero to target
    without pushing the other hero below theirs. Higher pick-rank heroes count a little more. */
-function balance(out,pool,note){const R=out.filter(r=>r.items);
+function balance(out,pool,note){const R=out.filter(r=>r.items&&!r.locked);
  R.forEach(r=>{r.pat=(r.pat||r.items.map(i=>i.set)).map((p,d)=>p);r.W=linW(r.P,r.B);r.pr=1+(101-(r.u.h.rank||100))/2000;r.v=score(r.P,r.st,r.items.map(i=>i.set))});
  const okM=(r,it)=>{const m=r.P.main[it.slot];return !m||m==='any'||m.includes(it.main.type)};
  const fits=(r,it,d)=>(r.pat[d]==='*'||it.set===r.pat[d])&&okM(r,it);
@@ -554,25 +582,43 @@ function balance(out,pool,note){const R=out.filter(r=>r.items);
 
 /* openers still short of their speed target trade one or two pieces with another hero, sets allowed to change,
    when the speed gained is worth more than what the other hero gives up (Fumyr to 309). */
-function speedTrade(out){const R=out.filter(r=>r.items);const pr=r=>1+(101-(r.u.h.rank||100))/2000;
+function speedTrade(out){const R=out.filter(r=>r.items&&!r.locked);const pr=r=>1+(101-(r.u.h.rank||100))/2000;
  const need=r=>{const a=activeSets(r.items.map(i=>i.set));const L=r.P.forceSets?r.P.forceSets.slice():[];if(r.P.pref2&&a.includes(r.P.pref2))L.push(r.P.pref2);if(a.includes('Speed')&&(r.P.lin||r.P.forceSets&&r.P.forceSets.includes('Speed')))L.push('Speed');return L};
  const has=(items,L)=>{const c={};activeSets(items.map(i=>i.set)).forEach(x=>c[x]=(c[x]||0)+1);return L.every(x=>(c[x]=(c[x]||0)-1)>=0)};
  const tg=h=>Math.ceil(h.P.spT)-h.P.give,sh=(h,x)=>h.P.lin?Math.max(0,tg(h)-x):0;
  const floor=(h,s)=>h.P.lin?s.spd<Math.min(h.st.spd,Math.max(h.P.spdMin||0,tg(h))):(h.P.spdMin&&s.spd<Math.min(h.P.spdMin,h.st.spd));
  const pairs=[];for(let a=0;a<6;a++){pairs.push([a]);for(let b=a+1;b<6;b++)pairs.push([a,b])}
  for(let it=0;it<3;it++){let ch=0;
-  for(const r of R.filter(r=>r.P.lin&&r.st.spd<tg(r))){const nr=need(r);r.v=score(r.P,r.st,r.items.map(i=>i.set));let best=null;
+  for(const r of R.filter(r=>(r.P.lin&&r.st.spd<tg(r))||(r.P.umin&&r.st.spd<r.P.umin))){const under=r.P.umin&&r.st.spd<r.P.umin; /* a hero under your own floor may take speed from heroes above their current speed or floor, even below their target */const nr=need(r);r.v=score(r.P,r.st,r.items.map(i=>i.set));let best=null;
    for(const v of R){if(v===r)continue;const nv=activeSets(v.items.map(i=>i.set)); /* the other hero keeps every set it has */v.v=score(v.P,v.st,v.items.map(i=>i.set));
     for(const p of pairs){const ri=r.items.slice(),vi=v.items.slice();p.forEach(d=>{ri[d]=v.items[d];vi[d]=r.items[d]});
      if(!p.some(d=>spdOf(ri[d])>spdOf(r.items[d])))continue;if(!p.every(d=>mainOk(r,ri[d])&&mainOk(v,vi[d])))continue;
-     if(!has(ri,nr)||!has(vi,nv))continue;const rs=statsOf(r,ri);if(rs.spd<=r.st.spd)continue;const vs=statsOf(v,vi);if(floor(v,vs)||sh(v,vs.spd)>sh(r,rs.spd))continue; /* never leave the other opener shorter than this one */
+     if(!has(ri,nr)||!has(vi,nv))continue;const rs=statsOf(r,ri);if(rs.spd<=r.st.spd)continue;const vs=statsOf(v,vi);if(under?(vs.spd<Math.min(v.st.spd,Math.max(v.P.umin||0,v.P.spdMin||0,v.P.lin?0:Math.floor(v.P.spT)))):(floor(v,vs)||sh(v,vs.spd)>sh(r,rs.spd)))continue; /* never leave the other opener shorter than this one */
      const rsc=score(r.P,rs,ri.map(i=>i.set)),vsc=score(v.P,vs,vi.map(i=>i.set));const g=(rsc-r.v)*pr(r)+(vsc-v.v)*pr(v);
      if(g>(best?best.g:.12))best={g,v,ri,vi,rs,vs,rsc,vsc}}}
    if(best){r.items=best.ri;r.st=best.rs;r.v=best.rsc;r.pat=r.items.map(i=>i.set);const v=best.v;v.items=best.vi;v.st=best.vs;v.v=best.vsc;v.pat=v.items.map(i=>i.set);ch++}}
   if(!ch)break}}
+/* your speed floors come first: a hero still under its floor re-gears from spare gear and other heroes' gear. The heroes it would
+   take from are tried one and two at a time (non-openers always included), the option that costs the others least wins, and the
+   heroes it takes from are re-geared from what's left, keeping their own floors */
+function enforceFloors(out,pool,reserve){const R=()=>out.filter(r=>r.items&&!r.locked);const pr=r=>1+(101-(r.u.h.rank||100))/2000;
+ for(const r of R().filter(r=>r.P.umin&&r.st.spd<r.P.umin)){const others=R().filter(o=>o!==r),non=others.filter(o=>!o.P.lin&&!o.P.umin);
+  const tryS=src=>{const cand=[...pool,...r.items,...src.flatMap(o=>o.items)];const nr=buildUnit(r.u,cand);if(!nr.items||nr.st.spd<r.P.umin)return null;
+   const taken=new Set(nr.items.map(i=>i.id));let left=cand.filter(i=>!taken.has(i.id)&&!src.some(o=>o.items.includes(i)));
+   const victims=src.filter(o=>o.items.some(i=>taken.has(i.id)));const plan=[];let loss=0;
+   for(const v of victims){const keep=v.items.filter(i=>!taken.has(i.id));const nv=buildUnit({...v.u},[...left,...keep]);if(!nv.items||(v.P.umin&&nv.st.spd<v.P.umin))return null;const u2=new Set(nv.items.map(i=>i.id));left=[...left,...keep].filter(i=>!u2.has(i.id));
+    loss+=(v.v-nv.v)*pr(v);plan.push([v,nv])}
+   return{nr,plan,loss,victims}};
+  const free=others.filter(o=>!o.P.umin);let full=tryS(free);if(!full)full=tryS(others); /* first without touching heroes that have floors of their own */
+  const V=full?full.victims.filter(o=>!non.includes(o)):[];let best=full;
+  const opts=[[]];V.forEach((a,x)=>{opts.push([a]);V.slice(x+1).forEach(b=>opts.push([a,b]))});
+  for(const o of opts){if(o.length===V.length&&full)continue;const c=tryS([...non,...o]);if(c&&(!best||c.loss<best.loss))best=c}
+  if(!best)continue;
+  Object.assign(r,{items:best.nr.items,st:best.nr.st,pat:best.nr.pat,v:best.nr.v,P:best.nr.P});best.plan.forEach(([v,nv])=>Object.assign(v,{items:nv.items,st:nv.st,pat:nv.pat,v:nv.v,P:nv.P}));
+  const used=new Set(out.filter(x=>x.items).flatMap(x=>x.items.map(i=>i.id)));pool.length=0;INV.items.filter(i=>i.enh>=15&&!used.has(i.id)).forEach(i=>pool.push(i))}}
 /* a hero left much worse than the build it already wears takes that build back, when the heroes holding its pieces
    can be re-geared from what's left for less than it gains (Amiki keeping her own attack gear) */
-function reclaim(out,pool,reserve){const R=out.filter(r=>r.items);const who=new Map();R.forEach(r=>r.items.forEach(i=>who.set(i.id,r)));
+function reclaim(out,pool,reserve){const R=out.filter(r=>r.items&&!r.locked);const who=new Map();R.forEach(r=>r.items.forEach(i=>who.set(i.id,r)));
  const pr=r=>1+(101-(r.u.h.rank||100))/2000;const inPool=new Set(pool.map(i=>i.id));
  const C=[];R.forEach(r=>{const c6=SLOTS.map(sl=>INV.items.find(i=>i.holder===r.u.hero.key&&i.slot===sl&&i.enh>=15));if(!c6.every(Boolean))return;
   r.v=score(r.P,r.st,r.items.map(i=>i.set));const cv=score(r.P,statsOf(r,c6),c6.map(i=>i.set));if(cv>r.v+.3)C.push({r,c6,g:cv-r.v})});
@@ -630,6 +676,26 @@ async function checkSaved(){let s=null;try{s=await DB.get('plan')}catch(e){}cons
  box.classList.remove('hidden');box.querySelector('p').textContent=`You have a saved plan from ${new Date(s.at).toLocaleString()} (${s.res.length} heroes, from ${s.name||'your file'}). Your ticked moves are kept.`;
  document.getElementById('resumego').onclick=async()=>{try{INV=parse(s.txt);LASTTXT=s.txt;LASTNAME=s.name;TP=s.tp||2;document.getElementById('cmp').value=TP;document.getElementById('home').classList.add('gone');RES=restoreRes(s);onInv();document.getElementById('fmsg').className='msg ok';document.getElementById('fmsg').textContent=`${INV.kind} from your saved plan.`;document.getElementById('go').disabled=false;box.classList.add('hidden');showResults()}catch(e){box.querySelector('p').textContent="That saved plan couldn't be opened: "+e.message}};
  document.getElementById('resumedel').onclick=async()=>{await DB.del('plan');box.classList.add('hidden')}}
+/* ---------- per-hero settings ---------- */
+const ALLSETS=['Speed','Hit','Critical','Attack','Health','Defense','Destruction','Lifesteal','Counter','Resist','Unity','Rage','Immunity','Penetration','Revenge','Injury','Protection','Torrent','Pursuit','Reversal','Riposte','Warfare','Weakening','Fervor'];
+function hsTxt(n){const U=HS[n];if(!U)return'';const p=[];if(U.keep)p.push('keep current build');if(U.set)p.push('must run '+U.set);if(U.min)p.push('speed '+U.min+'+');if(U.max)p.push('speed ≤ '+U.max);return p.join(', ')}
+function openHS(n){const h=HN[n];if(!h)return;let d=document.getElementById('hsdlg');if(!d){d=document.createElement('div');d.className='dlg';d.id='hsdlg';d.setAttribute('role','dialog');document.body.appendChild(d)}
+ const U=HS[n]||{},P0=(()=>{const s=HS[n];delete HS[n];const P=profile(h);if(s)HS[n]=s;return P})(),hero=INV?Object.values(INV.heroes).find(x=>x.name===n):null;let cs=null;
+ if(hero){const B=baseOf(h),c6=SLOTS.map(sl=>INV.items.find(i=>i.holder===hero.key&&i.slot===sl));if(c6.every(Boolean))cs=statsOf({B,bn:hero.bonus},c6).spd}
+ const ms=(h.meta&&h.meta.sets||[]).slice(0,3).map(s=>s[0].join(' + ')+' '+s[1]+'%').join(' · ');
+ d.innerHTML=`<div class="card0 hsbox"><h2>${esc(n)}</h2><p class="msg" style="margin:0 0 12px">Your settings for this hero, saved in this browser. They apply the next time you make a plan.</p>
+ <p class="msg" style="margin:0 0 14px">Now: ${cs!=null?'speed '+cs:'not fully geared'} · Legend target speed ${Math.round(P0.spT)}${ms?'<br>Legend sets: '+esc(ms):''}</p>
+ <label>Must run this set<select id="hsset"><option value="">Site's choice (follows Legend sets)</option>${ALLSETS.map(x=>`<option ${U.set===x?'selected':''}>${x}</option>`).join('')}</select><small>Openers and speed heroes keep the Speed set alongside a 2-piece set.</small></label>
+ <div class="hs2"><label>Speed at least<input id="hsmin" type="number" min="80" max="360" placeholder="none" value="${U.min||''}"></label><label>Speed at most<input id="hsmax" type="number" min="80" max="360" placeholder="none" value="${U.max||''}"></label></div>
+ <label class="hsck"><input type="checkbox" id="hskeep" ${U.keep?'checked':''}><span><b>Keep current build</b><small>Leave this hero's gear exactly as it is, and don't let other heroes take it.</small></span></label>
+ <p class="msg bad" id="hserr" style="margin:6px 0 0"></p>
+ <div class="bar" style="margin:12px 0 0"><button class="btn" id="hssave">Save</button><button class="chip" id="hsreset">Reset to site default</button><button class="chip" id="hsx">Cancel</button></div></div>`;
+ d.classList.remove('hidden');const close=()=>d.classList.add('hidden');
+ d.onclick=e=>{if(e.target===d)close()};document.getElementById('hsx').onclick=close;
+ document.getElementById('hsreset').onclick=()=>{delete HS[n];LS.set('rgt_hs',HS);close();drawPicker();if(RES)drawResults()};
+ document.getElementById('hssave').onclick=()=>{const set=document.getElementById('hsset').value,mn=+document.getElementById('hsmin').value||0,mx=+document.getElementById('hsmax').value||0,keep=document.getElementById('hskeep').checked;
+  if(mn&&mx&&mn>mx){document.getElementById('hserr').textContent='The floor is above the cap.';return}
+  const o={};if(set)o.set=set;if(mn)o.min=mn;if(mx)o.max=mx;if(keep)o.keep=true;if(Object.keys(o).length)HS[n]=o;else delete HS[n];LS.set('rgt_hs',HS);close();drawPicker();if(RES)drawResults()}}
 /* ---------- move list for Discord ---------- */
 function moveText(list){const lines=[];let n=0;
  list.forEach(r=>{const ms=moves(r).filter(m=>!done[m.k]);if(!ms.length)return;lines.push(`**${r.u.h.name}** (speed ${r.curS?r.curS.spd:'?'} → ${r.st.spd})`);
@@ -647,7 +713,7 @@ function copyMoves(){const rq=(document.getElementById('rq').value||'').trim().t
 
 /* who picks gear first: openers with the highest speed targets (they need the scarcest gear), then everyone else;
    pick rank only breaks ties. After that, gear moves to whichever hero gains the most against its targets. */
-function gearOrder(a,b){const pa=profile(a.h),pb=profile(b.h);if(pa.lin!==pb.lin)return pa.lin?-1:1;if(pa.lin)return pb.spT-pa.spT||a.h.rank-b.h.rank;return a.h.rank-b.h.rank}
+function gearOrder(a,b){const pa=profile(a.h),pb=profile(b.h);if(!!pa.umin!==!!pb.umin)return pa.umin?-1:1; /* heroes with your own speed floor pick first */if(pa.lin!==pb.lin)return pa.lin?-1:1;if(pa.lin)return pb.spT-pa.spT||a.h.rank-b.h.rank;return a.h.rank-b.h.rank}
 async function run(){TP=+document.getElementById('cmp').value||2;const go=document.getElementById('go'),pg=document.getElementById('pg'),gm=document.getElementById('gmsg');go.disabled=true;gm.className='msg';
  const own={};Object.values(INV.heroes).forEach(h=>{if(HN[h.name])(own[h.name]=own[h.name]||[]).push(h)});
  const cnt=k=>INV.items.filter(i=>i.holder===k).length;
@@ -658,10 +724,14 @@ async function run(){TP=+document.getElementById('cmp').value||2;const go=docume
  const reserve=makeReserve(units);/*i=>(i.main.type==='Speed'?i.main.value:0)+i.subs.filter(x=>x.type==='Speed').reduce((t,x)=>t+x.value,0);
  if(document.getElementById('oSpd').checked)units.forEach(u=>{const its=INV.items.filter(i=>i.holder===u.hero.key);if(its.length!==6)return;const fast=profile(u.h).lin;*/
  let out=[];
+ /* heroes set to "keep current build" keep their six pieces, and nobody else can take them */
+ for(const u of units.slice()){const U=HS[u.h.name];if(!U||!U.keep)continue;const c6=SLOTS.map(sl=>INV.items.find(i=>i.holder===u.hero.key&&i.slot===sl));if(!c6.every(Boolean))continue;
+  const P=profile(u.h),B=baseOf(u.h),bn=u.hero.bonus,st=statsOf({B,bn},c6);out.push({u,P,B,bn,items:c6,pat:c6.map(i=>i.set),st,curS:st,v:score(P,st,c6.map(i=>i.set)),kept:true,locked:true});
+  units.splice(units.indexOf(u),1);const ids=new Set(c6.map(i=>i.id));pool=pool.filter(i=>!ids.has(i.id))}
  const gearN=async(from,to)=>{for(let n=from;n<to;n++){gm.textContent=`Gearing ${units[n].h.name} (${n+1} of ${units.length})`;pg.style.width=(n/units.length*100)+'%';await new Promise(r=>setTimeout(r,0));
   const mine=pool.filter(i=>canUse(reserve,i,units[n]));const r=buildUnit(units[n],mine);out.push(r);if(r.items){const ids=new Set(r.items.map(i=>i.id));pool=pool.filter(i=>!ids.has(i.id))}}};
  await gearN(0,units.length);
- const TR=window.__trace,snap=t=>{if(TR)TR.push([t,out.filter(r=>r.items).map(r=>[r.u.h.name,r.st.spd,r.items.map(i=>i.id).join()])])};snap('build');if(document.getElementById('oSpd').checked)repair(out,pool);snap('repair');gm.textContent='Balancing gear between heroes';await new Promise(r=>setTimeout(r,0));balance(out,pool);snap('balance');gm.textContent='Returning builds heroes already wear';await new Promise(r=>setTimeout(r,0));reclaim(out,pool,reserve);snap('reclaim');speedTrade(out);snap('trade');out.sort((a,b)=>a.u.h.rank-b.u.h.rank);
+ const TR=window.__trace,snap=t=>{if(TR)TR.push([t,out.filter(r=>r.items).map(r=>[r.u.h.name,r.st.spd,r.items.map(i=>i.id).join()])])};snap('build');if(document.getElementById('oSpd').checked)repair(out,pool);snap('repair');gm.textContent='Balancing gear between heroes';await new Promise(r=>setTimeout(r,0));balance(out,pool);snap('balance');gm.textContent='Returning builds heroes already wear';await new Promise(r=>setTimeout(r,0));reclaim(out,pool,reserve);snap('reclaim');speedTrade(out);snap('trade');enforceFloors(out,pool,reserve);snap('floors');out.sort((a,b)=>a.u.h.rank-b.u.h.rank);
  pg.style.width='100%';gm.textContent=`Done: ${out.filter(r=>r.items).length} heroes geared.`;RES=out;go.disabled=false;showResults();savePlan()}
 /* ---------- locator ---------- */
 const OPK={att_rate:'AttackPercent',max_hp_rate:'HealthPercent',def_rate:'DefensePercent',att:'Attack',max_hp:'Health',def:'Defense',speed:'Speed',res:'EffectResistancePercent',cri:'CriticalHitChancePercent',cri_dmg:'CriticalHitDamagePercent',acc:'EffectivenessPercent'};
@@ -706,7 +776,7 @@ async function analyze(){TP=+document.getElementById('cmp').value||2;const pg=do
 function drawPicker(){document.getElementById('pickwrap').classList.toggle('hidden',!INV);document.getElementById('pickwait').classList.toggle('hidden',!!INV);document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" data-cat="${esc(c)}">${esc(c)} <span style="opacity:.6">${H.filter(h=>h.cat===c&&sel.has(h.name)).length}</span></button>`).join('');
  const owned=INV?new Set(Object.values(INV.heroes).map(h=>h.name)):null;
  document.getElementById('selcount').textContent=`${H.filter(h=>sel.has(h.name)&&(!owned||owned.has(h.name))).length} heroes picked`;
- document.getElementById('roster').innerHTML=H.filter(h=>h.cat===cat&&(!hq||h.name.toLowerCase().includes(hq))).map(h=>{const off=owned&&!owned.has(h.name);return `<button class="hero ${sel.has(h.name)&&!off?'on':''} ${off?'off':''}" data-h="${esc(h.name)}" ${off?'disabled':''}>${crest(h.el,h.cls,h.name)}<span><span class="nm2">${esc(h.name)}</span><small>#${h.rank} · ${esc(archOf(h))}${h.src==='estimate'?' · est.':''}${off?' · not owned':''}</small>${!off&&REC&&REC[h.name]&&sel.has(h.name)?(REC[h.name].ok?'<span class="fit ok">Reaches target</span>':`<span class="fit no" title="${esc(REC[h.name].why)}">Below target: ${esc(REC[h.name].why)}</span>`):''}</span><span class="box">✓</span></button>`}).join('');
+ document.getElementById('roster').innerHTML=H.filter(h=>h.cat===cat&&(!hq||h.name.toLowerCase().includes(hq))).map(h=>{const off=owned&&!owned.has(h.name);return `<button class="hero ${sel.has(h.name)&&!off?'on':''} ${off?'off':''}" data-h="${esc(h.name)}" ${off?'disabled':''}>${crest(h.el,h.cls,h.name)}<span><span class="nm2">${esc(h.name)}</span><small>#${h.rank} · ${esc(archOf(h))}${h.src==='estimate'?' · est.':''}${off?' · not owned':''}</small>${!off&&HS[h.name]?`<small class="hsl">${esc(hsTxt(h.name))}</small>`:''}${!off&&REC&&REC[h.name]&&sel.has(h.name)?(REC[h.name].ok?'<span class="fit ok">Reaches target</span>':`<span class="fit no" title="${esc(REC[h.name].why)}">Below target: ${esc(REC[h.name].why)}</span>`):''}</span>${off?'':`<span class="hset ${HS[h.name]?'on':''}" data-hs="${esc(h.name)}" role="button" tabindex="0" title="${esc(hsTxt(h.name)||'Hero settings')}" aria-label="Settings for ${esc(h.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>`}<span class="box">✓</span></button>`}).join('');
  {const a=ADV[cat],el=document.getElementById('recline');if(a&&a.none){const lab=['top 50%','top 25%','top 10%'][TP-1];el.textContent=`${a.fit.length} of the ${a.picked} ${cat} you picked reach ${lab} level. Gearing fewer of them wouldn't give the rest much more, so keep your picks; the gaps come from gear quality or build choices.`}else if(a){const lab=['top 50%','top 25%','top 10%'][TP-1];el.innerHTML=`<b>Tip:</b> you picked ${a.picked} ${esc(cat)}, but geared together only ${a.fit.length} reach ${lab} level. Gear just those ${a.fit.length} and they average ${a.dS>=0?'+':''}${Math.round(a.dS)} speed and ${a.dF>=0?'+':''}${Math.round(a.dF*100)}% on their archetype stats. <button class="chip" id="applyadv" style="min-height:30px;margin-left:6px">Gear only those ${a.fit.length}</button>`}else el.textContent=REC?`Your picks in ${cat} look good for your gear.`:''}
  document.getElementById('go').disabled=!INV;document.getElementById('calcp').textContent=INV?'Ready: every picked hero you own is geared, gear goes where it helps most.':'Import a file to start.';track()}
 function track(){const n=H.filter(h=>sel.has(h.name)).length;const st=[!!INV,!!INV&&n>0,!!RES];['t1','t2','t3'].forEach((id,i)=>{const e=document.getElementById(id);e.className='tstep'+(st[i]?' done':'')+(!st[i]&&st.slice(0,i).every(Boolean)?' now':'')});
@@ -729,14 +799,14 @@ function metaRow(h){const m=h.meta;if(!m)return'';const parts=[];
  if(a)parts.push(`<span class="mlab">${m.arts&&m.arts.length?'Artifacts of the top 10 Legend players':'Artifacts (Fribbels library)'}</span>${a}`);
  return parts.length?`<div class="meta">${parts.map(p=>`<div>${p}</div>`).join('')}</div>`:''}
 function card(r,bySpd){const ms=moves(r),d=ms.filter(m=>done[m.k]).length,all=d===ms.length,h=r.u.h;const sets=activeSets(r.items.map(i=>i.set)).map(s=>`<span class="setc">${glyph(s)}${esc(s)}</span>`).join('');
- return `<article class="card ${all?'done':''} ${open[h.name]?'open':''}" data-n="${esc(h.name)}"><div class="head">${crest(h.el,h.cls,h.name)}<div><p class="nm">${esc(h.name)}</p><div class="sub"><span>#${h.rank} · ${esc(r.P.arch)}${r.kept?' · kept current build':''}</span>${sets}</div></div><div class="state"><span class="row">${(()=>{const f=r._fit||(r._fit=fitOf(r));const c=f.ok&&f.f>=.95?'good':f.f>=.85?'low':'bad';return `<span class="fitp ${c}" title="How close the planned build is to the top-player targets">${Math.round(f.f*100)}% of target</span>`})()}${ms.length===0?'<span class="pill ok">Ready</span>':all?'<span class="pill ok">Done</span>':`<span class="pill">${ms.length-d} to move</span>`}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><span class="spd" style="${bySpd?'font-size:15px;color:var(--ink);font-weight:600':''}">Speed ${r.curS?r.curS.spd:'–'} → ${r.st.spd}${r.curS&&r.st.spd!==r.curS.spd?` (${r.st.spd>r.curS.spd?'+':''}${r.st.spd-r.curS.spd})`:''}</span></div></div>
+ return `<article class="card ${all?'done':''} ${open[h.name]?'open':''}" data-n="${esc(h.name)}"><div class="head">${crest(h.el,h.cls,h.name)}<div><p class="nm">${esc(h.name)}</p><div class="sub"><span>#${h.rank} · ${esc(r.P.arch)}${r.P.umin&&r.st.spd<r.P.umin?` · <b class="bad">your floor ${r.P.umin} not reached</b>`:''}${r.locked?' · kept current build (your setting)':r.kept?' · kept current build':''}${hsTxt(h.name)?' · <b>'+esc(hsTxt(h.name))+'</b>':''}</span>${sets}</div></div><div class="state"><span class="row">${(()=>{const f=r._fit||(r._fit=fitOf(r));const c=f.ok&&f.f>=.95?'good':f.f>=.85?'low':'bad';return `<span class="fitp ${c}" title="How close the planned build is to the top-player targets">${Math.round(f.f*100)}% of target</span>`})()}${ms.length===0?'<span class="pill ok">Ready</span>':all?'<span class="pill ok">Done</span>':`<span class="pill">${ms.length-d} to move</span>`}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><span class="spd" style="${bySpd?'font-size:15px;color:var(--ink);font-weight:600':''}">Speed ${r.curS?r.curS.spd:'–'} → ${r.st.spd}${r.curS&&r.st.spd!==r.curS.spd?` (${r.st.spd>r.curS.spd?'+':''}${r.st.spd-r.curS.spd})`:''}</span></div></div>
  ${open[h.name]?`<div class="body">${metaRow(h)}<div class="tiles">${SLOTS.map(s=>{const i=r.items.find(x=>x.slot===s);const m=ms.find(m=>m.i===i);return tile(r,i,m)}).join('')}</div>${statRow(r)}</div>`:''}</article>`}
 function bySource(list){const g={};list.forEach(m=>{const s=m.i.holder&&INV.heroes[m.i.holder]?INV.heroes[m.i.holder].name:'Inventory';(g[s]=g[s]||[]).push(m)});
  return Object.entries(g).sort((a,b)=>(a[0]==='Inventory')-(b[0]==='Inventory')||b[1].length-a[1].length).map(([s,ms])=>{const left=ms.filter(m=>!done[m.k]).length;return `<article class="card open ${left?'':'done'}"><div class="head" style="cursor:default"><div class="crest" style="background:var(--panel2);color:var(--ink)">${esc(initials(s))}</div><div><p class="nm">${s==='Inventory'?'From your inventory':'Take off '+esc(s)}</p><div class="sub">${ms.length} piece${ms.length>1?'s':''}</div></div><div class="state">${left?`<span class="pill">${left} left</span>`:'<span class="pill ok">Done</span>'}</div></div><div class="body">${ms.map(m=>`<div class="row ${done[m.k]?'ticked':''}" data-k="${esc(m.k)}"><span class="tick" style="${done[m.k]?'background:var(--ok);border-color:var(--ok);color:#fff':''}">✓</span><span><span class="setc">${glyph(m.i.set)}<b>${esc(m.i.slot)}</b></span> ${esc(m.i.set)} · ${esc(LAB[m.i.main.type])} ${esc(m.i.main.value)}<br><small style="color:var(--mut)">${m.i.subs.map(x=>esc(LAB[x.type]+' '+x.value)).join(' · ')}</small></span><span style="text-align:right">to <b>${esc(m.r.u.h.name)}</b></span></div>`).join('')}</div></article>`}).join('')}
 function showResults(){track();document.querySelector('.main').classList.add('wide');document.getElementById('picker').classList.add('hidden');document.getElementById('results').classList.remove('hidden');document.getElementById('back').classList.remove('hidden');drawResults()}
 function drawSum(){const R=RES.filter(r=>r.items),all=R.flatMap(moves),d=all.filter(m=>done[m.k]).length,fail=RES.filter(r=>!r.items);
  const below=R.filter(r=>(r.P.lin||r.P.w.spd)&&r.st.spd<r.P.spT*.985).length;
- document.getElementById('sum').innerHTML=`<div><b>${R.length}</b>heroes geared</div><div><b>${d} / ${all.length}</b>moves done</div><div><b>${R.filter(r=>!moves(r).length).length}</b>already on their planned gear</div><div><b>${below}</b>below their speed target</div>${fail.length?`<div><b>${fail.length}</b>couldn't be built: ${fail.map(r=>esc(r.u.h.name)).join(', ')}</div>`:''}`;track()}
+ document.getElementById('sum').innerHTML=`<div><b>${R.length}</b>heroes geared</div><div><b>${d} / ${all.length}</b>moves done</div><div><b>${R.filter(r=>!moves(r).length).length}</b>already on their planned gear</div><div><b>${below}</b>below their speed target</div>${fail.length?`<div><b>${fail.length}</b>couldn't be built: ${fail.map(r=>esc(r.u.h.name)).join(', ')}</div>`:''}${(()=>{const u=R.filter(r=>r.P.umin&&r.st.spd<r.P.umin);return u.length?`<div><b class="bad">${u.length}</b>speed floor${u.length>1?'s':''} you set not reached: ${u.map(r=>esc(r.u.h.name)+' '+r.st.spd+'/'+r.P.umin).join(', ')}</div>`:''})()}`;track()}
 /* redraw one hero card in place (opening a card or ticking a move doesn't rebuild the whole plan) */
 function redrawCard(n){const r=RES.find(x=>x.items&&x.u.h.name===n);const el=[...document.querySelectorAll('#list .card')].find(c=>c.dataset.n===n);if(!r||!el){drawResults();return}el.outerHTML=card(r,view==='spd')}
 function drawResults(){const R=RES.filter(r=>r.items);drawSum();
@@ -760,6 +830,7 @@ document.getElementById('hq').oninput=e=>{hq=e.target.value.trim().toLowerCase()
 document.getElementById('hide').onchange=e=>{hide=e.target.checked;drawResults()};
 const lw=document.getElementById('lw');lw.value=LW;lw.onchange=()=>{LW=Math.max(3,Math.min(12,+lw.value||5));LS.set('rgt_lw',LW);drawResults()};
 document.addEventListener('click',e=>{if(e.target.id==='applyadv'){const a=ADV[cat];if(a){H.filter(h=>h.cat===cat).forEach(h=>a.fit.includes(h.name)?sel.add(h.name):sel.delete(h.name));LS.set('rgt_sel',[...sel]);delete ADV[cat];drawPicker()}return}const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;drawPicker();return}
+ const hs=e.target.closest('[data-hs]');if(hs){openHS(hs.dataset.hs);return}
  const hb=e.target.closest('[data-h]');if(hb){const n=hb.dataset.h;sel.has(n)?sel.delete(n):sel.add(n);LS.set('rgt_sel',[...sel]);drawPicker();return}
  if(!RES)return;const f=e.target.closest('[data-f]');if(f){locOpen[f.dataset.f]=!locOpen[f.dataset.f];drawResults();return}
  const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;drawResults();return}
@@ -801,6 +872,7 @@ const GWA=[
  {g:'Tanks',n:'200 Speed Warfare Dark Corvus',h:'Dark Corvus',m:'hp',spd:200,req:['Warfare']},
  {g:'Tanks',n:'200 Speed Warfare Fervor Dark Corvus',h:'Dark Corvus',m:'hp',spd:200,req:['Warfare','Fervor']},
  {g:'Speed',n:'Top Speed',h:'Rhianna and Luciella',m:'spd'},
+ {g:'Speed',n:'Urban Shadow Choux',h:'Urban Shadow Choux',m:'spd',spd:290,spdGoal:300,hpMin:21000,cdMin:165,crSoft:100},
  {g:'Speed',n:'Top Speed Weakening',h:'Briar Witch Iseria',m:'spd',req:['Weakening']},
  {g:'Speed',n:'Top Speed Weakening 100% Crit',h:'Briar Witch Iseria',m:'spd',req:['Weakening'],cr:100},
  {g:'Speed',n:'Top Speed Real RNL (100% Crit Chance)',h:'Rhianna and Luciella',m:'spd',cr:100},
@@ -826,10 +898,15 @@ const GWA=[
  {g:'Attack',n:'200 Speed Pursuit Hecate',h:'Hecate',m:'atk',spd:200,req:['Warfare','Pursuit']}];
 GWA.forEach(a=>a.id='g-'+a.n.toLowerCase().replace(/[^a-z0-9]+/g,'-'));
 /* Mart's attack comps, as archetype names per slot (team 1 then team 2) */
-const GWC=[['Attack Comp #1',['220 Speed Max EHP','Top Effect Resist','200 Speed Warfare Dark Corvus'],['180 Speed Prot Tank','Pure Tank','Warfare No Crit Max MCD']],
- ['Attack Comp #2',['Top Speed','200 Speed Torrent Hecate','240 Speed Max MCD (No Pen)'],['220 Speed Max EHP','Top Effect Resist','Warfare No Crit Max MCD']],
- ['Attack Comp #3',['Top Speed Real RNL (85% Crit Chance)','Base Speed Max MCD','240 Speed Max MCD (No Pen)'],['Top Speed','200 Speed Torrent Hecate','240 Speed Max MCD (No Pen)']],
- ['Attack Comp #4',['Pure Tank','Prot HP Tank','Base Speed Warfare Dark Corvus'],['220 Speed Max EHP','220 Speed Max EHP','Warfare No Crit Max MCD']]];
+const GWC=[
+ ['Attack Comp #1',[['220 Speed Max EHP','Lady of the Scales','Unfading Memories'],['Top Effect Resist','Elvira','Bastion of Hope'],['Urban Shadow Choux','Urban Shadow Choux','Custom-Made Power Anchor']],
+  [['180 Speed Prot Tank','Lisette',''],['Pure Tank','Estelle','With a Little Friend'],['200 Speed Warfare Dark Corvus','Dark Corvus','Thorn of the Blue Rose']]],
+ ['Attack Comp #2',[['Top Speed Real RNL (100% Crit Chance)','Rhianna and Luciella','Shadow Winds 7'],['Base Speed Max MCD','Commander Pavel','Aubade Orb'],['260 Speed Max MCD (No Pen)','Watcher Schuri','Sashe Ithanes']],
+  [['290 Speed Max EHP','Salome','Sweet Miracle'],['200 Speed Warfare Fervor Dark Corvus','Dark Corvus','Thorn of the Blue Rose'],['180 Speed Prot Tank','Lisette','Proof of Friendship']]],
+ ['Attack Comp #3',[['Top Speed','Amid','Proof of Friendship'],['200 Speed Torrent Hecate','Hecate',"Tome of Life's End"],['260 Speed Max MCD (No Pen)','Vildred','Shadow Winds 7']],
+  [['290 Speed Max EHP','Lady of the Scales',"Bird's-Eye View"],['Top Effect Resist','Shepherd of the Dark Diene','Mirrored Lotus Ring'],['Warfare No Crit Max MCD','Mei Lin',"Flame Dragon's Jewel"]]],
+ ['Attack Comp #4',[['260 Speed Max MCD (No Pen)','Zio',''],['Base Speed Max MCD No Crit (Fervor)','Successor Taeyou','Thorn of the Blue Rose'],['240 Speed Max MCD (No Pen)','Sez','Shadow Winds 7']],
+  [['Top Speed','Eye of the Abyss Fumyr','Mirrored Lotus Ring'],['240 Speed Max MCD (No Pen)','Saria','A Symbol of Unity'],['200 Speed Torrent Hecate','Hecate',"Tome of Life's End"]]]];
 /* RTA archetypes (Gear vs Legend): speed floor, sets and crit/resistance floors come from what Legend players run on the hero */
 const RTAA=[{n:'Pure Tank',h:'Estelle',m:'ehp',f:'tank'},{n:'Speed Prot Tank',h:'Lisette',m:'hp',f:'tank'},{n:'Speed Max EHP',h:'Lady of the Scales',m:'ehp',resF:1,f:'tank'},
  {n:'Speed Max EHP',h:'Salome',m:'ehp',f:'tank'},{n:'Resist Tank',h:'Empyrean Ilynav',m:'ehp',resF:1,f:'tank'},{n:'Warfare Tank',h:'Dark Corvus',m:'hp',f:'tank'},
@@ -864,7 +941,8 @@ function stdBonus(h){let art=null;const an=h.meta&&h.meta.arts&&h.meta.arts[0]&&
    the target's defence (counted as 100/85 damage, which matches Mart's numbers), Fervor +20% on the attack after an extra turn */
 function dmgMult(a,sets){const d=a.dmg;if(!d)return 1;let m=1;const act=activeSets(sets);const n=x=>act.filter(y=>y===x).length;
  if(d.tor)m*=1+.1*n('Torrent');if(d.pen&&n('Penetration'))m/=.85;if(d.fer&&n('Fervor'))m*=1.2;return m}
-function aScore(a,s,sets){const v=MET[a.m].f(s,a)*dmgMult(a,sets);let p=0,bad=0;
+function aScore(a,s,sets){let v=MET[a.m].f(s,a)*dmgMult(a,sets);if(a.spdGoal&&v>a.spdGoal)v=a.spdGoal+.1*(v-a.spdGoal);let p=0,bad=0;
+ if(a.hpMin&&s.hp<a.hpMin){p+=.3+3*(a.hpMin-s.hp)/a.hpMin;bad=1}if(a.cdMin&&s.cd<a.cdMin){p+=.3+.02*(a.cdMin-s.cd);bad=1}if(a.crSoft&&s.cr<a.crSoft)p+=.006*(a.crSoft-s.cr); /* crit as close to 100% as the gear allows */
  if(a.spd&&s.spd<a.spd){p+=.04*(a.spd-s.spd)+.3;bad=1}
  if(a.spdSoft&&s.spd<a.spdSoft)p+=.006*(a.spdSoft-s.spd); /* a preferred speed, not a floor */
  if(a.cr&&Math.min(s.cr,100)<a.cr){p+=.03*(a.cr-Math.min(s.cr,100))+.3;bad=1}
@@ -875,16 +953,16 @@ function aScore(a,s,sets){const v=MET[a.m].f(s,a)*dmgMult(a,sets);let p=0,bad=0;
  return{v,sc:Math.log(Math.max(v,1))-p,ok:!bad}}
 const HELP={ehp:['Health','Defense'],hp:['Health'],spd:['Speed'],eff:['Hit'],res:['Resist'],mcd:['Attack','Destruction','Critical'],atk:['Attack']};
 function aPats(a){const out=[],seen=new Set();const add=L=>{const r=[];L.forEach(x=>{for(let i=0;i<(FOUR.has(x)?4:2);i++)r.push(x)});if(r.length>6)return;while(r.length<6)r.push('*');const k=r.slice().sort().join();if(!seen.has(k)){seen.add(k);out.push(r)}};
- const req=a.req||[];let help=HELP[a.m].slice();if(a.dmg){if(a.dmg.tor)help.push('Torrent');if(a.dmg.pen)help.push('Penetration');if(a.dmg.fer)help.push('Fervor')}if(a.spd&&!help.includes('Speed'))help.push('Speed');if(a.cr&&a.m!=='mcd')help.push('Critical');if(a.res&&a.m!=='res')help.push('Resist');
+ const req=a.req||[];let help=HELP[a.m].slice();if(a.hpMin)help.push('Health');if(a.crSoft||a.cdMin)help.push('Critical');if(a.dmg){if(a.dmg.tor)help.push('Torrent');if(a.dmg.pen)help.push('Penetration');if(a.dmg.fer)help.push('Fervor')}if(a.spd&&!help.includes('Speed'))help.push('Speed');if(a.cr&&a.m!=='mcd')help.push('Critical');if(a.res&&a.m!=='res')help.push('Resist');
  help=help.filter(x=>!(a.no||[]).includes(x));const f4=help.filter(x=>FOUR.has(x)),t2=help.filter(x=>!FOUR.has(x));
  add(req);f4.forEach(f=>{add([...req,f]);t2.forEach(t=>add([...req,f,t]))});t2.forEach(t=>{add([...req,t]);t2.forEach(u=>{add([...req,t,u]);t2.forEach(w=>add([...req,t,u,w]))})});
  return out.slice(0,24)}
 function aWeights(a,B,lam=1){const w=new Float64Array(8),J=k=>K8.indexOf(k),ref={atk:B.atk*3.2,hp:B.hp*3.5,def:B.def*2.4,cd:260,spd:Math.max(a.spd||0,B.spd*2.2),eff:220,res:220};
  if(a.m==='ehp'){const k=(100-(a.pen||0))/100;w[J('hp')]=1/ref.hp;w[J('def')]=k/(ref.def*k+300)}
  else if(a.m==='mcd'){w[J('atk')]=1/ref.atk;w[J('cd')]=1/ref.cd}else w[J(a.m)]=(a.m==='spd'?2:1)/ref[a.m];
- if(a.spd)w[J('spd')]+=.006*lam;if(a.spdSoft)w[J('spd')]+=.002;if(a.cr)w[J('cr')]+=.005*lam;if(a.res)w[J('res')]+=.003*lam;return w}
+ if(a.spd)w[J('spd')]+=.006*lam;if(a.hpMin)w[J('hp')]+=lam*1.2/a.hpMin;if(a.cdMin)w[J('cd')]+=.002*lam;if(a.crSoft)w[J('cr')]+=.004*lam;if(a.spdSoft)w[J('spd')]+=.002;if(a.cr)w[J('cr')]+=.005*lam;if(a.res)w[J('res')]+=.003*lam;return w}
 /* floors are met by trying several weightings of the floor stats against the metric and keeping the best real result */
-function optArch(a,B,bn,pool){const L=(a.spd||a.cr||a.res)?[.3,1,2.5]:[1];let best=null;for(const lam of L){const r=optArch1(a,B,bn,pool,lam);if(r&&(!best||r.sc>best.sc))best=r}return best}
+function optArch(a,B,bn,pool){const L=(a.spd||a.cr||a.res||a.hpMin||a.cdMin)?[.3,1,2.5]:[1];let best=null;for(const lam of L){const r=optArch1(a,B,bn,pool,lam);if(r&&(!best||r.sc>best.sc))best=r}return best}
 function optArch1(a,B,bn,pool,lam){const W=aWeights(a,B,lam);const V=new Map();const vv=it=>{let v=V.get(it.id);if(!v){v=vec(it,B);V.set(it.id,v)}return v};
  const ls=it=>{const v=vv(it);let t=0;for(let j=0;j<8;j++)t+=v[j]*W[j];return t};
  const by={};for(const s of SLOTS){by[s]=pool.filter(i=>i.slot===s).map(i=>[ls(i),i]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);if(!by[s].length)return null}
@@ -918,7 +996,7 @@ async function runLegend(){const box=document.getElementById('legbody');if(!INV)
  LEG=res;drawLegend()}
 function legTile(i){const hn=i.holder&&INV.heroes[i.holder]?INV.heroes[i.holder].name:null;
  return `<div class="tile ${esc(i.rank)} keep"><div class="top"><span>${esc(i.slot)}</span></div><div class="set">${glyph(i.set)}${esc(i.set)}</div><div class="mst">${esc(LAB[i.main.type]||i.main.type)} ${esc(i.main.value)}</div><div class="subs">${i.subs.map(s=>`<span>${esc(LAB[s.type]||s.type)} ${esc(s.value)}</span>`).join('')}</div><div class="src"><span>${hn?'On <b>'+esc(hn)+'</b>':'In your inventory'}</span></div></div>`}
-const rules=a=>{const r=[];if(a.spd)r.push(`Speed ${a.spd}+`);if(a.spdSoft)r.push(`Speed ${a.spdSoft}+ preferred`);if(a.cr)r.push(`Crit ${a.cr}%+`);if(a.res)r.push(`Resistance ${a.res}%+`);if(a.req&&a.req.length)r.push(a.req.join(' + '));if(a.no)r.push('no '+a.no.join(', '));if(a.pen)r.push(a.pen+'% def pen');if(a.dmg){const L=[a.dmg.tor&&'Torrent',a.dmg.pen&&'Penetration',a.dmg.fer&&'Fervor'].filter(Boolean);if(L.length)r.push('damage from '+L.join(', '))}return r.join(' · ')||'No speed floor'};
+const rules=a=>{const r=[];if(a.spd)r.push(`Speed ${a.spd}+${a.spdGoal?' (aim '+a.spdGoal+')':''}`);if(a.hpMin)r.push(`HP ${a.hpMin.toLocaleString()}+`);if(a.cdMin)r.push(`Crit Dmg ${a.cdMin}%+`);if(a.crSoft)r.push(`Crit as close to ${a.crSoft}% as possible`);if(a.spdSoft)r.push(`Speed ${a.spdSoft}+ preferred`);if(a.cr)r.push(`Crit ${a.cr}%+`);if(a.res)r.push(`Resistance ${a.res}%+`);if(a.req&&a.req.length)r.push(a.req.join(' + '));if(a.no)r.push('no '+a.no.join(', '));if(a.pen)r.push(a.pen+'% def pen');if(a.dmg){const L=[a.dmg.tor&&'Torrent',a.dmg.pen&&'Penetration',a.dmg.fer&&'Fervor'].filter(Boolean);if(L.length)r.push('damage from '+L.join(', '))}return r.join(' · ')||'No speed floor'};
 let legOpen={};
 function drawLegend(){const box=document.getElementById('legbody'),R=LEG;if(!R)return;
  const cap=p=>Math.min(p,150); /* one archetype can't carry the score: Legend players don't push some stats (Elvira's resistance) as far as they could */
@@ -959,10 +1037,11 @@ function drawGW(){const box=document.getElementById('gwbody');if(!INV){box.inner
   <input class="gwh" data-k="${k}" list="gwnames" placeholder="Hero" value="${esc(s.h||'')}" aria-label="Hero for slot ${k%3+1}">${aSel(k)}
   ${artSel(k,h,own?ownedHero(s.h):null)}
   <small class="${s.h&&!own?'bad':''}">${s.h&&!own?"You don't own this hero":a?esc(rules(a)):'&nbsp;'}</small></div>`};
- const artSel=(k,h,hero)=>{const s=GWS.slots[k],cur=hero&&hero.art?hero.art.n:null,mine=h?ART.filter(e=>e.cls===h.cls):[],rest=ART.filter(e=>!e.cls);
+ const artSel=(k,h,hero)=>{const s=GWS.slots[k],cur=hero&&hero.art?hero.art.n:null,mine=h?ART.filter(e=>e.cls===h.cls):[],rest=ART.filter(e=>!e.cls||(e.c===s.art&&!mine.includes(e)));
   return `<select class="gwart" data-k="${k}" aria-label="Artifact"><option value="">${cur?'Own artifact: '+esc(cur):'Own artifact: none'}</option><option value="none" ${s.art==='none'?'selected':''}>No artifact</option>${mine.length?`<optgroup label="${esc(CN[h.cls]||'Class')} artifacts (+30)">${mine.map(e=>`<option value="${e.c}" ${s.art===e.c?'selected':''}>${esc(artLab(e))}</option>`).join('')}</optgroup>`:''}<optgroup label="Other artifacts (+30)">${rest.map(e=>`<option value="${e.c}" ${s.art===e.c?'selected':''}>${esc(artLab(e))}</option>`).join('')}</optgroup></select>`};
  box.innerHTML=`<div class="gwtop"><div><p class="eyebrow">Guild War</p><h2>Gear an attack comp</h2><p class="msg">Pick three heroes for each team, the archetype each one should be built as, and their artifact. The six heroes are geared together from all your +15 gear, with no piece shared between them, and you get a move list like the RTA plan.</p></div>
- <div class="bar" style="margin:0">${GWC.map((c,i)=>`<button class="chip gwp" data-i="${i}">${esc(c[0])}</button>`).join('')}<button class="chip" id="gwclear">Clear</button></div></div>
+ <button class="chip" id="gwclear">Clear all slots</button></div>
+ <div class="gwpresets"><p class="gwlab">Sample attack comps <span>Click one to load its heroes, archetypes and artifacts</span></p><div class="gwpgrid">${GWC.map((c,i)=>`<button class="gwp" data-i="${i}"><b>${esc(c[0])}</b>${[c[1],c[2]].map((t,k)=>`<span><em>Team ${k+1}</em>${t.map(x=>esc(x[1].replace(/ and Luciella/,'').replace('Lady of the Scales','Lady').replace(/^(Eye of the Abyss|Shepherd of the Dark|Bunny Girl Great Detective|Successor|Commander|Watcher|Urban Shadow) /,''))).join(' · ')}</span>`).join('')}<i>Load</i></button>`).join('')}</div></div>
  <datalist id="gwnames">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
  <div class="gwteams">${[0,1].map(t=>`<div class="gwteam"><p class="gwlab">Team ${t+1}</p><div class="gwtri">${[0,1,2].map(j=>slot(t*3+j)).join('')}</div></div>`).join('')}</div>
  <div class="bar" style="justify-content:center"><label class="chip" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="gwfree" ${GWS.free?'checked':''} style="accent-color:var(--acc)"> Don't take gear from my other heroes</label><button class="btn" id="gwgo">Gear these heroes</button></div>
@@ -970,9 +1049,10 @@ function drawGW(){const box=document.getElementById('gwbody');if(!INV){box.inner
  box.querySelectorAll('.gwh').forEach(el=>el.onchange=()=>{GWS.slots[+el.dataset.k].h=el.value.trim();GWS.slots[+el.dataset.k].art='';GWR=null;gwSave();drawGW()});
  box.querySelectorAll('.gwart').forEach(el=>el.onchange=()=>{GWS.slots[+el.dataset.k].art=el.value;GWR=null;gwSave();drawGW()});
  box.querySelectorAll('.gwa').forEach(el=>el.onchange=()=>{const s=GWS.slots[+el.dataset.k];s.a=el.value;const a=GWA.find(x=>x.id===el.value);if(a&&!s.h&&names.includes(a.h))s.h=a.h;GWR=null;gwSave();drawGW()});
- box.querySelectorAll('.gwp').forEach(b=>b.onclick=()=>{const c=GWC[+b.dataset.i],L=[...c[1],...c[2]];const used=new Set();
-  GWS.slots=L.map(n=>{const a=archByName(n);let h=a&&names.includes(a.h)&&!used.has(a.h)?a.h:'';if(h)used.add(h);return{a:a?a.id:'',h}});GWR=null;gwSave();drawGW();
-  const miss=GWS.slots.filter(s=>!s.h).length;document.getElementById('gwmsg').textContent=miss?`${miss} slot${miss>1?'s need':' needs'} a hero: the archetype's usual hero isn't in your roster or is already used. Pick any hero you own.`:''});
+ box.querySelectorAll('.gwp').forEach(b=>b.onclick=()=>{const c=GWC[+b.dataset.i],L=[...c[1],...c[2]];const miss=[];
+  GWS.slots=L.map(([an,hn,artn])=>{const a=archByName(an),e=artn?ART.find(x=>x.n===artn):null,own=names.includes(hn);if(!own)miss.push(hn);return{a:a?a.id:'',h:own?hn:'',art:e?e.c:''}});GWR=null;gwSave();drawGW();
+  document.getElementById('gwmsg').textContent=miss.length?`You don't own ${miss.join(', ')}. Pick another hero for ${miss.length>1?'those slots':'that slot'}.`:`${c[0]} loaded. Press Gear these heroes when you're ready.`;
+  document.querySelector('.gwteams').scrollIntoView({behavior:'smooth',block:'start'})});
  document.getElementById('gwclear').onclick=()=>{GWS.slots=[{},{},{},{},{},{}];GWR=null;gwSave();drawGW()};
  document.getElementById('gwfree').onchange=e=>{GWS.free=e.target.checked;gwSave()};
  document.getElementById('gwgo').onclick=runGW;
