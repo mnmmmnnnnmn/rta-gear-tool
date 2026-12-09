@@ -808,6 +808,7 @@ const GWA=[
  {g:'MCD (100% Crit)',n:'190 Speed Max MCD',h:'Commander Pavel',m:'mcd',cr:100,spd:190,dmg:{tor:1,pen:1}},
  {g:'MCD (100% Crit)',n:'240 Speed Max MCD',h:'Commander Pavel',m:'mcd',cr:100,spd:240,dmg:{tor:1,pen:1}},
  {g:'MCD (100% Crit)',n:'190 Speed Max MCD (No Pen)',h:'Arbiter Vildred',m:'mcd',cr:100,spd:190,no:['Penetration'],dmg:{tor:1}},
+ {g:'MCD (100% Crit)',n:'260 Speed Max MCD (No Pen)',h:'Arbiter Vildred',m:'mcd',cr:100,spd:260,no:['Penetration'],dmg:{tor:1}},
  {g:'MCD (100% Crit)',n:'240 Speed Max MCD (No Pen)',h:'Arbiter Vildred',m:'mcd',cr:100,spd:240,no:['Penetration'],dmg:{tor:1}},
  {g:'MCD (100% Crit)',n:'Base Speed Max MCD (Fervor)',h:'Argent Waves Hwayoung',m:'mcd',cr:100,req:['Fervor'],dmg:{tor:1,pen:1,fer:1}},
  {g:'MCD (100% Crit)',n:'190 Speed Max MCD (Fervor)',h:'Argent Waves Hwayoung',m:'mcd',cr:100,spd:190,req:['Fervor'],dmg:{tor:1,pen:1,fer:1}},
@@ -817,10 +818,10 @@ const GWA=[
  {g:'MCD (50% Crit and No Crit)',n:'240 Speed Max MCD 50% Crit (Fervor)',h:'Vigilante Leader Glenn',m:'mcd',cr:50,spd:240,req:['Fervor'],dmg:{tor:1,pen:1,fer:1}},
  {g:'MCD (50% Crit and No Crit)',n:'Base Speed Max MCD No Crit',h:'Successor Taeyou',m:'mcd',dmg:{tor:1,pen:1}},
  {g:'MCD (50% Crit and No Crit)',n:'Base Speed Max MCD No Crit (Fervor)',h:'Successor Taeyou',m:'mcd',req:['Fervor'],dmg:{tor:1,pen:1,fer:1}},
- {g:'MCD (50% Crit and No Crit)',n:'Warfare No Crit Max MCD',h:'Mei Lin',m:'mcd',spd:222,req:['Warfare','Penetration'],dmg:{tor:1,pen:1}},
- {g:'Attack',n:'200 Speed Torrent Hecate',h:'Hecate',m:'atk',spd:200,req:['Torrent']},
- {g:'Attack',n:'200 Speed Pursuit Hecate',h:'Hecate',m:'atk',spd:200,req:['Pursuit']}];
-GWA.forEach((a,i)=>a.id='g'+i);
+ {g:'MCD (50% Crit and No Crit)',n:'Warfare No Crit Max MCD',h:'Mei Lin',m:'mcd',spdSoft:210,req:['Warfare','Penetration'],dmg:{pen:1}},
+ {g:'Attack',n:'200 Speed Torrent Hecate',h:'Hecate',m:'atk',spd:200,req:['Warfare','Torrent']},
+ {g:'Attack',n:'200 Speed Pursuit Hecate',h:'Hecate',m:'atk',spd:200,req:['Warfare','Pursuit']}];
+GWA.forEach(a=>a.id='g-'+a.n.toLowerCase().replace(/[^a-z0-9]+/g,'-'));
 /* Mart's attack comps, as archetype names per slot (team 1 then team 2) */
 const GWC=[['Attack Comp #1',['220 Speed Max EHP','Top Effect Resist','200 Speed Warfare Dark Corvus'],['180 Speed Prot Tank','Pure Tank','Warfare No Crit Max MCD']],
  ['Attack Comp #2',['Top Speed','200 Speed Torrent Hecate','240 Speed Max MCD (No Pen)'],['220 Speed Max EHP','Top Effect Resist','Warfare No Crit Max MCD']],
@@ -832,10 +833,10 @@ const RTAA=[{n:'Pure Tank',h:'Estelle',m:'ehp',f:'tank'},{n:'Speed Prot Tank',h:
  {n:'Top Speed',h:'Rhianna and Luciella',m:'spd',f:'spd'},{n:'Top Speed Real RNL (100% Crit)',h:'Rhianna and Luciella',m:'spd',cr:100,f:'spd'},{n:'Top Speed',h:'Briar Witch Iseria',m:'spd',f:'spd'},
  {n:'Top Effectiveness',h:'Aubade Ludwig',m:'eff',f:'eff'},{n:'Top Effect Resist',h:'Elvira',m:'res',f:'res'},
  {n:'Max MCD',h:'Commander Pavel',m:'mcd',crF:1,f:'mcd'},{n:'Max MCD (No Pen)',h:'Arbiter Vildred',m:'mcd',crF:1,no:['Penetration'],f:'mcd'},{n:'Max MCD',h:'Argent Waves Hwayoung',m:'mcd',crF:1,f:'mcd'},
- {n:'No Crit Max MCD',h:'Successor Taeyou',m:'mcd',f:'mcd'},{n:'Warfare No Crit Max MCD',h:'Mei Lin',m:'mcd',f:'mcd'},{n:'Warfare Max Attack',h:'Hecate',m:'atk',f:'atk'}];
+ {n:'No Crit Max MCD',h:'Successor Taeyou',m:'mcd',f:'mcd'},{n:'Warfare No Crit Max MCD',h:'Mei Lin',m:'mcd',f:'mcd',spdSoft:210,noFloor:1,fixReq:['Warfare','Penetration'],noTor:1},{n:'Warfare Max Attack',h:'Hecate',m:'atk',f:'atk',fixReq:['Warfare']}];
 const RG={tank:'Tanks',spd:'Speed',eff:'Effectiveness and Resist',res:'Effectiveness and Resist',mcd:'Damage',atk:'Damage'};
 function rtaArch(x){const h=HN[x.h];if(!h)return null;const pc=h.pc||{},a={...x,g:RG[x.f]};
- if(x.m!=='spd'&&pc.spd)a.spd=Math.round(pc.spd[2]); /* as fast as the top 25% of Legend players run it */
+ if(x.m!=='spd'&&pc.spd&&!x.noFloor)a.spd=Math.round(pc.spd[2]); /* as fast as the top 25% of Legend players run it */
  if(x.crF)a.cr=100; /* crit damage builds are always 100% crit */
  if(x.resF&&pc.res)a.res=Math.round(pc.res[1]);
  /* sets every popular Legend combo shares, plus the top combo when half of Legend runs it */
@@ -843,8 +844,9 @@ function rtaArch(x){const h=HN[x.h];if(!h)return null;const pc=h.pc||{},a={...x,
   ms.slice(1,3).forEach(s=>{const c=cnt(s[0]);Object.keys(common).forEach(k=>common[k]=Math.min(common[k],c[k]||0))});
   const top=ms[0][1]>=50?cnt(ms[0][0]):common;const req=[];Object.entries(top).forEach(([k,n])=>{for(let i=0;i<n;i++)req.push(k)});
   if(a.no)a.req=req.filter(s=>!a.no.includes(s));else a.req=req}
+ if(x.fixReq)a.req=x.fixReq.slice();
  /* damage sets count when Legend players run them on this hero (any of their three most-used combos) */
- if(a.m==='mcd'&&ms.length){const L=ms.slice(0,3).flatMap(x=>x[0]);const d={tor:L.includes('Torrent'),pen:L.includes('Penetration')&&!(a.no||[]).includes('Penetration'),fer:L.includes('Fervor')};if(d.tor||d.pen||d.fer)a.dmg=d}
+ if(a.m==='mcd'&&ms.length){const L=ms.slice(0,3).flatMap(x=>x[0]);const d={tor:L.includes('Torrent')&&!x.noTor,pen:L.includes('Penetration')&&!(a.no||[]).includes('Penetration'),fer:L.includes('Fervor')};if(d.tor||d.pen||d.fer)a.dmg=d}
  /* 100 points: top 10% of Legend players on that stat, with the damage sets of their most-used combo */
  const p=k=>pc[k]?pc[k][3]:null;let b=null;
  if(a.m==='ehp'&&p('hp')&&p('def'))b=p('hp')*(p('def')*100+30000)/30000;else if(a.m==='mcd'&&p('atk')&&p('cd'))b=p('atk')*p('cd')/100;else b=p(a.m);
@@ -861,6 +863,7 @@ function dmgMult(a,sets){const d=a.dmg;if(!d)return 1;let m=1;const act=activeSe
  if(d.tor)m*=1+.1*n('Torrent');if(d.pen&&n('Penetration'))m/=.85;if(d.fer&&n('Fervor'))m*=1.2;return m}
 function aScore(a,s,sets){const v=MET[a.m].f(s,a)*dmgMult(a,sets);let p=0,bad=0;
  if(a.spd&&s.spd<a.spd){p+=.04*(a.spd-s.spd)+.3;bad=1}
+ if(a.spdSoft&&s.spd<a.spdSoft)p+=.006*(a.spdSoft-s.spd); /* a preferred speed, not a floor */
  if(a.cr&&Math.min(s.cr,100)<a.cr){p+=.03*(a.cr-Math.min(s.cr,100))+.3;bad=1}
  if(a.res&&s.res<a.res){p+=.02*(a.res-s.res)+.3;bad=1}
  if(a.req||a.no){const act=activeSets(sets),c={};act.forEach(x=>c[x]=(c[x]||0)+1);
@@ -876,7 +879,7 @@ function aPats(a){const out=[],seen=new Set();const add=L=>{const r=[];L.forEach
 function aWeights(a,B,lam=1){const w=new Float64Array(8),J=k=>K8.indexOf(k),ref={atk:B.atk*3.2,hp:B.hp*3.5,def:B.def*2.4,cd:260,spd:Math.max(a.spd||0,B.spd*2.2),eff:220,res:220};
  if(a.m==='ehp'){const k=(100-(a.pen||0))/100;w[J('hp')]=1/ref.hp;w[J('def')]=k/(ref.def*k+300)}
  else if(a.m==='mcd'){w[J('atk')]=1/ref.atk;w[J('cd')]=1/ref.cd}else w[J(a.m)]=(a.m==='spd'?2:1)/ref[a.m];
- if(a.spd)w[J('spd')]+=.006*lam;if(a.cr)w[J('cr')]+=.005*lam;if(a.res)w[J('res')]+=.003*lam;return w}
+ if(a.spd)w[J('spd')]+=.006*lam;if(a.spdSoft)w[J('spd')]+=.002;if(a.cr)w[J('cr')]+=.005*lam;if(a.res)w[J('res')]+=.003*lam;return w}
 /* floors are met by trying several weightings of the floor stats against the metric and keeping the best real result */
 function optArch(a,B,bn,pool){const L=(a.spd||a.cr||a.res)?[.3,1,2.5]:[1];let best=null;for(const lam of L){const r=optArch1(a,B,bn,pool,lam);if(r&&(!best||r.sc>best.sc))best=r}return best}
 function optArch1(a,B,bn,pool,lam){const W=aWeights(a,B,lam);const V=new Map();const vv=it=>{let v=V.get(it.id);if(!v){v=vec(it,B);V.set(it.id,v)}return v};
@@ -912,7 +915,7 @@ async function runLegend(){const box=document.getElementById('legbody');if(!INV)
  LEG=res;drawLegend()}
 function legTile(i){const hn=i.holder&&INV.heroes[i.holder]?INV.heroes[i.holder].name:null;
  return `<div class="tile ${esc(i.rank)} keep"><div class="top"><span>${esc(i.slot)}</span></div><div class="set">${glyph(i.set)}${esc(i.set)}</div><div class="mst">${esc(LAB[i.main.type]||i.main.type)} ${esc(i.main.value)}</div><div class="subs">${i.subs.map(s=>`<span>${esc(LAB[s.type]||s.type)} ${esc(s.value)}</span>`).join('')}</div><div class="src"><span>${hn?'On <b>'+esc(hn)+'</b>':'In your inventory'}</span></div></div>`}
-const rules=a=>{const r=[];if(a.spd)r.push(`Speed ${a.spd}+`);if(a.cr)r.push(`Crit ${a.cr}%+`);if(a.res)r.push(`Resistance ${a.res}%+`);if(a.req&&a.req.length)r.push(a.req.join(' + '));if(a.no)r.push('no '+a.no.join(', '));if(a.pen)r.push(a.pen+'% def pen');if(a.dmg){const L=[a.dmg.tor&&'Torrent',a.dmg.pen&&'Penetration',a.dmg.fer&&'Fervor'].filter(Boolean);if(L.length)r.push('damage from '+L.join(', '))}return r.join(' · ')||'No speed floor'};
+const rules=a=>{const r=[];if(a.spd)r.push(`Speed ${a.spd}+`);if(a.spdSoft)r.push(`Speed ${a.spdSoft}+ preferred`);if(a.cr)r.push(`Crit ${a.cr}%+`);if(a.res)r.push(`Resistance ${a.res}%+`);if(a.req&&a.req.length)r.push(a.req.join(' + '));if(a.no)r.push('no '+a.no.join(', '));if(a.pen)r.push(a.pen+'% def pen');if(a.dmg){const L=[a.dmg.tor&&'Torrent',a.dmg.pen&&'Penetration',a.dmg.fer&&'Fervor'].filter(Boolean);if(L.length)r.push('damage from '+L.join(', '))}return r.join(' · ')||'No speed floor'};
 let legOpen={};
 function drawLegend(){const box=document.getElementById('legbody'),R=LEG;if(!R)return;
  const cap=p=>Math.min(p,150); /* one archetype can't carry the score: Legend players don't push some stats (Elvira's resistance) as far as they could */
