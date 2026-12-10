@@ -7,17 +7,79 @@
    "spdIgnore": true
   },
   "Afternoon Soak Flan": {
+   "sets": [
+    [
+     "Speed",
+     "Penetration"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "CriticalHitDamagePercent"
+    ],
+    "Ring": [
+     "AttackPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
    "stats": {
     "spd": {
-     "v": 200
+     "v": 258
     },
     "atk": {
-     "v": 4200
+     "v": 4160
     },
     "cd": {
-     "v": 340
+     "v": 327
     }
-   }
+   },
+   "prio": [
+    "spd",
+    "atk",
+    "cd"
+   ],
+   "label": "Fast",
+   "alts": [
+    {
+     "name": "Slow Riposte",
+     "sets": [
+      [
+       "Riposte",
+       "Penetration"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "CriticalHitDamagePercent"
+      ],
+      "Ring": [
+       "AttackPercent"
+      ],
+      "Boots": [
+       "AttackPercent"
+      ]
+     },
+     "stats": {
+      "atk": {
+       "v": 4640
+      },
+      "cd": {
+       "v": 315
+      },
+      "hp": {
+       "v": 14700
+      }
+     },
+     "prio": [
+      "atk",
+      "cd",
+      "hp"
+     ],
+     "spdIgnore": true
+    }
+   ]
   },
   "Aki": {
    "stats": {
@@ -26,24 +88,214 @@
     }
    }
   },
-  "Arbiter Vildred": {
+  "Amid": {
+   "sets": [
+    [
+     "Speed"
+    ]
+   ],
+   "main": {
+    "Ring": [
+     "HealthPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
    "stats": {
     "spd": {
-     "v": 200
+     "v": 310
+    },
+    "hp": {
+     "v": 13900
+    },
+    "eff": {
+     "v": 59
+    }
+   },
+   "prio": [
+    "spd",
+    "hp"
+   ]
+  },
+  "Arbiter Vildred": {
+   "sets": [
+    [
+     "Destruction",
+     "Torrent"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "CriticalHitDamagePercent"
+    ],
+    "Ring": [
+     "AttackPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 228
+    },
+    "atk": {
+     "v": 4600
+    },
+    "cd": {
+     "v": 351
     },
     "cr": {
      "v": 100
-    },
-    "cd": {
-     "v": 340
-    },
-    "atk": {
-     "v": 5000
     }
-   }
+   },
+   "prio": [
+    "cr",
+    "spd",
+    "atk",
+    "cd"
+   ],
+   "label": "Fast",
+   "alts": [
+    {
+     "name": "Slow",
+     "sets": [
+      [
+       "Immunity",
+       "Torrent",
+       "Torrent"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "CriticalHitDamagePercent"
+      ],
+      "Ring": [
+       "AttackPercent"
+      ],
+      "Boots": [
+       "AttackPercent"
+      ]
+     },
+     "stats": {
+      "atk": {
+       "v": 5470
+      },
+      "cd": {
+       "v": 347
+      },
+      "cr": {
+       "v": 100
+      }
+     },
+     "prio": [
+      "cr",
+      "atk",
+      "cd"
+     ],
+     "spdIgnore": true
+    }
+   ]
   },
   "Argent Waves Hwayoung": {
    "spdIgnore": true
+  },
+  "Belian": {
+   "sets": [
+    [
+     "Counter",
+     "Pursuit"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "HealthPercent"
+    ],
+    "Ring": [
+     "HealthPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "hp": {
+     "v": 33900
+    },
+    "spd": {
+     "v": 188
+    },
+    "def": {
+     "v": 1480
+    }
+   },
+   "prio": [
+    "hp",
+    "spd",
+    "def"
+   ],
+   "label": "Counter + Pursuit",
+   "alts": [
+    {
+     "name": "Protection",
+     "sets": [
+      [
+       "Protection",
+       "Immunity"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "HealthPercent"
+      ],
+      "Ring": [
+       "HealthPercent"
+      ],
+      "Boots": [
+       "HealthPercent"
+      ]
+     },
+     "stats": {
+      "hp": {
+       "v": 32100
+      },
+      "def": {
+       "v": 1720
+      }
+     },
+     "prio": [
+      "hp",
+      "def"
+     ],
+     "spdIgnore": true
+    },
+    {
+     "name": "Fast (Legend)",
+     "sets": [
+      [
+       "Speed",
+       "Pursuit"
+      ]
+     ],
+     "stats": {
+      "spd": {
+       "v": 230
+      },
+      "hp": {
+       "v": 27700
+      },
+      "def": {
+       "v": 1770
+      }
+     },
+     "prio": [
+      "spd",
+      "hp",
+      "def"
+     ]
+    }
+   ]
   },
   "Boss Arunka": {
    "sets": [
@@ -69,13 +321,13 @@
    },
    "stats": {
     "hp": {
-     "v": 30000
+     "v": 32300
     },
     "def": {
      "v": 2400
     },
     "res": {
-     "v": 80
+     "v": 100
     }
    },
    "prio": [
@@ -83,29 +335,151 @@
     "def",
     "res"
    ],
-   "spdIgnore": true
+   "spdIgnore": true,
+   "label": "Protection",
+   "alts": [
+    {
+     "name": "Counter (Defense)",
+     "sets": [
+      [
+       "Counter",
+       "Immunity"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "DefensePercent"
+      ],
+      "Ring": [
+       "DefensePercent"
+      ],
+      "Boots": [
+       "DefensePercent"
+      ]
+     },
+     "stats": {
+      "def": {
+       "v": 3600
+      },
+      "hp": {
+       "v": 23000
+      },
+      "res": {
+       "v": 104
+      }
+     },
+     "prio": [
+      "def",
+      "hp",
+      "res"
+     ],
+     "spdIgnore": true
+    },
+    {
+     "name": "Resistance",
+     "sets": [
+      [
+       "Health",
+       "Resist"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "HealthPercent"
+      ],
+      "Ring": [
+       "EffectResistancePercent"
+      ],
+      "Boots": [
+       "HealthPercent"
+      ]
+     },
+     "stats": {
+      "res": {
+       "v": 246
+      },
+      "hp": {
+       "v": 26800
+      },
+      "def": {
+       "v": 2110
+      }
+     },
+     "prio": [
+      "res",
+      "hp",
+      "def"
+     ],
+     "spdIgnore": true
+    }
+   ]
+  },
+  "Briar Witch Iseria": {
+   "sets": [
+    [
+     "Speed",
+     "Pursuit"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "AttackPercent"
+    ],
+    "Ring": [
+     "AttackPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 253
+    },
+    "atk": {
+     "v": 5350
+    }
+   },
+   "prio": [
+    "spd",
+    "atk"
+   ]
   },
   "Bunny Girl Mafia Yufine": {
+   "sets": [
+    [
+     "Protection",
+     "Immunity"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "HealthPercent"
+    ],
+    "Ring": [
+     "HealthPercent"
+    ],
+    "Boots": [
+     "HealthPercent"
+    ]
+   },
    "stats": {
     "hp": {
-     "v": 28000
-    },
-    "def": {
-     "v": 1500
-    },
-    "spd": {
-     "v": 200
+     "v": 28600
     },
     "res": {
-     "v": 120
+     "v": 198
+    },
+    "def": {
+     "v": 1550
     }
    },
    "prio": [
     "hp",
-    "spd",
     "res",
     "def"
-   ]
+   ],
+   "spdIgnore": true
   },
   "Bunny Girl Maid Cecilia": {
    "stats": {
@@ -134,36 +508,43 @@
      "Penetration"
     ]
    ],
+   "stats": {
+    "atk": {
+     "v": 3880
+    },
+    "cd": {
+     "v": 269
+    },
+    "hp": {
+     "v": 17800
+    },
+    "spd": {
+     "v": 176
+    },
+    "cr": {
+     "v": 100
+    }
+   },
+   "prio": [
+    "cr",
+    "atk",
+    "cd",
+    "hp",
+    "spd"
+   ],
    "main": {
     "Necklace": [
-     "AttackPercent",
-     "CriticalHitDamagePercent"
+     "CriticalHitDamagePercent",
+     "AttackPercent"
     ],
     "Ring": [
      "AttackPercent"
     ],
     "Boots": [
+     "Speed",
      "AttackPercent"
     ]
-   },
-   "stats": {
-    "hp": {
-     "v": 17000
-    },
-    "def": {
-     "v": 1200
-    },
-    "atk": {
-     "v": 4000
-    },
-    "cr": {
-     "v": 100
-    },
-    "cd": {
-     "v": 300
-    }
-   },
-   "spdIgnore": true
+   }
   },
   "Chaos Sect Axe": {
    "stats": {
@@ -182,17 +563,49 @@
      "v": 175
     },
     "hp": {
-     "v": 30000
+     "v": 34200
     }
    }
+  },
+  "Death Dealer Ray": {
+   "sets": [
+    [
+     "Speed",
+     "Hit"
+    ]
+   ],
+   "main": {
+    "Ring": [
+     "EffectivenessPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 262
+    },
+    "eff": {
+     "v": 193
+    },
+    "hp": {
+     "v": 15800
+    }
+   },
+   "prio": [
+    "spd",
+    "eff",
+    "hp"
+   ]
   },
   "Desert Jewel Basar": {
    "stats": {
     "res": {
-     "v": 200
+     "v": 217
     },
     "spd": {
-     "v": 270
+     "v": 285
     }
    },
    "prio": [
@@ -209,13 +622,13 @@
   "Empyrean Ilynav": {
    "stats": {
     "hp": {
-     "v": 29000
+     "v": 32100
     },
     "def": {
-     "v": 1600
+     "v": 2100
     },
     "res": {
-     "v": 150
+     "v": 70
     }
    },
    "spdIgnore": true
@@ -240,7 +653,7 @@
      "v": 34000
     },
     "def": {
-     "v": 1600
+     "v": 1870
     },
     "cd": {
      "v": 200
@@ -252,6 +665,37 @@
     "cd"
    ],
    "spdIgnore": true
+  },
+  "Faithless Lidica": {
+   "sets": [
+    [
+     "Speed",
+     "Immunity"
+    ]
+   ],
+   "main": {
+    "Ring": [
+     "EffectivenessPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 307
+    },
+    "eff": {
+     "v": 194
+    },
+    "hp": {
+     "v": 9600
+    }
+   },
+   "prio": [
+    "spd",
+    "eff"
+   ]
   },
   "Fallen Cecilia": {
    "sets": [
@@ -266,17 +710,56 @@
    ],
    "stats": {
     "spd": {
-     "v": 200
+     "v": 224
     },
     "hp": {
-     "v": 28000
+     "v": 29600
     }
    }
+  },
+  "Fenris": {
+   "sets": [
+    [
+     "Speed",
+     "Critical"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "CriticalHitDamagePercent"
+    ],
+    "Ring": [
+     "AttackPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 275
+    },
+    "cr": {
+     "v": 100
+    },
+    "cd": {
+     "v": 266
+    },
+    "atk": {
+     "v": 3880
+    }
+   },
+   "prio": [
+    "spd",
+    "cr",
+    "cd",
+    "atk"
+   ]
   },
   "Frida": {
    "stats": {
     "spd": {
-     "v": 280
+     "v": 290
     }
    }
   },
@@ -294,7 +777,6 @@
    "main": {
     "Necklace": [
      "HealthPercent",
-     "CriticalHitChancePercent",
      "CriticalHitDamagePercent"
     ],
     "Ring": [
@@ -309,21 +791,21 @@
      "v": 100,
      "hard": true
     },
-    "spd": {
-     "v": 180
-    },
     "cd": {
-     "v": 310
+     "v": 346
     },
     "hp": {
-     "v": 26000
+     "v": 25300
+    },
+    "spd": {
+     "v": 164
     }
    },
    "prio": [
     "cr",
-    "spd",
+    "cd",
     "hp",
-    "cd"
+    "spd"
    ]
   },
   "Harsetti": {
@@ -344,20 +826,59 @@
    },
    "stats": {
     "eff": {
-     "v": 170
+     "v": 201
     },
     "hp": {
-     "v": 24000
+     "v": 25800
     },
     "def": {
      "v": 1500
     }
-   }
+   },
+   "label": "Weakening",
+   "alts": [
+    {
+     "name": "Crit (Injury)",
+     "sets": [
+      [
+       "Injury",
+       "Health"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "CriticalHitDamagePercent"
+      ],
+      "Ring": [
+       "HealthPercent"
+      ],
+      "Boots": [
+       "HealthPercent"
+      ]
+     },
+     "stats": {
+      "cr": {
+       "v": 100
+      },
+      "cd": {
+       "v": 297
+      },
+      "hp": {
+       "v": 24900
+      }
+     },
+     "prio": [
+      "cr",
+      "cd",
+      "hp"
+     ]
+    }
+   ]
   },
   "Hecate": {
    "stats": {
     "spd": {
-     "v": 210
+     "v": 224
     },
     "hp": {
      "v": 17000
@@ -368,16 +889,48 @@
     }
    }
   },
+  "Infinite Horizon Achates": {
+   "sets": [
+    [
+     "Speed",
+     "Critical"
+    ]
+   ],
+   "main": {
+    "Ring": [
+     "DefensePercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 280
+    },
+    "def": {
+     "v": 1700
+    },
+    "hp": {
+     "v": 15200
+    }
+   },
+   "prio": [
+    "spd",
+    "def",
+    "hp"
+   ]
+  },
   "Inheritor Amiki": {
    "spdIgnore": true
   },
   "Ivana": {
    "stats": {
     "spd": {
-     "v": 260
+     "v": 272
     },
     "res": {
-     "v": 120
+     "v": 193
     }
    }
   },
@@ -417,6 +970,81 @@
     "def"
    ]
   },
+  "Lilias": {
+   "sets": [
+    [
+     "Speed",
+     "Hit"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "HealthPercent"
+    ],
+    "Ring": [
+     "EffectivenessPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 273
+    },
+    "eff": {
+     "v": 139
+    },
+    "hp": {
+     "v": 22300
+    }
+   },
+   "prio": [
+    "spd",
+    "eff",
+    "hp"
+   ]
+  },
+  "Lionheart Cermia": {
+   "sets": [
+    [
+     "Destruction",
+     "Immunity"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "DefensePercent",
+     "CriticalHitDamagePercent"
+    ],
+    "Ring": [
+     "DefensePercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "cr": {
+     "v": 100
+    },
+    "def": {
+     "v": 2290
+    },
+    "cd": {
+     "v": 317
+    },
+    "spd": {
+     "v": 194
+    }
+   },
+   "prio": [
+    "cr",
+    "def",
+    "cd",
+    "spd"
+   ]
+  },
   "Lisette": {
    "sets": [
     [
@@ -436,14 +1064,19 @@
   "Lone Wolf Peira": {
    "stats": {
     "spd": {
-     "v": 300
+     "v": 303
     },
-    "atk": {
-     "v": 3000
+    "hp": {
+     "v": 19900
+    },
+    "def": {
+     "v": 1240
     }
    },
    "prio": [
-    "spd"
+    "spd",
+    "hp",
+    "def"
    ]
   },
   "Maid Chloe": {
@@ -493,32 +1126,29 @@
   "Monarch of the Sword Iseria": {
    "main": {
     "Necklace": [
-     "AttackPercent",
-     "HealthPercent"
+     "AttackPercent"
     ],
     "Ring": [
-     "AttackPercent",
-     "HealthPercent"
+     "AttackPercent"
     ],
     "Boots": [
-     "AttackPercent",
      "HealthPercent"
     ]
    },
    "stats": {
     "hp": {
-     "v": 20000
+     "v": 23600
     },
     "atk": {
-     "v": 4400
+     "v": 4120
     },
     "def": {
-     "v": 1400
+     "v": 1810
     }
    },
    "prio": [
-    "atk",
     "hp",
+    "atk",
     "def"
    ]
   },
@@ -529,12 +1159,53 @@
      "hard": true
     },
     "res": {
-     "v": 160
+     "v": 200
     },
     "hp": {
      "v": 14000
     }
    }
+  },
+  "Mort": {
+   "sets": [
+    [
+     "Destruction",
+     "Immunity"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "HealthPercent",
+     "CriticalHitDamagePercent"
+    ],
+    "Ring": [
+     "HealthPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "cr": {
+     "v": 100
+    },
+    "cd": {
+     "v": 293
+    },
+    "hp": {
+     "v": 25300
+    },
+    "spd": {
+     "v": 170
+    }
+   },
+   "prio": [
+    "cr",
+    "cd",
+    "hp",
+    "spd"
+   ],
+   "arch": "HP Bruiser (Destruction)"
   },
   "New Moon Luna": {
    "sets": [
@@ -563,7 +1234,6 @@
    "main": {
     "Necklace": [
      "HealthPercent",
-     "CriticalHitChancePercent",
      "CriticalHitDamagePercent"
     ],
     "Ring": [
@@ -598,6 +1268,54 @@
     "cr",
     "cd",
     "def"
+   ],
+   "label": "Fast",
+   "alts": [
+    {
+     "name": "Bulk",
+     "sets": [
+      [
+       "Warfare",
+       "Immunity"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "HealthPercent",
+       "CriticalHitDamagePercent"
+      ],
+      "Ring": [
+       "HealthPercent"
+      ],
+      "Boots": [
+       "Speed"
+      ]
+     },
+     "stats": {
+      "hp": {
+       "v": 35000
+      },
+      "spd": {
+       "v": 197
+      },
+      "def": {
+       "v": 1480
+      },
+      "cd": {
+       "v": 174
+      },
+      "cr": {
+       "v": 50,
+       "hard": true
+      }
+     },
+     "prio": [
+      "hp",
+      "spd",
+      "def",
+      "cd"
+     ]
+    }
    ]
   },
   "Perfumer Byblis": {
@@ -635,6 +1353,49 @@
     "res",
     "hp",
     "def"
+   ],
+   "label": "Resistance",
+   "alts": [
+    {
+     "name": "Fast support",
+     "sets": [
+      [
+       "Speed",
+       "Immunity"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "HealthPercent"
+      ],
+      "Ring": [
+       "HealthPercent"
+      ],
+      "Boots": [
+       "Speed"
+      ]
+     },
+     "stats": {
+      "spd": {
+       "v": 258
+      },
+      "hp": {
+       "v": 21500
+      },
+      "def": {
+       "v": 1940
+      },
+      "eff": {
+       "v": 125
+      }
+     },
+     "prio": [
+      "spd",
+      "hp",
+      "def",
+      "eff"
+     ]
+    }
    ]
   },
   "Politis": {
@@ -652,10 +1413,10 @@
   "Requiem Roana": {
    "stats": {
     "eff": {
-     "v": 250
+     "v": 298
     },
     "atk": {
-     "v": 4000
+     "v": 4350
     }
    },
    "spdIgnore": true
@@ -676,17 +1437,17 @@
      "v": 200
     },
     "hp": {
-     "v": 22000
+     "v": 23000
     },
     "def": {
-     "v": 1900
+     "v": 2240
     }
    }
   },
   "Sage Baal & Sezan": {
    "stats": {
     "spd": {
-     "v": 280
+     "v": 290
     }
    }
   },
@@ -700,7 +1461,7 @@
      "hard": true
     },
     "def": {
-     "v": 1300
+     "v": 1560
     }
    },
    "prio": [
@@ -782,29 +1543,27 @@
    ],
    "main": {
     "Necklace": [
-     "HealthPercent",
      "CriticalHitDamagePercent"
     ],
     "Ring": [
      "HealthPercent"
     ],
     "Boots": [
-     "HealthPercent",
      "Speed"
     ]
    },
    "stats": {
     "spd": {
-     "v": 200
-    },
-    "cd": {
-     "v": 350
+     "v": 203
     },
     "res": {
-     "v": 150
+     "v": 121
     },
     "hp": {
-     "v": 21000
+     "v": 20900
+    },
+    "cd": {
+     "v": 346
     }
    },
    "prio": [
@@ -812,14 +1571,130 @@
     "spd",
     "hp",
     "cd"
+   ],
+   "label": "Anchor",
+   "alts": [
+    {
+     "name": "Speed + Hit",
+     "sets": [
+      [
+       "Speed",
+       "Hit"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "CriticalHitDamagePercent"
+      ],
+      "Ring": [
+       "HealthPercent"
+      ],
+      "Boots": [
+       "Speed"
+      ]
+     },
+     "stats": {
+      "spd": {
+       "v": 295
+      },
+      "eff": {
+       "v": 107
+      },
+      "hp": {
+       "v": 19300
+      },
+      "cd": {
+       "v": 292
+      }
+     },
+     "prio": [
+      "spd",
+      "eff",
+      "hp",
+      "cd"
+     ]
+    }
+   ]
+  },
+  "Sinful Angelica": {
+   "sets": [
+    [
+     "Speed"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "HealthPercent"
+    ],
+    "Ring": [
+     "EffectResistancePercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 279
+    },
+    "res": {
+     "v": 205
+    },
+    "hp": {
+     "v": 14100
+    }
+   },
+   "prio": [
+    "spd",
+    "res",
+    "hp"
    ]
   },
   "Spirit Eye Celine": {
    "stats": {
     "spd": {
-     "v": 220
+     "v": 260
     }
    }
+  },
+  "Straze": {
+   "sets": [
+    [
+     "Speed",
+     "Torrent"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "CriticalHitDamagePercent"
+    ],
+    "Ring": [
+     "AttackPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "cr": {
+     "v": 100
+    },
+    "spd": {
+     "v": 264
+    },
+    "cd": {
+     "v": 314
+    },
+    "atk": {
+     "v": 3840
+    }
+   },
+   "prio": [
+    "cr",
+    "spd",
+    "cd",
+    "atk"
+   ]
   },
   "Successor Taeyou": {
    "spdIgnore": true
@@ -888,10 +1763,10 @@
    },
    "stats": {
     "spd": {
-     "v": 270
+     "v": 277
     },
     "hp": {
-     "v": 21000
+     "v": 22200
     },
     "def": {
      "v": 1400
@@ -919,12 +1794,48 @@
     }
    }
   },
+  "Wanderer Silk": {
+   "sets": [
+    [
+     "Speed",
+     "Immunity"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "CriticalHitDamagePercent"
+    ],
+    "Ring": [
+     "EffectivenessPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 284
+    },
+    "eff": {
+     "v": 153
+    },
+    "cd": {
+     "v": 244
+    }
+   },
+   "prio": [
+    "spd",
+    "eff",
+    "cd"
+   ]
+  },
   "Young Senya": {
    "arch": "Support",
    "sets": [
     [
-     "Speed",
-     "Pursuit"
+     "Health",
+     "Pursuit",
+     "Immunity"
     ]
    ],
    "main": {
@@ -935,18 +1846,95 @@
      "HealthPercent"
     ],
     "Boots": [
-     "HealthPercent",
-     "Speed"
+     "HealthPercent"
     ]
    },
    "stats": {
     "hp": {
-     "v": 22000,
-     "hard": true
+     "v": 28600
+    },
+    "def": {
+     "v": 1650
     }
    },
    "prio": [
+    "hp",
+    "def"
+   ],
+   "spdIgnore": true
+  },
+  "Zio": {
+   "sets": [
+    [
+     "Speed",
+     "Hit"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "HealthPercent"
+    ],
+    "Ring": [
+     "EffectivenessPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 244
+    },
+    "eff": {
+     "v": 246
+    },
+    "hp": {
+     "v": 13600
+    }
+   },
+   "prio": [
+    "spd",
+    "eff",
     "hp"
+   ],
+   "label": "Debuffer",
+   "alts": [
+    {
+     "name": "Damage",
+     "sets": [
+      [
+       "Speed",
+       "Penetration"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "CriticalHitDamagePercent"
+      ],
+      "Ring": [
+       "AttackPercent"
+      ],
+      "Boots": [
+       "Speed"
+      ]
+     },
+     "stats": {
+      "spd": {
+       "v": 251
+      },
+      "atk": {
+       "v": 3570
+      },
+      "cd": {
+       "v": 307
+      }
+     },
+     "prio": [
+      "spd",
+      "atk",
+      "cd"
+     ]
+    }
    ]
   }
  }
