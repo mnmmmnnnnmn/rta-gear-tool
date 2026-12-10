@@ -598,7 +598,7 @@ function profile(h){h=vh(h);const A=BD.arch[h.arch]||BD.arch['Support'],B=baseOf
  /* Protection's barrier grows with max HP: heroes built around it (Boss Arunka, Empyrean Ilynav, Lisette, Aram) value HP well above Defense */
  {const m0=h.meta&&h.meta.sets&&h.meta.sets[0],U=HS[h.name];if((!h.archFrom&&m0&&m0[0].includes('Protection')&&m0[1]>=40)||hsSets(U).includes('Protection')){w.hp=(w.hp||.5)*1.5;if(w.def)w.def*=.5;h._prot=true}}
  const P={arch:h.arch,c:h.cat,w,gcrit,prot:!!h._prot,noSpd:!!h.noSpd,bspd:h.base?h.base[7]:100,scale:h.scale,lin:h.lin!=null?h.lin:LINA.has(h.arch),slope:h.slope!=null?h.slope:(h.arch==='Opener DPS'?.8:1.6),give:h.give!=null?h.give:(h.arch==='Opener DPS'?4:0),spdMax:h.spdMax||0,t:{}};
- if(h.spdIgnore){delete w.spd;P.lin=false;P.noSpd=false}if(h.hard){P.hard={};for(const k in h.hard)if(k!=='spd')P.hard[k]=h.hard[k];if(h.hard.spd)P.umin=h.hard.spd}if(h.uspdMax){P.spdMax=h.uspdMax;P.umax=h.uspdMax}if(h.rule)P.rule=h.rule; /* build rules: hard floors and a speed cap */
+ if(h.spdIgnore){delete w.spd;P.lin=false;P.noSpd=false;P.spdIgn=true}if(h.hard){P.hard={};for(const k in h.hard)if(k!=='spd')P.hard[k]=h.hard[k];if(h.hard.spd)P.umin=h.hard.spd}if(h.uspdMax){P.spdMax=h.uspdMax;P.umax=h.uspdMax}if(h.rule)P.rule=h.rule; /* build rules: hard floors and a speed cap */
  for(const k of K8){const p=pc[k],b=bench?bench[k]:null;let T,lo,hi;
   if(p){T=p[TP];if(h.src!=='fribbels'&&b!=null)T=(T+b)/2;lo=Math.min(p[0],T*.97);hi=Math.max(p[3],T*1.02)}
   else if(b!=null){T=b;lo=b*.88;hi=b*1.08}else continue;
@@ -659,7 +659,7 @@ function buildUnit(u,pool){const h=u.h,B=baseOf(h),P=profile(h);const bn=u.hero.
  const curAll0=INV.items.filter(i=>i.holder===u.hero.key),cur6=SLOTS.map(sl=>curAll0.find(i=>i.slot===sl)).filter(Boolean);
  if(u.spd&&cur6.length===6){const sm=new Float64Array(8);cur6.forEach(i=>{const x=vec(i,B);for(let j=0;j<8;j++)sm[j]+=x[j]});const cs0=finalStats(sm,cur6.map(i=>i.set),B,bn).spd;P.spdMin=P.lin?(cs0<P.sp25?0:cs0-(h.spdSlack||0)):Math.min(cs0,Math.floor(P.spT));if(P.spdMax)P.spdMin=Math.min(P.spdMin,P.spdMax)}
  if(u.cap){P.spdMax=u.cap;P.spdMin=Math.min(P.spdMin||u.cap,u.cap)}
- if(P.noSpd)P.spdMin=0; /* heroes that want no speed (Boss Arunka) never keep a speed floor */
+ if(P.noSpd||P.spdIgn)P.spdMin=0; /* heroes that want no speed (Boss Arunka) never keep a speed floor */
  if(P.umin){P.spdMin=Math.max(P.spdMin||0,P.umin);P.hardMin=1}if(P.umax){P.spdMax=P.umax;if(P.spdMin>P.umax)P.spdMin=P.umax}
  if(cur6.length===6){const sm=new Float64Array(8);cur6.forEach(i=>{const x=vec(i,B);for(let j=0;j<8;j++)sm[j]+=x[j]});const cs=finalStats(sm,cur6.map(i=>i.set),B,bn);P.flo={sc:cs[P.scale]*.97,cur:cs}}
  const W=linW(P,B);const okMain=it=>{const m=P.main[it.slot];return !m||m==='any'||m.includes(it.main.type)};
@@ -702,6 +702,7 @@ function buildUnit(u,pool){const h=u.h,B=baseOf(h),P=profile(h);const bn=u.hero.
  if(!best)return{u,P,fail:true,curS};
  const st=evalSet(best.items);return{u,P,B,bn,items:best.items,pat:best.pat.slice(),st,curS,v:best.v,kept:!!best.kept}}
 function statsOf(r,items){const sum=new Float64Array(8);items.forEach(i=>{const x=vec(i,r.B);for(let j=0;j<8;j++)sum[j]+=x[j]});return finalStats(sum,items.map(i=>i.set),r.B,r.bn)}
+const patFits=(p,sets)=>{const need={};p.forEach(x=>{if(x!=='*')need[x]=(need[x]||0)+1});const have={};sets.forEach(x=>have[x]=(have[x]||0)+1);return Object.keys(need).every(k=>(have[k]||0)>=need[k])};
 const mainOk=(r,it)=>{const m=r.P.main[it.slot];return !m||m==='any'||m.includes(it.main.type)};
 function repair(out,pool){/* give speed back to heroes that ended slower than they started, by trading same-slot, same-set pieces */
  const R=out.filter(r=>r.items&&!r.locked);for(let it=0;it<4;it++){let changed=false;
@@ -774,7 +775,7 @@ function enforceFloors(out,pool,reserve){const R=()=>out.filter(r=>r.items&&!r.l
    can be re-geared from what's left for less than it gains (Amiki keeping her own attack gear) */
 function reclaim(out,pool,reserve){const R=out.filter(r=>r.items&&!r.locked);const who=new Map();R.forEach(r=>r.items.forEach(i=>who.set(i.id,r)));
  const pr=r=>1+(101-(r.u.h.rank||100))/2000;const inPool=new Set(pool.map(i=>i.id));
- const C=[];R.forEach(r=>{const c6=SLOTS.map(sl=>INV.items.find(i=>i.holder===r.u.hero.key&&i.slot===sl&&i.enh>=15));if(!c6.every(Boolean))return;
+ const C=[];R.forEach(r=>{const c6=SLOTS.map(sl=>INV.items.find(i=>i.holder===r.u.hero.key&&i.slot===sl&&i.enh>=15));if(!c6.every(Boolean))return;if(!c6.every(i=>mainOk(r,i))||(r.P.only&&!r.P.pats.some(p=>patFits(p,c6.map(i=>i.set)))))return; /* a build that breaks the hero's main stat or set rules isn't taken back */
   r.v=score(r.P,r.st,r.items.map(i=>i.set));const cv=score(r.P,statsOf(r,c6),c6.map(i=>i.set));if(cv>r.v+.3)C.push({r,c6,g:cv-r.v})});
  C.sort((a,b)=>b.g-a.g);let n=0;
  for(const {r,c6} of C){if(n++>=24)break;const ids=new Set(c6.map(i=>i.id));
@@ -820,7 +821,7 @@ const DB={open(){return new Promise((ok,no)=>{try{const r=indexedDB.open('rgt',1
  async set(k,v){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)})},
  async del(k){const d=await this.open();return new Promise(ok=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>ok();t.onerror=()=>ok()})}};
 /* which version of the site made a plan: a saved plan from an older version is flagged so it can be recalculated */
-const BUILDV='885a69f3ad';let OLDPLAN=false;
+const BUILDV='0f0c1e1d50';let OLDPLAN=false;
 async function savePlan(){if(!LASTTXT||!RES)return;try{await DB.set('plan',{v:PLANV(),at:Date.now(),name:LASTNAME,txt:LASTTXT,tp:TP,res:RES.filter(r=>r.items).map(r=>({n:r.u.h.name,key:r.u.hero.key,ids:r.items.map(i=>i.id),pat:r.pat,kept:!!r.kept}))});const e=document.getElementById('savedmsg');if(e)e.textContent='Plan saved in this browser. You can close the page and pick up where you left off.'}catch(e){}}
 function restoreRes(saved){const byId=new Map(INV.items.map(i=>[i.id,i]));const out=[];
  for(const x of saved.res){const h=heroOf(x.n),hero=INV.heroes[x.key];if(!h||!hero)continue;const items=x.ids.map(id=>byId.get(id));if(items.some(i=>!i))continue;
