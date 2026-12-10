@@ -237,7 +237,7 @@
    },
    "stats": {
     "hp": {
-     "v": 32000
+     "v": 34000
     },
     "def": {
      "v": 1600
@@ -613,12 +613,13 @@
     ],
     "Boots": [
      "HealthPercent",
-     "DefensePercent"
+     "DefensePercent",
+     "Speed"
     ]
    },
    "stats": {
     "res": {
-     "v": 200
+     "v": 240
     },
     "hp": {
      "v": 22000
@@ -627,7 +628,7 @@
      "v": 2000
     },
     "spd": {
-     "v": 170
+     "v": 160
     }
    },
    "prio": [
