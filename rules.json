@@ -613,8 +613,7 @@
     ],
     "Boots": [
      "HealthPercent",
-     "DefensePercent",
-     "Speed"
+     "DefensePercent"
     ]
    },
    "stats": {
@@ -626,6 +625,9 @@
     },
     "def": {
      "v": 2000
+    },
+    "spd": {
+     "v": 170
     }
    },
    "prio": [
