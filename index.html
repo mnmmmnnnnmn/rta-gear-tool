@@ -324,6 +324,8 @@ body.noscroll{overflow:hidden}
 body.dockaway .dock{transform:translateY(calc(100% + 34px))}
 body.res .intro.compact{display:none}body.res .main{margin-top:18px} /* the 1-2-3 steps go away once you have a plan */
 .bkcard{margin-top:14px}
+.hero.off{cursor:pointer}.hsown input{width:16px;height:16px;flex:none}.hsown{border:1px solid var(--acc);background:var(--accbg);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.hstgt{margin:0 0 12px}.hstl{margin:0 0 8px}.hstl small{display:block;color:var(--mut);font-weight:400;margin-top:2px}.hs4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.hs4 label{margin:0;font-size:12.5px}.hs4 input{width:100%}@media(max-width:560px){.hs4{grid-template-columns:repeat(2,1fr)}}
 /* build rules */
 .rline .rnote{font-size:12.5px;color:var(--mut);white-space:normal}.rline .rnote b{color:var(--acc);font-weight:650}.hardf{color:var(--acc);font-weight:700}
 .rhtop{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.rpubhelp{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--accbg)}
@@ -557,6 +559,7 @@ function parse(txt){let o;try{o=JSON.parse(txt)}catch(e){throw new Error("That f
   o.heroes.forEach(x=>{const n=x.name||BD.names[x.code]||x.code,h=heroOf(n);heroes[x.id]={key:String(x.id),name:n,bonus:bonusFrom(h,'SSS',h&&h.ee,null)}});
   Object.keys(heroes).forEach(k=>{heroes[k].key=String(k)});
   o.items.forEach(i=>items.push({id:String(i.ingameId||i.id),slot:i.gear,set:setN(i.set),rank:i.rank,enh:i.enhance,main:i.main,subs:i.substats||[],holder:i.p!=null?String(i.p):null,ig:+i.ingameId||+i.id||0,op:i.op||null}))}
+ Object.keys(HS).forEach(n=>{if(!HS[n]||!HS[n].owned||Object.values(heroes).some(x=>x.name===n))return;const h=heroOf(n);if(h)heroes['own:'+n]={key:'own:'+n,name:n,full:true,manual:true,bonus:bonusFrom(h,'SSS',h.ee,null),art:null}}); /* heroes you've marked as owned that your file doesn't have yet */
  const hs={};Object.values(heroes).forEach(h=>{hs[String(h.key)]=h;h.b0=h.bonus;Object.defineProperty(h,'bonus',{get(){return withPas(this)},configurable:true});Object.defineProperty(h,'bonusOwn',{get(){return withPas(this,true)},configurable:true})});
  items.forEach(i=>{if(i.holder&&!hs[i.holder])i.holder=null});
  return{kind,exact,heroes:hs,items:items.filter(i=>i.slot&&i.main)}}
@@ -602,6 +605,7 @@ function profile(h){h=vh(h);const A=BD.arch[h.arch]||BD.arch['Support'],B=baseOf
   if(k==='cr'){T=Math.min(T,100);hi=Math.min(Math.max(hi,T),100)}
   P.t[k]=[lo,T,hi]}
  if(h.tgt)for(const k in h.tgt)P.t[k]=h.tgt[k].slice();
+ {const UT=!h.dupOf&&HS[h.name]&&HS[h.name].tgt;if(UT)for(const k in UT){const v=+UT[k];if(!v)continue;P.t[k]=[v*(k==='spd'?.97:.93),v,k==='cr'?Math.min(100,v*1.05):v*(k==='spd'?1.03:1.06)];if(!w[k]&&!(k==='spd'&&P.lin))w[k]=.4}} /* your stat targets for a hero with no Legend data yet */
  const FB={atk:B.atk*2.3,hp:B.hp*2.6,def:B.def*1.7,cr:100,cd:250,eff:80,res:80,spd:B.spd*1.8};
  for(const k of [...Object.keys(w),'spd'])if(!P.t[k])P.t[k]=[FB[k]*.85,FB[k],FB[k]*1.1];
  P.sp25=P.t.spd[0];P.spT=P.t.spd[1];P.wsum=Object.entries(w).reduce((a,[k,v])=>a+(P.lin&&k==='spd'?0:v),0)||1;
@@ -816,7 +820,7 @@ const DB={open(){return new Promise((ok,no)=>{try{const r=indexedDB.open('rgt',1
  async set(k,v){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)})},
  async del(k){const d=await this.open();return new Promise(ok=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>ok();t.onerror=()=>ok()})}};
 /* which version of the site made a plan: a saved plan from an older version is flagged so it can be recalculated */
-const BUILDV='f9cbba6380';let OLDPLAN=false;
+const BUILDV='885a69f3ad';let OLDPLAN=false;
 async function savePlan(){if(!LASTTXT||!RES)return;try{await DB.set('plan',{v:PLANV(),at:Date.now(),name:LASTNAME,txt:LASTTXT,tp:TP,res:RES.filter(r=>r.items).map(r=>({n:r.u.h.name,key:r.u.hero.key,ids:r.items.map(i=>i.id),pat:r.pat,kept:!!r.kept}))});const e=document.getElementById('savedmsg');if(e)e.textContent='Plan saved in this browser. You can close the page and pick up where you left off.'}catch(e){}}
 function restoreRes(saved){const byId=new Map(INV.items.map(i=>[i.id,i]));const out=[];
  for(const x of saved.res){const h=heroOf(x.n),hero=INV.heroes[x.key];if(!h||!hero)continue;const items=x.ids.map(id=>byId.get(id));if(items.some(i=>!i))continue;
@@ -838,12 +842,17 @@ const ARCHS=h=>Object.keys(BD.arch).filter(a=>{const o=archOwners(a);return !o||
 const ALLSETS=['Speed','Hit','Critical','Attack','Health','Defense','Destruction','Lifesteal','Counter','Resist','Unity','Rage','Immunity','Penetration','Revenge','Injury','Protection','Torrent','Pursuit','Reversal','Riposte','Warfare','Weakening','Fervor'];
 let CPC=null,CPI=null;function copiesOf(n){if(!INV)return[];if(CPI!==INV){CPI=INV;CPC={};const cnt={};INV.items.forEach(i=>{if(i.holder)cnt[i.holder]=(cnt[i.holder]||0)+1});Object.values(INV.heroes).forEach(h=>{if(h.full!==false)(CPC[h.name]=CPC[h.name]||[]).push(h)});Object.values(CPC).forEach(L=>L.sort((a,b)=>(cnt[b.key]||0)-(cnt[a.key]||0)))}return CPC[n]||[]}
 function hsTxt(n){const U=HS[n];if(!U)return'';const p=[];if(U.arch)p.push('as '+U.arch);if(U.keep)p.push('keep current build');if(hsSets(U).length)p.push('must run '+hsSets(U).join(' + '));if(U.min)p.push('speed '+U.min+'+');if(U.max)p.push('speed ≤ '+U.max);if(U.dup&&U.dup.on)p.push('2nd copy as '+(U.dup.arch||'same archetype'));return p.join(', ')}
+const isManual=n=>INV&&Object.values(INV.heroes).some(x=>x.name===n&&x.manual)&&!Object.values(INV.heroes).some(x=>x.name===n&&!x.manual);
+const heroNoData=h=>!!h&&(h.src==='new'||!h.pc);
 function openHS(n){const h=HN[n];if(!h)return;let d=document.getElementById('hsdlg');if(!d){d=document.createElement('div');d.className='dlg';d.id='hsdlg';d.setAttribute('role','dialog');document.body.appendChild(d)}
  const U=HS[n]||{},P0=(()=>{const s=HS[n];delete HS[n];const P=profile(h);if(s)HS[n]=s;return P})(),hero=INV?(()=>{const L=Object.values(INV.heroes).filter(x=>x.name===n);return L.length?mainCopy(h,L):null})():null;let cs=null;
  if(hero){const B=baseOf(h),c6=SLOTS.map(sl=>INV.items.find(i=>i.holder===hero.key&&i.slot===sl));if(c6.every(Boolean))cs=statsOf({B,bn:hero.bonus},c6).spd}
  const ms=(h.meta&&h.meta.sets||[]).slice(0,3).map(s=>s[0].join(' + ')+' '+s[1]+'%').join(' · ');
+ const inFile=INV&&Object.values(INV.heroes).some(x=>x.name===n&&!x.manual),noData=heroNoData(h);
  d.innerHTML=`<div class="card0 hsbox"><h2>${esc(n)}</h2><p class="msg" style="margin:0 0 12px">Your settings for this hero, saved in this browser. They apply the next time you make a plan.</p>
- <p class="msg" style="margin:0 0 14px">Now: ${cs!=null?'speed '+cs:'not fully geared'} · Legend target speed ${Math.round(P0.spT)}${ms?'<br>Legend sets: '+esc(ms):''}</p>
+ <p class="msg" style="margin:0 0 14px">Now: ${cs!=null?'speed '+cs:'not fully geared'} · ${noData?'starting':'Legend'} target speed ${Math.round(P0.spT)}${ms?'<br>Legend sets: '+esc(ms):''}</p>
+${INV&&!inFile?`<label class="hsck hsown"><input type="checkbox" id="hsown" ${U.owned?'checked':''}><span><b>I own this hero</b><small>Your file doesn't have ${esc(n)} yet (new heroes often reach Fribbels and exports late). Tick to gear them anyway, counted with an SSS imprint, no exclusive equipment and ${ARTM==='top'?"Legend's most-used artifact":'no artifact'}. This switches off by itself once your file has them.</small></span></label>`:''}
+ ${noData?`<div class="hstgt"><p class="hstl"><b>Stat targets</b><small>${esc(n)} has no Legend data yet. Set what you want this hero to reach; anything blank uses the site's starting values (shown in grey).</small></p><div class="hs4">${['spd','hp','def','atk','cr','cd','eff','res'].map(k=>`<label>${RLAB[k]}<input type="number" data-utgt="${k}" value="${U.tgt&&U.tgt[k]!=null?U.tgt[k]:''}" placeholder="${P0.t[k]?Math.round(P0.t[k][1]):'none'}"></label>`).join('')}</div></div>`:''}
 <label>Archetype<select id="hsarch"><option value="">Site default (${esc(h.arch)})</option>${ARCHS(h).filter(a=>a!==h.arch).map(a=>`<option ${U.arch===a?'selected':''}>${esc(a)}</option>`).join('')}</select><small>Build this hero as a different archetype, for example Shepherd of the Dark Diene (Eff) for a 260-280 speed Speed + Hit Diene.</small></label>
  <label>Must run these sets<small style="margin:2px 0 0">Up to three, six pieces in all (4-piece sets: ${[...FOUR].join(', ')}). Leave empty for the site's choice, which follows Legend sets. A single 2-piece set on an opener or speed hero keeps the Speed set too.</small></label>
  <div class="hs3">${[0,1,2].map(j=>`<select class="hsset" aria-label="Set ${j+1}"><option value="">${j?'None':"Site's choice"}</option>${ALLSETS.map(x=>`<option ${hsSets(U)[j]===x?'selected':''}>${x}${FOUR.has(x)?' (4)':''}</option>`).join('')}</select>`).join('')}</div>
@@ -862,12 +871,13 @@ function openHS(n){const h=HN[n];if(!h)return;let d=document.getElementById('hsd
  document.getElementById('hssave').onclick=()=>{const sets=[...document.querySelectorAll('#hsdlg .hsset')].map(x=>x.value.replace(' (4)','')).filter(Boolean),mn=+document.getElementById('hsmin').value||0,mx=+document.getElementById('hsmax').value||0,keep=document.getElementById('hskeep').checked;
   if(mn&&mx&&mn>mx){document.getElementById('hserr').textContent='The floor is above the cap.';return}
   const pcs=sets.reduce((t,x)=>t+(FOUR.has(x)?4:2),0);if(pcs>6){document.getElementById('hserr').textContent=`Those sets need ${pcs} pieces; a hero only wears 6.`;return}
-  const o={};if(sets.length)o.sets=sets;const va=document.getElementById('hsarch').value;if(va)o.arch=va;if(mn)o.min=mn;if(mx)o.max=mx;if(keep)o.keep=true;
+  const o={};if(sets.length)o.sets=sets;const va=document.getElementById('hsarch').value;if(va)o.arch=va;if(mn)o.min=mn;if(mx)o.max=mx;if(keep)o.keep=true;const ow=document.getElementById('hsown');if(ow?ow.checked:U.owned)o.owned=true;const ut={};document.querySelectorAll('#hsdlg [data-utgt]').forEach(x=>{if(x.value!=='')ut[x.dataset.utgt]=+x.value});if(Object.keys(ut).length)o.tgt=ut;
   const dc=document.getElementById('hsdup');if(dc){const on=dc.checked,arch=document.getElementById('hsdarch').value;if(on||arch)o.dup={on,arch};
    const s2=[...document.querySelectorAll('#hsdlg .hsset2')].map(x=>x.value.replace(' (4)','')).filter(Boolean),m2=+document.getElementById('hsmin2').value||0,x2=+document.getElementById('hsmax2').value||0;
    if(s2.reduce((t,x)=>t+(FOUR.has(x)?4:2),0)>6){document.getElementById('hserr').textContent='The second copy\'s sets need more than 6 pieces.';return}
    const o2={};if(s2.length)o2.sets=s2;if(m2)o2.min=m2;if(x2)o2.max=x2;if(Object.keys(o2).length)HS[n+DUPS]=o2;else delete HS[n+DUPS]}
-  if(Object.keys(o).length)HS[n]=o;else delete HS[n];LS.set('rgt_hs',HS);close();drawPicker();if(RES)drawResults()}}
+  const ownCh=!!o.owned!==!!U.owned;if(Object.keys(o).length)HS[n]=o;else delete HS[n];LS.set('rgt_hs',HS);close();
+  if(ownCh&&LASTTXT){INV=parse(LASTTXT);if(o.owned)sel.add(n);else sel.delete(n);LS.set('rgt_sel',[...sel]);document.getElementById('go').disabled=true;analyze().then(()=>drawPicker());if(RES)drawResults();return}drawPicker();if(RES)drawResults()}}
 /* ---------- move list for Discord ---------- */
 function moveText(list){const lines=[];let n=0;
  list.forEach(r=>{const ms=moves(r).filter(m=>!done[m.k]);if(!ms.length)return;lines.push(`**${r.u.h.name}** (speed ${r.curS?r.curS.spd:'?'} → ${r.st.spd})`);
@@ -957,7 +967,7 @@ async function analyze(){TP=+document.getElementById('cmp').value||2;const pg=do
 function drawPicker(){document.getElementById('pickwrap').classList.toggle('hidden',!INV);document.getElementById('pickwait').classList.toggle('hidden',!!INV);document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" data-cat="${esc(c)}">${esc(c)} <span style="opacity:.6">${H.filter(h=>h.cat===c&&sel.has(h.name)).length}</span></button>`).join('');
  const owned=INV?new Set(Object.values(INV.heroes).map(h=>h.name)):null;
  document.getElementById('selcount').textContent=`${H.filter(h=>sel.has(h.name)&&(!owned||owned.has(h.name))).length} heroes picked`;
- document.getElementById('roster').innerHTML=H.filter(h=>h.cat===cat&&(!hq||h.name.toLowerCase().includes(hq))).map(h=>{const off=owned&&!owned.has(h.name);return `<button class="hero ${sel.has(h.name)&&!off?'on':''} ${off?'off':''}" data-h="${esc(h.name)}" ${off?'disabled':''}>${crest(h.el,h.cls,h.name)}<span><span class="nm2">${esc(h.name)}</span><small>#${h.rank} · ${esc(archOf(h))}${h.src==='estimate'?' · est.':''}${off?' · not owned':''}${!off&&copiesOf(h.name).length>1?` · ${copiesOf(h.name).length} copies`:''}</small>${!off&&HS[h.name]?`<small class="hsl">${esc(hsTxt(h.name))}</small>`:''}${!off&&REC&&REC[h.name]&&sel.has(h.name)?(REC[h.name].ok?'<span class="fit ok">Reaches target</span>':`<span class="fit no" title="${esc(REC[h.name].why)}">Below target: ${esc(REC[h.name].why)}</span>`):''}</span>${off?'':`<span class="hset ${HS[h.name]?'on':''}" data-hs="${esc(h.name)}" role="button" tabindex="0" title="${esc(hsTxt(h.name)||'Hero settings')}" aria-label="Settings for ${esc(h.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>`}<span class="box">✓</span></button>`}).join('');
+ document.getElementById('roster').innerHTML=H.filter(h=>h.cat===cat&&(!hq||h.name.toLowerCase().includes(hq))).map(h=>{const off=owned&&!owned.has(h.name);return `<button class="hero ${sel.has(h.name)&&!off?'on':''} ${off?'off':''}" data-h="${esc(h.name)}" ${off?'data-off="1" title="Not in your file. Tap if you own this hero."':''}>${crest(h.el,h.cls,h.name)}<span><span class="nm2">${esc(h.name)}</span><small>#${h.rank} · ${esc(archOf(h))}${h.src==='estimate'?' · est.':''}${off?' · not owned':''}${!off&&isManual(h.name)?' · added by you':''}${!off&&copiesOf(h.name).length>1?` · ${copiesOf(h.name).length} copies`:''}</small>${!off&&HS[h.name]?`<small class="hsl">${esc(hsTxt(h.name))}</small>`:''}${!off&&REC&&REC[h.name]&&sel.has(h.name)?(REC[h.name].ok?'<span class="fit ok">Reaches target</span>':`<span class="fit no" title="${esc(REC[h.name].why)}">Below target: ${esc(REC[h.name].why)}</span>`):''}</span>${off?'':`<span class="hset ${HS[h.name]?'on':''}" data-hs="${esc(h.name)}" role="button" tabindex="0" title="${esc(hsTxt(h.name)||'Hero settings')}" aria-label="Settings for ${esc(h.name)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>`}<span class="box">✓</span></button>`}).join('');
  {const a=ADV[cat],el=document.getElementById('recline');if(a&&a.none){const lab=['top 50%','top 25%','top 10%'][TP-1];el.textContent=`${a.fit.length} of the ${a.picked} ${cat} you picked reach ${lab} level. Gearing fewer of them wouldn't give the rest much more, so keep your picks; the gaps come from gear quality or build choices.`}else if(a){const lab=['top 50%','top 25%','top 10%'][TP-1];el.innerHTML=`<b>Tip:</b> you picked ${a.picked} ${esc(cat)}, but geared together only ${a.fit.length} reach ${lab} level. Gear just those ${a.fit.length} and they average ${a.dS>=0?'+':''}${Math.round(a.dS)} speed and ${a.dF>=0?'+':''}${Math.round(a.dF*100)}% on their archetype stats. <button class="chip" id="applyadv" style="min-height:30px;margin-left:6px">Gear only those ${a.fit.length}</button>`}else el.textContent=REC?`Your picks in ${cat} look good for your gear.`:''}
  document.getElementById('go').disabled=!INV;document.getElementById('calcp').textContent=INV?'Ready: every picked hero you own is geared, gear goes where it helps most.':'Import a file to start.';track()}
 function track(){const n=H.filter(h=>sel.has(h.name)).length;const st=[!!INV,!!INV&&n>0,!!RES];['t1','t2','t3'].forEach((id,i)=>{const e=document.getElementById(id);e.className='tstep'+(st[i]?' done':'')+(!st[i]&&st.slice(0,i).every(Boolean)?' now':'')});
@@ -1024,7 +1034,7 @@ document.getElementById('hide').onchange=e=>{hide=e.target.checked;drawResults()
 const lw=document.getElementById('lw');lw.value=LW;lw.onchange=()=>{LW=Math.max(3,Math.min(12,+lw.value||5));LS.set('rgt_lw',LW);drawResults()};
 document.addEventListener('click',e=>{if(e.target.id==='applyadv'){const a=ADV[cat];if(a){H.filter(h=>h.cat===cat).forEach(h=>a.fit.includes(h.name)?sel.add(h.name):sel.delete(h.name));LS.set('rgt_sel',[...sel]);delete ADV[cat];drawPicker()}return}const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;drawPicker();return}
  const hs=e.target.closest('[data-hs]');if(hs){openHS(hs.dataset.hs);return}
- const hb=e.target.closest('[data-h]');if(hb){const n=hb.dataset.h;sel.has(n)?sel.delete(n):sel.add(n);LS.set('rgt_sel',[...sel]);drawPicker();return}
+ const hb=e.target.closest('[data-h]');if(hb&&hb.dataset.off){openHS(hb.dataset.h);return}if(hb){const n=hb.dataset.h;sel.has(n)?sel.delete(n):sel.add(n);LS.set('rgt_sel',[...sel]);drawPicker();return}
  if(!RES)return;const f=e.target.closest('[data-f]');if(f){locOpen[f.dataset.f]=!locOpen[f.dataset.f];drawResults();return}
  const r=e.target.closest('[data-r]');if(r){role=r.dataset.r;drawResults();return}
  const k=e.target.closest('[data-k]');if(k){const key=k.dataset.k,was=!!done[key],cd=k.closest('.card'),cn=cd&&cd.dataset.n;const flip=()=>{done[key]?delete done[key]:done[key]=1;LS.set('rgt_done',done);drawSum();if(cn)redrawCard(cn);else drawResults()};flip();if(!was)toast('Move marked done',{label:'Undo',fn:flip});return}
@@ -1339,6 +1349,9 @@ document.getElementById('legrun').onclick=()=>{LEG=null;PEAK=null;runLegend()};
 const DISCORD='menaquinone_4';
 const INFO={
 changelog:{t:'Changelog',sub:'What changed on the site, newest first.',h:`
+<h3>Dec 10, 2026: Gear new heroes before your file has them</h3>
+<p>New heroes often reach Fribbels and inventory exports days late. Tap a hero marked "not owned" and tick I own this hero to gear them anyway, with an SSS imprint and no exclusive equipment. They show as "added by you", and the switch turns itself off once your file has them.</p>
+<p>Heroes with no Legend data yet (like Psyche) have Stat targets in their hero settings, so you can set what they should reach until real data arrives.</p>
 <h3>Dec 10, 2026: Psyche</h3>
 <p>Added Psyche, the first Aether hero (5-star Knight). Until Legend data on her exists, she's built as a Defense-scaling bruiser: Defense first, then Health, Speed and resistance, aiming for about 160 speed, 2,100 Defense, 20,000 Health and 100% resistance, with no crit stats (her Transcendent form handles crits).</p>
 <h3>Dec 10, 2026: Expert build rules</h3>
