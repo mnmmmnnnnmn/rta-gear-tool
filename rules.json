@@ -232,8 +232,7 @@
     ],
     "Boots": [
      "HealthPercent",
-     "DefensePercent",
-     "Speed"
+     "DefensePercent"
     ]
    },
    "stats": {
