@@ -2,5 +2,950 @@
  "v": 1,
  "updated": "2026-12-10",
  "lock": "a2aed169c67dc4256e340cd486bf8fb8c5c365a509b32e77fe614cf64c2c1edd",
- "heroes": {}
+ "heroes": {
+  "Abyssal Yufine": {
+   "spdIgnore": true
+  },
+  "Afternoon Soak Flan": {
+   "stats": {
+    "spd": {
+     "v": 200
+    },
+    "atk": {
+     "v": 4200
+    },
+    "cd": {
+     "v": 340
+    }
+   }
+  },
+  "Aki": {
+   "stats": {
+    "spd": {
+     "v": 280
+    }
+   }
+  },
+  "Arbiter Vildred": {
+   "stats": {
+    "spd": {
+     "v": 200
+    },
+    "cr": {
+     "v": 100
+    },
+    "cd": {
+     "v": 340
+    },
+    "atk": {
+     "v": 5000
+    }
+   }
+  },
+  "Argent Waves Hwayoung": {
+   "spdIgnore": true
+  },
+  "Boss Arunka": {
+   "sets": [
+    [
+     "Protection",
+     "Immunity"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "HealthPercent",
+     "DefensePercent"
+    ],
+    "Ring": [
+     "HealthPercent",
+     "DefensePercent",
+     "EffectResistancePercent"
+    ],
+    "Boots": [
+     "HealthPercent",
+     "DefensePercent"
+    ]
+   },
+   "stats": {
+    "hp": {
+     "v": 30000
+    },
+    "def": {
+     "v": 2400
+    },
+    "res": {
+     "v": 80
+    }
+   },
+   "prio": [
+    "hp",
+    "def",
+    "res"
+   ],
+   "spdIgnore": true
+  },
+  "Bunny Girl Mafia Yufine": {
+   "stats": {
+    "hp": {
+     "v": 28000
+    },
+    "def": {
+     "v": 1500
+    },
+    "spd": {
+     "v": 200
+    },
+    "res": {
+     "v": 120
+    }
+   },
+   "prio": [
+    "hp",
+    "spd",
+    "res",
+    "def"
+   ]
+  },
+  "Bunny Girl Maid Cecilia": {
+   "stats": {
+    "hp": {
+     "v": 26000
+    },
+    "def": {
+     "v": 1500
+    },
+    "spd": {
+     "v": 200
+    }
+   },
+   "prio": [
+    "hp"
+   ]
+  },
+  "Bystander Hwayoung": {
+   "sets": [
+    [
+     "Counter",
+     "Penetration"
+    ],
+    [
+     "Destruction",
+     "Penetration"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "AttackPercent",
+     "CriticalHitDamagePercent"
+    ],
+    "Ring": [
+     "AttackPercent"
+    ],
+    "Boots": [
+     "AttackPercent"
+    ]
+   },
+   "stats": {
+    "hp": {
+     "v": 17000
+    },
+    "def": {
+     "v": 1200
+    },
+    "atk": {
+     "v": 4000
+    },
+    "cr": {
+     "v": 100
+    },
+    "cd": {
+     "v": 300
+    }
+   },
+   "spdIgnore": true
+  },
+  "Chaos Sect Axe": {
+   "stats": {
+    "spd": {
+     "v": 180,
+     "hard": true
+    }
+   }
+  },
+  "Commander Pavel": {
+   "spdIgnore": true
+  },
+  "Dark Corvus": {
+   "stats": {
+    "spd": {
+     "v": 175
+    },
+    "hp": {
+     "v": 30000
+    }
+   }
+  },
+  "Desert Jewel Basar": {
+   "stats": {
+    "res": {
+     "v": 200
+    },
+    "spd": {
+     "v": 270
+    }
+   },
+   "prio": [
+    "spd"
+   ]
+  },
+  "Elvira": {
+   "stats": {
+    "res": {
+     "v": 240
+    }
+   }
+  },
+  "Empyrean Ilynav": {
+   "stats": {
+    "hp": {
+     "v": 29000
+    },
+    "def": {
+     "v": 1600
+    },
+    "res": {
+     "v": 150
+    }
+   },
+   "spdIgnore": true
+  },
+  "Estelle": {
+   "main": {
+    "Necklace": [
+     "HealthPercent",
+     "CriticalHitDamagePercent"
+    ],
+    "Ring": [
+     "HealthPercent",
+     "DefensePercent"
+    ],
+    "Boots": [
+     "HealthPercent",
+     "DefensePercent",
+     "Speed"
+    ]
+   },
+   "stats": {
+    "hp": {
+     "v": 32000
+    },
+    "def": {
+     "v": 1600
+    },
+    "cd": {
+     "v": 200
+    }
+   },
+   "prio": [
+    "hp",
+    "def",
+    "cd"
+   ],
+   "spdIgnore": true
+  },
+  "Fallen Cecilia": {
+   "sets": [
+    [
+     "Speed",
+     "Immunity"
+    ],
+    [
+     "Speed",
+     "Health"
+    ]
+   ],
+   "stats": {
+    "spd": {
+     "v": 200
+    },
+    "hp": {
+     "v": 28000
+    }
+   }
+  },
+  "Frida": {
+   "stats": {
+    "spd": {
+     "v": 280
+    }
+   }
+  },
+  "Genesis Ras": {
+   "sets": [
+    [
+     "Destruction",
+     "Fervor"
+    ],
+    [
+     "Destruction",
+     "Health"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "HealthPercent",
+     "CriticalHitChancePercent",
+     "CriticalHitDamagePercent"
+    ],
+    "Ring": [
+     "HealthPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "cr": {
+     "v": 100,
+     "hard": true
+    },
+    "spd": {
+     "v": 180
+    },
+    "cd": {
+     "v": 310
+    },
+    "hp": {
+     "v": 26000
+    }
+   },
+   "prio": [
+    "cr",
+    "spd",
+    "hp",
+    "cd"
+   ]
+  },
+  "Harsetti": {
+   "main": {
+    "Necklace": [
+     "HealthPercent",
+     "DefensePercent"
+    ],
+    "Ring": [
+     "HealthPercent",
+     "DefensePercent",
+     "EffectivenessPercent"
+    ],
+    "Boots": [
+     "HealthPercent",
+     "DefensePercent"
+    ]
+   },
+   "stats": {
+    "eff": {
+     "v": 170
+    },
+    "hp": {
+     "v": 24000
+    },
+    "def": {
+     "v": 1500
+    }
+   }
+  },
+  "Hecate": {
+   "stats": {
+    "spd": {
+     "v": 210
+    },
+    "hp": {
+     "v": 17000
+    },
+    "atk": {
+     "v": 3900,
+     "hard": true
+    }
+   }
+  },
+  "Inheritor Amiki": {
+   "spdIgnore": true
+  },
+  "Ivana": {
+   "stats": {
+    "spd": {
+     "v": 260
+    },
+    "res": {
+     "v": 120
+    }
+   }
+  },
+  "Lady of the Scales": {
+   "main": {
+    "Necklace": [
+     "HealthPercent",
+     "DefensePercent"
+    ],
+    "Ring": [
+     "HealthPercent",
+     "DefensePercent",
+     "EffectResistancePercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 270
+    },
+    "hp": {
+     "v": 14000
+    },
+    "def": {
+     "v": 1200
+    },
+    "res": {
+     "v": 200
+    }
+   },
+   "prio": [
+    "spd",
+    "res",
+    "hp",
+    "def"
+   ]
+  },
+  "Lisette": {
+   "sets": [
+    [
+     "Speed",
+     "Health"
+    ],
+    [
+     "Protection",
+     "Health"
+    ],
+    [
+     "Counter",
+     "Health"
+    ]
+   ]
+  },
+  "Lone Wolf Peira": {
+   "stats": {
+    "spd": {
+     "v": 300
+    },
+    "atk": {
+     "v": 3000
+    }
+   },
+   "prio": [
+    "spd"
+   ]
+  },
+  "Maid Chloe": {
+   "main": {
+    "Necklace": [
+     "HealthPercent",
+     "DefensePercent"
+    ],
+    "Ring": [
+     "HealthPercent",
+     "DefensePercent",
+     "EffectResistancePercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "hp": {
+     "v": 21000
+    },
+    "def": {
+     "v": 1700
+    },
+    "spd": {
+     "v": 230
+    },
+    "res": {
+     "v": 150
+    }
+   },
+   "prio": [
+    "spd",
+    "res",
+    "hp",
+    "def"
+   ]
+  },
+  "Mei Lin": {
+   "sets": [
+    [
+     "Warfare",
+     "Penetration"
+    ]
+   ]
+  },
+  "Monarch of the Sword Iseria": {
+   "main": {
+    "Necklace": [
+     "AttackPercent",
+     "HealthPercent"
+    ],
+    "Ring": [
+     "AttackPercent",
+     "HealthPercent"
+    ],
+    "Boots": [
+     "AttackPercent",
+     "HealthPercent"
+    ]
+   },
+   "stats": {
+    "hp": {
+     "v": 20000
+    },
+    "atk": {
+     "v": 4400
+    },
+    "def": {
+     "v": 1400
+    }
+   },
+   "prio": [
+    "atk",
+    "hp",
+    "def"
+   ]
+  },
+  "Moon Bunny Dominiel": {
+   "stats": {
+    "spd": {
+     "v": 280,
+     "hard": true
+    },
+    "res": {
+     "v": 160
+    },
+    "hp": {
+     "v": 14000
+    }
+   }
+  },
+  "New Moon Luna": {
+   "sets": [
+    [
+     "Speed",
+     "Immunity"
+    ]
+   ],
+   "stats": {
+    "spd": {
+     "v": 300
+    }
+   }
+  },
+  "Notos": {
+   "sets": [
+    [
+     "Warfare",
+     "Immunity"
+    ],
+    [
+     "Warfare",
+     "Health"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "HealthPercent",
+     "CriticalHitChancePercent",
+     "CriticalHitDamagePercent"
+    ],
+    "Ring": [
+     "HealthPercent"
+    ],
+    "Boots": [
+     "HealthPercent",
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 230
+    },
+    "hp": {
+     "v": 30000
+    },
+    "def": {
+     "v": 1500
+    },
+    "cr": {
+     "v": 50,
+     "hard": true
+    },
+    "cd": {
+     "v": 175
+    }
+   },
+   "prio": [
+    "spd",
+    "hp",
+    "cr",
+    "cd",
+    "def"
+   ]
+  },
+  "Perfumer Byblis": {
+   "main": {
+    "Necklace": [
+     "HealthPercent",
+     "DefensePercent"
+    ],
+    "Ring": [
+     "HealthPercent",
+     "DefensePercent",
+     "EffectResistancePercent"
+    ],
+    "Boots": [
+     "HealthPercent",
+     "DefensePercent",
+     "Speed"
+    ]
+   },
+   "stats": {
+    "res": {
+     "v": 200
+    },
+    "hp": {
+     "v": 22000
+    },
+    "def": {
+     "v": 2000
+    }
+   },
+   "prio": [
+    "res",
+    "hp",
+    "def"
+   ]
+  },
+  "Politis": {
+   "sets": [
+    [
+     "Weakening",
+     "Hit"
+    ],
+    [
+     "Speed",
+     "Hit"
+    ]
+   ]
+  },
+  "Requiem Roana": {
+   "stats": {
+    "eff": {
+     "v": 250
+    },
+    "atk": {
+     "v": 4000
+    }
+   },
+   "spdIgnore": true
+  },
+  "Ruele of Light": {
+   "sets": [
+    [
+     "Reversal",
+     "Immunity"
+    ],
+    [
+     "Reversal",
+     "Health"
+    ]
+   ],
+   "stats": {
+    "spd": {
+     "v": 200
+    },
+    "hp": {
+     "v": 22000
+    },
+    "def": {
+     "v": 1900
+    }
+   }
+  },
+  "Sage Baal & Sezan": {
+   "stats": {
+    "spd": {
+     "v": 280
+    }
+   }
+  },
+  "Salome": {
+   "stats": {
+    "spd": {
+     "v": 290
+    },
+    "hp": {
+     "v": 22000,
+     "hard": true
+    },
+    "def": {
+     "v": 1300
+    }
+   },
+   "prio": [
+    "spd",
+    "hp",
+    "def"
+   ]
+  },
+  "Saria": {
+   "stats": {
+    "cr": {
+     "v": 100
+    },
+    "spd": {
+     "v": 220
+    }
+   }
+  },
+  "Schniel": {
+   "stats": {
+    "spd": {
+     "v": 250,
+     "hard": true
+    }
+   }
+  },
+  "School Nurse Yulha": {
+   "sets": [
+    [
+     "Speed",
+     "Immunity"
+    ],
+    [
+     "Speed",
+     "Health"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "HealthPercent"
+    ],
+    "Ring": [
+     "HealthPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 280
+    },
+    "hp": {
+     "v": 24000
+    },
+    "def": {
+     "v": 1200
+    },
+    "res": {
+     "v": 50
+    }
+   },
+   "prio": [
+    "spd",
+    "hp",
+    "def",
+    "res"
+   ]
+  },
+  "Setsuka": {
+   "spdIgnore": true
+  },
+  "Shepherd of the Dark Diene": {
+   "sets": [
+    [
+     "Destruction",
+     "Immunity"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "HealthPercent",
+     "CriticalHitDamagePercent"
+    ],
+    "Ring": [
+     "HealthPercent"
+    ],
+    "Boots": [
+     "HealthPercent",
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 200
+    },
+    "cd": {
+     "v": 350
+    },
+    "res": {
+     "v": 150
+    },
+    "hp": {
+     "v": 21000
+    }
+   },
+   "prio": [
+    "res",
+    "spd",
+    "hp",
+    "cd"
+   ]
+  },
+  "Spirit Eye Celine": {
+   "stats": {
+    "spd": {
+     "v": 220
+    }
+   }
+  },
+  "Successor Taeyou": {
+   "spdIgnore": true
+  },
+  "Tactical Archetype Coli": {
+   "sets": [
+    [
+     "Speed",
+     "Immunity"
+    ],
+    [
+     "Speed",
+     "Hit"
+    ]
+   ],
+   "stats": {
+    "eff": {
+     "v": 200
+    },
+    "spd": {
+     "v": 280,
+     "hard": true
+    },
+    "atk": {
+     "v": 2900,
+     "hard": true
+    }
+   }
+  },
+  "Tidal Rift Elvira": {
+   "main": {
+    "Necklace": [
+     "AttackPercent"
+    ],
+    "Ring": [
+     "AttackPercent",
+     "EffectivenessPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 260
+    },
+    "atk": {
+     "v": 4000
+    }
+   }
+  },
+  "Uncharted Pioneer Politis": {
+   "main": {
+    "Necklace": [
+     "HealthPercent",
+     "DefensePercent"
+    ],
+    "Ring": [
+     "HealthPercent",
+     "DefensePercent",
+     "EffectivenessPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
+   "stats": {
+    "spd": {
+     "v": 270
+    },
+    "hp": {
+     "v": 21000
+    },
+    "def": {
+     "v": 1400
+    },
+    "eff": {
+     "v": 100,
+     "hard": true
+    }
+   },
+   "prio": [
+    "spd",
+    "eff",
+    "hp",
+    "def"
+   ]
+  },
+  "Veronica": {
+   "stats": {
+    "spd": {
+     "v": 270
+    },
+    "cr": {
+     "v": 100,
+     "hard": true
+    }
+   }
+  },
+  "Young Senya": {
+   "arch": "Support",
+   "sets": [
+    [
+     "Speed",
+     "Pursuit"
+    ]
+   ],
+   "main": {
+    "Necklace": [
+     "HealthPercent"
+    ],
+    "Ring": [
+     "HealthPercent"
+    ],
+    "Boots": [
+     "HealthPercent",
+     "Speed"
+    ]
+   },
+   "stats": {
+    "hp": {
+     "v": 22000,
+     "hard": true
+    }
+   },
+   "prio": [
+    "hp"
+   ]
+  }
+ }
 }
