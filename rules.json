@@ -415,6 +415,8 @@
    ]
   },
   "Briar Witch Iseria": {
+   "label": "Mid speed DPS",
+   "arch": "Mid Speed DPS",
    "sets": [
     [
      "Speed",
@@ -438,11 +440,65 @@
     },
     "atk": {
      "v": 5350
+    },
+    "cr": {
+     "v": 51
+    },
+    "cd": {
+     "v": 190
+    },
+    "hp": {
+     "v": 10000
     }
    },
    "prio": [
     "spd",
     "atk"
+   ],
+   "alts": [
+    {
+     "name": "Opener DPS",
+     "arch": "Opener DPS",
+     "sets": [
+      [
+       "Speed",
+       "Weakening"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "CriticalHitChancePercent"
+      ],
+      "Ring": [
+       "EffectivenessPercent"
+      ],
+      "Boots": [
+       "Speed"
+      ]
+     },
+     "stats": {
+      "spd": {
+       "v": 300
+      },
+      "cr": {
+       "v": 100
+      },
+      "eff": {
+       "v": 126
+      },
+      "atk": {
+       "v": 2280
+      },
+      "hp": {
+       "v": 11000
+      }
+     },
+     "prio": [
+      "spd",
+      "cr",
+      "eff"
+     ]
+    }
    ]
   },
   "Bunny Girl Mafia Yufine": {
@@ -498,17 +554,29 @@
    ]
   },
   "Bystander Hwayoung": {
+   "label": "Counter",
    "sets": [
     [
      "Counter",
      "Penetration"
-    ],
-    [
-     "Destruction",
-     "Penetration"
     ]
    ],
+   "main": {
+    "Necklace": [
+     "CriticalHitDamagePercent",
+     "AttackPercent"
+    ],
+    "Ring": [
+     "AttackPercent"
+    ],
+    "Boots": [
+     "Speed"
+    ]
+   },
    "stats": {
+    "cr": {
+     "v": 100
+    },
     "atk": {
      "v": 3880
     },
@@ -520,9 +588,6 @@
     },
     "spd": {
      "v": 176
-    },
-    "cr": {
-     "v": 100
     }
    },
    "prio": [
@@ -532,19 +597,52 @@
     "hp",
     "spd"
    ],
-   "main": {
-    "Necklace": [
-     "CriticalHitDamagePercent",
-     "AttackPercent"
-    ],
-    "Ring": [
-     "AttackPercent"
-    ],
-    "Boots": [
-     "Speed",
-     "AttackPercent"
-    ]
-   }
+   "alts": [
+    {
+     "name": "Destruction",
+     "sets": [
+      [
+       "Destruction",
+       "Penetration"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "CriticalHitDamagePercent",
+       "AttackPercent"
+      ],
+      "Ring": [
+       "AttackPercent"
+      ],
+      "Boots": [
+       "AttackPercent"
+      ]
+     },
+     "stats": {
+      "cr": {
+       "v": 100
+      },
+      "cd": {
+       "v": 342
+      },
+      "atk": {
+       "v": 4100
+      },
+      "hp": {
+       "v": 13400
+      },
+      "spd": {
+       "v": 157
+      }
+     },
+     "prio": [
+      "cr",
+      "cd",
+      "atk",
+      "hp"
+     ]
+    }
+   ]
   },
   "Chaos Sect Axe": {
    "stats": {
@@ -597,6 +695,49 @@
     "spd",
     "eff",
     "hp"
+   ],
+   "label": "Debuffer",
+   "alts": [
+    {
+     "name": "Bulky",
+     "sets": [
+      [
+       "Speed",
+       "Immunity"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "HealthPercent"
+      ],
+      "Ring": [
+       "HealthPercent"
+      ],
+      "Boots": [
+       "Speed"
+      ]
+     },
+     "stats": {
+      "spd": {
+       "v": 214
+      },
+      "hp": {
+       "v": 24200
+      },
+      "def": {
+       "v": 1880
+      },
+      "eff": {
+       "v": 129
+      }
+     },
+     "prio": [
+      "spd",
+      "hp",
+      "eff",
+      "def"
+     ]
+    }
    ]
   },
   "Desert Jewel Basar": {
@@ -1205,7 +1346,46 @@
     "hp",
     "spd"
    ],
-   "arch": "HP Bruiser (Destruction)"
+   "arch": "HP Bruiser (Destruction)",
+   "label": "Damage (Destruction)",
+   "alts": [
+    {
+     "name": "Tank",
+     "sets": [
+      [
+       "Protection",
+       "Immunity"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "HealthPercent"
+      ],
+      "Ring": [
+       "HealthPercent"
+      ],
+      "Boots": [
+       "HealthPercent"
+      ]
+     },
+     "stats": {
+      "hp": {
+       "v": 27800
+      },
+      "def": {
+       "v": 1650
+      },
+      "spd": {
+       "v": 174
+      }
+     },
+     "prio": [
+      "hp",
+      "def",
+      "spd"
+     ]
+    }
+   ]
   },
   "New Moon Luna": {
    "sets": [
