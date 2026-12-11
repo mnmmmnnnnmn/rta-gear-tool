@@ -848,7 +848,7 @@ const DB={open(){return new Promise((ok,no)=>{try{const r=indexedDB.open('rgt',1
  async set(k,v){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=()=>no(t.error)})},
  async del(k){const d=await this.open();return new Promise(ok=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>ok();t.onerror=()=>ok()})}};
 /* which version of the site made a plan: a saved plan from an older version is flagged so it can be recalculated */
-const BUILDV='b50d452e64';let OLDPLAN=false;
+const BUILDV='766b1e5437';let OLDPLAN=false;
 async function savePlan(){if(!LASTTXT||!RES)return;try{await DB.set('plan',{v:PLANV(),at:Date.now(),name:LASTNAME,txt:LASTTXT,tp:TP,res:RES.filter(r=>r.items).map(r=>({n:r.u.h.name,key:r.u.hero.key,ids:r.items.map(i=>i.id),pat:r.pat,kept:!!r.kept}))});const e=document.getElementById('savedmsg');if(e)e.textContent='Plan saved in this browser. You can close the page and pick up where you left off.'}catch(e){}}
 function restoreRes(saved){const byId=new Map(INV.items.map(i=>[i.id,i]));const out=[];
  for(const x of saved.res){const h=heroOf(x.n),hero=INV.heroes[x.key];if(!h||!hero)continue;const items=x.ids.map(id=>byId.get(id));if(items.some(i=>!i))continue;
@@ -1381,7 +1381,7 @@ const DISCORD='menaquinone_4';
 const INFO={
 changelog:{t:'Changelog',sub:'What changed on the site, newest first.',h:`
 <h3>Dec 10, 2026: Second copies use the hero's own builds</h3>
-<p>If you have two built copies of a hero that can be built more than one way, the second copy now picks from that hero's other builds instead of a general archetype. For example, run Belian as Protection and gear your second Belian as Counter + Pursuit. You can set it in Choose builds or in the hero's settings, and the two copies never get the same build. School Nurse Yulha also gets a Resistance build.</p>
+<p>If you have two built copies of a hero that can be built more than one way, the second copy now picks from that hero's other builds instead of a general archetype. For example, run Belian as Protection and gear your second Belian as Counter + Pursuit. You can set it in Choose builds or in the hero's settings, and the two copies never get the same build. School Nurse Yulha also gets a Resistance build, and there are new build choices for Briar Witch Iseria (Mid speed or Opener DPS), Mort (Damage or Tank), Bystander Hwayoung (Counter or Destruction) and Death Dealer Ray (Debuffer or Bulky).</p>
 <h3>Dec 10, 2026: Better necklaces</h3>
 <p>Crit damage builds no longer get a crit chance necklace. Crit chance now comes from substats so the necklace can carry crit damage or attack, which is what top players run. Heroes that only need crit chance keep it as an option. Hero cards now show the chosen build as a plain Build line.</p>
 <h3>Dec 10, 2026: Choose builds</h3>
