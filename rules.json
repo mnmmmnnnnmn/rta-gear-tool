@@ -1529,6 +1529,54 @@
     "hp",
     "def",
     "res"
+   ],
+   "label": "Fast support",
+   "alts": [
+    {
+     "name": "Resistance",
+     "sets": [
+      [
+       "Speed",
+       "Immunity"
+      ],
+      [
+       "Speed",
+       "Resist"
+      ]
+     ],
+     "main": {
+      "Necklace": [
+       "HealthPercent"
+      ],
+      "Ring": [
+       "EffectResistancePercent",
+       "HealthPercent"
+      ],
+      "Boots": [
+       "Speed"
+      ]
+     },
+     "stats": {
+      "spd": {
+       "v": 265
+      },
+      "hp": {
+       "v": 22000
+      },
+      "def": {
+       "v": 1200
+      },
+      "res": {
+       "v": 150
+      }
+     },
+     "prio": [
+      "spd",
+      "res",
+      "hp",
+      "def"
+     ]
+    }
    ]
   },
   "Setsuka": {
